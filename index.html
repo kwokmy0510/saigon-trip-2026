@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>西貢漫遊誌｜胡志明市五日四夜五人互動行程指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Noto Serif TC', 'Georgia', 'serif'],
+          },
+          colors: {
+            jade: {
+              50: '#eef7f4',
+              100: '#d5ebe4',
+              200: '#add7ca',
+              500: '#1b7a62',
+              600: '#12634f',
+              700: '#0d4e3e',
+              800: '#0a3d30',
+              900: '#072c23',
+              950: '#041c16',
+            },
+            gold: {
+              50: '#fbf8f1',
+              100: '#f5ecd8',
+              200: '#e9d6ad',
+              400: '#d4af66',
+              500: '#c59643',
+              600: '#a87a2e',
+              700: '#855d21',
+            },
+            ivory: '#faf8f4',
+            terra: {
+              50: '#fdf4ef',
+              100: '#fae4d7',
+              600: '#c45123',
+              700: '#9e3d17',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #faf8f4;
+      color: #16221e;
+    }
+    .font-editorial {
+      font-family: 'Noto Serif TC', Georgia, serif;
+    }
+    .indochine-hero {
+      background-color: #072c23;
+      background-image:
+        radial-gradient(circle at 85% 20%, rgba(197, 150, 67, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(27, 122, 98, 0.35), transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c59643' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(233, 214, 173, 0.22);
+    }
+    .elevated-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 45, 36, 0.09);
+      box-shadow: 0 2px 10px -2px rgba(7, 44, 35, 0.05), 0 1px 3px rgba(7, 44, 35, 0.03);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-panel { animation: fadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Leaflet custom map markers */
+    .leaflet-container { font-family: 'Inter', 'Noto Sans TC', sans-serif; z-index: 1; }
+    .custom-pin {
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 9999px; font-weight: 800; color: #fff;
+      border: 2.5px solid #fff; box-shadow: 0 4px 12px rgba(4,28,22,0.32);
+      font-size: 12px; transition: transform 0.15s ease;
+    }
+    .custom-pin:hover { transform: scale(1.14); }
+    .hotel-pin { background: #c59643; color: #041c16; font-size: 14px; }
+    .rest-pin { background: #c45123; font-size: 11px; border-width: 2px; }
+    .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 10px 25px rgba(4,28,22,0.18); }
+    .leaflet-popup-content { margin: 12px 14px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold-200 selection:text-jade-950">
+
+  <!-- Indochine Luxury Hero Header -->
+  <div class="indochine-hero text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-7 sm:pt-8 sm:pb-9">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/35 text-gold-200 text-xs font-medium tracking-wide">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          SAIGON DECEMBER 2026 · 乾季聖誕跨年限定 · 五人同行
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-100">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-400"></i>
+            胡志明市現時：<strong id="saigon-clock" class="font-mono">--:--</strong>（慢香港 1 小時）
+          </span>
+          <button type="button" id="btn-share-itinerary" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500 hover:bg-gold-400 text-jade-950 font-bold transition-colors shadow-sm">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i> 複製行程分享給旅伴
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-7">
+          <h1 class="font-editorial text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
+            胡志明市五日四夜・西貢慢遊互動手冊
+          </h1>
+          <p class="text-sm sm:text-base text-emerald-100/85 mt-2.5 leading-relaxed max-w-2xl">
+            2026 年 12 月 26 日（六）至 30 日（三）· 下榻第八郡 <strong>Lachateau Hotel</strong>（武文傑大道 5 號），以國泰早去晚返串聯堤岸、第一郡法式地標、近郊包車與草田區慢活。
+          </p>
+        </div>
+
+        <!-- Floating Glass Status Bar -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-2.5 text-xs">
+          <div class="glass-card rounded-2xl p-3.5">
+            <div class="text-gold-200 font-medium mb-0.5 flex items-center justify-between">
+              <span>去程 CX767</span>
+              <span class="font-mono text-[11px] opacity-80">12/26 六</span>
+            </div>
+            <div class="text-lg font-bold font-mono tracking-tight">08:40 → 10:35</div>
+            <div class="text-emerald-100/75 mt-0.5">HKG T1 → SGN T2</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5">
+            <div class="text-gold-200 font-medium mb-0.5 flex items-center justify-between">
+              <span>回程 CX764</span>
+              <span class="font-mono text-[11px] opacity-80">12/30 三</span>
+            </div>
+            <div class="text-lg font-bold font-mono tracking-tight">19:45 → 23:25</div>
+            <div class="text-emerald-100/75 mt-0.5">16:00 準時酒店出發</div>
+          </div>
+          <div class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-emerald-100/80">出發倒數</span>
+            <strong id="countdown-badge" class="font-mono text-sm text-gold-200">-- 天</strong>
+          </div>
+          <div class="glass-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-emerald-100/80">訂位 / 清單</span>
+            <span class="font-mono text-sm text-white"><strong id="booked-count" class="text-gold-200">0</strong> 間 · <strong id="check-progress-mini" class="text-emerald-300">0%</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-2" aria-label="主導覽">
+        <button type="button" data-tab="itinerary" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i> 每日行程
+        </button>
+        <button type="button" data-tab="restaurants" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="utensils-crossed" class="w-4 h-4"></i> 必吃預訂餐廳 <span class="text-[11px] px-1.5 py-0.2 rounded-full bg-gold-100 text-gold-700 font-mono">13</span>
+        </button>
+        <button type="button" data-tab="extras" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="compass" class="w-4 h-4"></i> 備選景點體驗 <span class="text-[11px] px-1.5 py-0.2 rounded-full bg-jade-100 text-jade-800 font-mono">12</span>
+        </button>
+        <button type="button" data-tab="logistics" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="plane" class="w-4 h-4"></i> 航班與交通
+        </button>
+        <button type="button" data-tab="budget" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="wallet" class="w-4 h-4"></i> 匯率・預算・AA分帳
+        </button>
+        <button type="button" data-tab="toolkit" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="languages" class="w-4 h-4"></i> 越文溝通卡・清單
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- TAB 1: ITINERARY -->
+    <section id="panel-itinerary" class="tab-panel space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="day-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="flex items-center gap-1.5 shrink-0 bg-white border border-slate-200 rounded-xl p-1 text-xs shadow-sm">
+          <span class="px-2 text-slate-500 font-medium">Day 3 節奏：</span>
+          <button type="button" id="btn-day3-classic" class="px-2.5 py-1.5 rounded-lg font-semibold transition-colors">經典雙拼</button>
+          <button type="button" id="btn-day3-relaxed" class="px-2.5 py-1.5 rounded-lg font-semibold transition-colors">輕鬆慢活</button>
+        </div>
+      </div>
+
+      <!-- Interactive Route Map & Stop-by-Stop Route Diagram -->
+      <div id="route-map-card" class="elevated-card rounded-2xl overflow-hidden border border-gold-200/80">
+        <div class="bg-gradient-to-r from-jade-950 via-jade-900 to-jade-800 px-4 sm:px-5 py-3.5 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold-400">
+                <i data-lucide="map" class="w-3.5 h-3.5"></i> 配合行程互動地圖・路線圖
+              </span>
+              <span id="route-depart-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-200 text-[11px] font-semibold">
+                10:00 輕鬆出發
+              </span>
+            </div>
+            <h3 id="route-map-title" class="font-editorial text-base sm:text-lg font-bold mt-1 truncate">Day 1 路線圖：機場 → 酒店 → 第五郡堤岸慢遊</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="btn-toggle-map-rests" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition-colors">
+              <i data-lucide="utensils" class="w-3.5 h-3.5 text-gold-400"></i>
+              <span id="btn-toggle-map-rests-label">顯示 13 間推薦餐廳</span>
+            </button>
+            <a id="btn-gmaps-route" href="https://www.google.com/maps" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-jade-950 text-xs font-bold shadow-sm transition-colors">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Google Maps 開啟當日路線
+            </a>
+          </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="relative bg-jade-50">
+          <div id="trip-route-map" class="w-full h-[320px] sm:h-[360px]"></div>
+          <div class="absolute bottom-3 left-3 z-[400] bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl px-3 py-1.5 text-[11px] text-slate-600 shadow-sm flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="inline-flex items-center gap-1 font-semibold text-jade-900"><span class="w-2.5 h-2.5 rounded-full bg-gold-500 inline-block"></span> Lachateau Hotel</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-jade-700 inline-block"></span> 每日順序景點</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-terra-600 inline-block"></span> 推薦餐廳</span>
+          </div>
+        </div>
+
+        <!-- Stop-by-Stop Visual Route Stepper -->
+        <div class="bg-ivory/80 border-t border-slate-200/80 px-4 py-3">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-jade-800 flex items-center gap-1">
+              <i data-lucide="route" class="w-3.5 h-3.5 text-gold-600"></i> 當日順序路線圖（點擊站點在地圖定位）
+            </span>
+            <span id="route-pacing-note" class="text-[11px] text-slate-500 hidden sm:inline">每日預設 10:00 出發，行程鬆動不趕場</span>
+          </div>
+          <div id="route-stepper" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+      </div>
+
+      <div id="itinerary-container" class="space-y-6"></div>
+    </section>
+
+    <!-- TAB 2: RESERVABLE RESTAURANTS (13 VERIFIED SPOTS) -->
+    <section id="panel-restaurants" class="tab-panel hidden space-y-5">
+      <div class="elevated-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-editorial text-xl font-bold text-jade-950">精選 13 間必吃名店・依每日行程順路推薦</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">涵蓋米芝蓮必比登、百年老宅越菜、西貢河豪華遊船、週二龍蝦自助餐、人氣手工薄餅與堤岸老字號牛河，全部附核實預訂連結或電話。</p>
+          </div>
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="restaurant-search" type="text" placeholder="搜尋餐廳、菜式、Day 1–5..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-jade-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">餐飲風格：</span>
+          <div id="cat-filters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">順路區域：</span>
+          <div id="area-filters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div id="restaurant-summary" class="text-xs text-slate-500 font-medium px-1"></div>
+      <div id="restaurant-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: EXTRA ATTRACTIONS & EXPERIENCES (12 ADDABLE SPOTS) -->
+    <section id="panel-extras" class="tab-panel hidden space-y-5">
+      <div class="elevated-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-editorial text-xl font-bold text-jade-950">12 個值得考慮的延伸景點、表演與按摩體驗</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">想加入高空夜景、越南竹馬戲、水上巴士或人氣 Spa？選擇目標日數並點擊「加入行程」，系統會即時把景點排進你們的每日時間表！</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs bg-gold-50 border border-gold-200 px-3 py-2 rounded-xl text-gold-700 shrink-0">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            已加入自訂景點：<strong id="custom-added-count" class="font-mono">0</strong> 個
+          </div>
+        </div>
+        <div id="extra-filters" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="extras-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: LOGISTICS & FLIGHTS -->
+    <section id="panel-logistics" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Flight Outbound -->
+        <div class="elevated-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-jade-800 bg-jade-50 border border-jade-200 px-2.5 py-1 rounded-full">去程航班 · 12/26（六）</span>
+            <span class="font-mono text-sm font-bold text-slate-700">CX767 · 國泰航空</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-4 border-y border-slate-100">
+            <div>
+              <div class="text-2xl font-bold font-mono text-jade-950">08:40</div>
+              <div class="text-xs font-semibold text-slate-700">香港 HKG · T1</div>
+              <div class="text-[11px] text-slate-400">HKT (UTC+8)</div>
+            </div>
+            <div class="flex-1 flex flex-col items-center">
+              <span class="text-xs text-slate-500 font-medium">約 2h 55m</span>
+              <div class="w-full h-px bg-slate-300 relative my-2">
+                <i data-lucide="plane" class="w-4 h-4 text-jade-600 absolute left-1/2 -translate-x-1/2 -top-2 bg-white px-0.5"></i>
+              </div>
+              <span class="text-[11px] text-gold-700 font-semibold">越南慢香港 1 小時</span>
+            </div>
+            <div class="text-right">
+              <div class="text-2xl font-bold font-mono text-jade-950">10:35</div>
+              <div class="text-xs font-semibold text-slate-700">胡志明 SGN · T2</div>
+              <div class="text-[11px] text-slate-400">ICT (UTC+7)</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+            <strong>入境貼士：</strong>12 月底新山一機場常規排隊可達 60–90 分鐘。五人同行極建議預訂 <strong>VIP 快速通關（Fast Track）</strong>加 7–9 人座專車接機（含五件大行李空間），落地約 12:15–13:00 抵酒店。
+          </p>
+        </div>
+
+        <!-- Flight Return -->
+        <div class="elevated-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-terra-700 bg-terra-50 border border-terra-100 px-2.5 py-1 rounded-full">回程航班 · 12/30（三）</span>
+            <span class="font-mono text-sm font-bold text-slate-700">CX764 · 國泰航空</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-4 border-y border-slate-100">
+            <div>
+              <div class="text-2xl font-bold font-mono text-jade-950">19:45</div>
+              <div class="text-xs font-semibold text-slate-700">胡志明 SGN · T2</div>
+              <div class="text-[11px] text-slate-400">ICT (UTC+7)</div>
+            </div>
+            <div class="flex-1 flex flex-col items-center">
+              <span class="text-xs text-slate-500 font-medium">約 2h 40m</span>
+              <div class="w-full h-px bg-slate-300 relative my-2">
+                <i data-lucide="plane" class="w-4 h-4 text-terra-600 absolute left-1/2 -translate-x-1/2 -top-2 bg-white px-0.5"></i>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">直飛返港</span>
+            </div>
+            <div class="text-right">
+              <div class="text-2xl font-bold font-mono text-jade-950">23:25</div>
+              <div class="text-xs font-semibold text-slate-700">香港 HKG · T1</div>
+              <div class="text-[11px] text-slate-400">HKT (UTC+8)</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+            <strong>出發死線：</strong>務必於 <strong>16:00 準時</strong>從 Lachateau Hotel 乘 7–9 人座專車出發（避開 17:00 晚高峰塞車，車程 45–60 分鐘），預留 2.5–3 小時從容托運、過海關及於禁區用簡餐。
+          </p>
+        </div>
+      </div>
+
+      <!-- Hotel Distances with Showcase Photo -->
+      <div class="elevated-card rounded-2xl overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-100">
+          <div class="md:col-span-5 relative group cursor-pointer photo-trigger" data-photo-key="hotel" data-photo-title="Lachateau Hotel（武文傑大道 5 號・五星級法式庭園泳池參考）">
+            <img id="hotel-showcase-img" src="" alt="Lachateau Hotel 參考相片" class="w-full h-56 md:h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-jade-950/70 via-transparent to-transparent"></div>
+            <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-jade-950/75 text-gold-200 text-[11px] font-semibold backdrop-blur-sm">
+              <i data-lucide="camera" class="w-3 h-3"></i> Lachateau Hotel 氛圍參考・點擊放大
+            </span>
+          </div>
+          <div class="md:col-span-7 p-5 flex flex-col justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-700 mb-2">2025 全新開幕 · 五星級下榻據點</span>
+              <h3 class="font-editorial text-xl font-bold text-jade-950">Lachateau Hotel（胡志明市第八郡）</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">坐落於寬闊的武文傑大道 5 號，鄰近第五郡堤岸華人區（僅 3.6 km）並可直駛第一郡核心。設 La Garden 庭園泳池、週六池畔 Acoustic Night 現場音樂、Lekofe Lounge 下午茶及 Spa 設施，五人同行環境寬敞舒適。</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <button type="button" data-copy="05 Vo Van Kiet Street, Phu Dinh Ward, District 8, Ho Chi Minh City" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-jade-50 hover:bg-jade-100 text-xs font-semibold text-jade-800 border border-jade-200 transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> 複製酒店地址
+              </button>
+              <button type="button" data-show-phrase="hotel" class="show-phrase-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-xs font-bold text-jade-950 transition-colors">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> 放大給司機看
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="p-5">
+        <h4 class="text-sm font-bold text-jade-950 mb-3">各主要景點及機場車程參考</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-slate-200 text-xs text-slate-500">
+                <th class="py-2.5 pr-4">目的地</th>
+                <th class="py-2.5 px-3">距離酒店</th>
+                <th class="py-2.5 px-3">預估車程</th>
+                <th class="py-2.5 pl-3">五人交通建議與參考車費</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-slate-900">第五郡堤岸（Chợ Lớn / Phở Lệ）</td>
+                <td class="py-3 px-3 font-mono text-xs">3.59 km</td>
+                <td class="py-3 px-3">10–15 分鐘</td>
+                <td class="py-3 pl-3 text-xs">GrabCar 7-seater（單程約 70,000–100,000 VND）</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-slate-900">平西市場 / 安東市場（堤岸核心）</td>
+                <td class="py-3 px-3 font-mono text-xs">~4.2 km</td>
+                <td class="py-3 px-3">12–15 分鐘</td>
+                <td class="py-3 pl-3 text-xs">GrabCar 7-seater，Day 1 下午採購乾貨與金舖換匯最順路</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-slate-900">日航酒店 La Brasserie / 第五郡交界</td>
+                <td class="py-3 px-3 font-mono text-xs">~7.5 km</td>
+                <td class="py-3 px-3">20–25 分鐘</td>
+                <td class="py-3 pl-3 text-xs">位於第一郡西側，Day 4 飯後回酒店特別快</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-slate-900">濱城市場 / 獨立宮 / 美術館 / 戰爭博物館</td>
+                <td class="py-3 px-3 font-mono text-xs">9.17–9.29 km</td>
+                <td class="py-3 px-3">25–35 分鐘</td>
+                <td class="py-3 pl-3 text-xs">沿武文傑大道直駛，GrabCar 7 座約 130,000–190,000 VND</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-slate-900">中央郵政局 / 紅教堂 / 大劇院</td>
+                <td class="py-3 px-3 font-mono text-xs">9.70 km</td>
+                <td class="py-3 px-3">25–40 分鐘</td>
+                <td class="py-3 pl-3 text-xs">Day 2 全日步行串聯，不重複叫車</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-slate-900">新山一國際機場（SGN T2）</td>
+                <td class="py-3 px-3 font-mono text-xs">11.89 km</td>
+                <td class="py-3 px-3">40–60 分鐘</td>
+                <td class="py-3 pl-3 text-xs">預訂 7–9 人座專車（確保放得下五件大行李）</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Practical Survival Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="elevated-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-jade-800 font-bold mb-2">
+            <i data-lucide="car" class="w-4 h-4 text-gold-600"></i> 五人叫車鐵律：必選 GrabCar 7-seater
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">越南四座網約車嚴禁超載五人。出發前先在香港下載 <strong>Grab</strong> 並綁定信用卡（開啟海外簽帳），當地一律選 <strong>7 chỗ（7-seater）</strong>，每人平攤不到 HK$15，安全又免去現金找零。</p>
+        </div>
+        <div class="elevated-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-jade-800 font-bold mb-2">
+            <i data-lucide="file-check" class="w-4 h-4 text-gold-600"></i> 越南電子簽證（e-Visa）與護照
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">持香港特區護照及 BNO 入境須提前申請電子簽證（審批約 3–5 工作天），確保護照有效期逾 6 個月，並務必<strong>列印紙本副本</strong>隨身攜帶。</p>
+        </div>
+        <div class="elevated-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-jade-800 font-bold mb-2">
+            <i data-lucide="cloud-sun" class="w-4 h-4 text-gold-600"></i> 12 月乾季穿著與室內冷氣
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">12 月平均降雨量僅約 66 mm（約 7 天微雨），白天 23–32°C 晴朗舒適。建議穿透氣夏裝配好走波鞋，隨身帶一件薄外套應對專車、商場與西貢河遊船冷氣。</p>
+        </div>
+        <div class="elevated-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-jade-800 font-bold mb-2">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-gold-600"></i> 換匯與街頭防搶貼士
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">機場只需先換少量越南盾作小費，大額可於第五郡或濱城市場旁信譽金舖兌換。路邊等車切勿面向馬路單手高舉手機拍照，建議配手機掛繩或斜揹防盜袋。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BUDGET, CONVERTER & 5-PAX AA EXPENSE SPLITTER -->
+    <section id="panel-budget" class="tab-panel hidden space-y-6">
+      <!-- Live VND <-> HKD Converter -->
+      <div class="elevated-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-editorial text-lg font-bold text-jade-950">即時越南盾（VND）↔ 港幣（HKD）換算器</h2>
+            <p class="text-xs text-slate-500">點菜、講價或叫車時一按即換算，可自行更新當日找換店匯率。</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs bg-ivory border border-slate-200 rounded-xl px-3 py-1.5">
+            <span class="text-slate-600 font-medium">1 HKD =</span>
+            <input id="fx-rate-input" type="number" min="1000" max="10000" step="10" value="3250" class="w-20 font-mono font-bold text-jade-950 bg-white border border-slate-300 rounded-lg px-2 py-0.5 text-center" />
+            <span class="text-slate-600 font-medium">VND</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="vnd-input" class="block text-xs font-semibold text-slate-600 mb-1">越南盾（VND ₫）</label>
+            <input id="vnd-input" type="number" min="0" step="10000" value="980000" class="w-full font-mono text-lg font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-jade-500" />
+          </div>
+          <div>
+            <label for="hkd-input" class="block text-xs font-semibold text-slate-600 mb-1">港幣（HKD $）</label>
+            <input id="hkd-input" type="number" min="0" step="10" value="301.5" class="w-full font-mono text-lg font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-jade-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mt-3">
+          <span class="text-xs text-slate-500">常用快按：</span>
+          <button type="button" data-vnd="30000" class="quick-vnd px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-jade-50 hover:text-jade-800 text-xs font-mono font-medium transition-colors">30,000 ₫ (水上巴士來回)</button>
+          <button type="button" data-vnd="95000" class="quick-vnd px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-jade-50 hover:text-jade-800 text-xs font-mono font-medium transition-colors">95,000 ₫ (錦麗牛河)</button>
+          <button type="button" data-vnd="160000" class="quick-vnd px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-jade-50 hover:text-jade-800 text-xs font-mono font-medium transition-colors">160,000 ₫ (7座Grab)</button>
+          <button type="button" data-vnd="980000" class="quick-vnd px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-jade-50 hover:text-jade-800 text-xs font-mono font-medium transition-colors">980,000 ₫ (遊船)</button>
+          <button type="button" data-vnd="1650000" class="quick-vnd px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-jade-50 hover:text-jade-800 text-xs font-mono font-medium transition-colors">1,650,000 ₫ (日航龍蝦)</button>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Person Trip Budget Calculator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 elevated-card rounded-2xl p-5 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-lg font-bold text-jade-950">五人當地預算自訂估算（不含機票與酒店）</h3>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-slate-600 font-medium">人數：</span>
+              <input id="traveler-count" type="number" min="1" max="10" value="5" class="w-14 font-mono font-bold text-center border border-slate-300 rounded-lg py-1" />
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:bg-ivory cursor-pointer transition-colors">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="opt-fastTrack" checked class="budget-opt w-4 h-4 accent-emerald-800 rounded" />
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">機場 VIP 快速通關＋來回 7–9 座專車</div>
+                  <div class="text-xs text-slate-500">約 HK$260 / 人（省下 60–90 分鐘排隊）</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs font-bold text-jade-800" id="cost-fastTrack">HK$1,300</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:bg-ivory cursor-pointer transition-colors">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="opt-cruise" checked class="budget-opt w-4 h-4 accent-emerald-800 rounded" />
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">Day 2 西貢河豪華遊船晚餐</div>
+                  <div class="text-xs text-slate-500">Benthanh / Saigon Princess 套餐約 HK$320 / 人</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs font-bold text-jade-800" id="cost-cruise">HK$1,600</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:bg-ivory cursor-pointer transition-colors">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="opt-privateCarDay3" checked class="budget-opt w-4 h-4 accent-emerald-800 rounded" />
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">Day 3 近郊 7–9 座私人包車＋門票船費</div>
+                  <div class="text-xs text-slate-500">古芝地道／湄公河獨立成團約 HK$420 / 人</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs font-bold text-jade-800" id="cost-privateCarDay3">HK$2,100</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:bg-ivory cursor-pointer transition-colors">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="opt-nikkoBuffet" checked class="budget-opt w-4 h-4 accent-emerald-800 rounded" />
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">Day 4 日航 La Brasserie 週二龍蝦自助餐</div>
+                  <div class="text-xs text-slate-500">1,650,000 VND++（含酒水暢飲）約 HK$580 / 人</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs font-bold text-jade-800" id="cost-nikkoBuffet">HK$2,900</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:bg-ivory cursor-pointer transition-colors">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="opt-spa" checked class="budget-opt w-4 h-4 accent-emerald-800 rounded" />
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">兩次正宗越式按摩／Miu Miu Spa</div>
+                  <div class="text-xs text-slate-500">約 HK$240 / 人（含小費）</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs font-bold text-jade-800" id="cost-spa">HK$1,200</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold text-slate-700">其餘日常餐飲與咖啡（每人每日）</span>
+                <span class="font-mono font-bold text-jade-700" id="lbl-daily-food">HK$160</span>
+              </div>
+              <input id="slider-food" type="range" min="80" max="400" step="10" value="160" class="w-full accent-emerald-800" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold text-slate-700">市區 Grab 7 座＋門票（每人每日）</span>
+                <span class="font-mono font-bold text-jade-700" id="lbl-daily-grab">HK$40</span>
+              </div>
+              <input id="slider-grab" type="range" min="20" max="120" step="5" value="40" class="w-full accent-emerald-800" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Totals & Chart -->
+        <div class="lg:col-span-5 elevated-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="text-xs font-semibold text-slate-500 mb-2">即時預算總結</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-jade-50 border border-jade-200 p-3.5">
+                <div class="text-xs text-jade-800">人均估算</div>
+                <div id="total-per-person" class="text-2xl font-extrabold text-jade-950 font-mono mt-0.5">HK$2,620</div>
+              </div>
+              <div class="rounded-xl bg-jade-900 text-white p-3.5">
+                <div class="text-xs text-gold-200"><span id="total-pax-lbl">5</span> 人總計</div>
+                <div id="total-group-hkd" class="text-2xl font-extrabold font-mono mt-0.5">HK$13,100</div>
+                <div id="total-group-vnd" class="text-[11px] text-emerald-300 font-mono mt-0.5">≈ 42,575,000 ₫</div>
+              </div>
+            </div>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="budget-chart"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-400">註：日常餐飲與 Grab 按 4 個市區天數估算，未包含手信購物、機票及酒店房費。</p>
+        </div>
+      </div>
+
+      <!-- NEW: 5-Person AA Expense Splitter -->
+      <div class="elevated-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-editorial text-lg font-bold text-jade-950">五人同行 AA 制公數分帳記賬本</h3>
+            <p class="text-xs text-slate-500 mt-0.5">旅途中直接記錄誰先墊付了 Grab、晚餐或門票（支援輸入 VND 或 HKD），即時算出每人應攤金額與結算轉帳建議。</p>
+          </div>
+          <button type="button" id="btn-clear-expenses" class="text-xs font-semibold text-rose-600 hover:text-rose-800 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition-colors self-start sm:self-auto">
+            清空記帳紀錄
+          </button>
+        </div>
+
+        <form id="expense-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input id="exp-desc" type="text" placeholder="消費項目（例：Day 1 堤岸點都得晚餐）" class="sm:col-span-4 px-3 py-2 text-sm rounded-xl border border-slate-300 bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-jade-500" />
+          <input id="exp-amount" type="number" min="1" step="any" placeholder="金額" class="sm:col-span-3 px-3 py-2 text-sm font-mono rounded-xl border border-slate-300 bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-jade-500" />
+          <select id="exp-currency" class="sm:col-span-2 px-2.5 py-2 text-sm font-mono rounded-xl border border-slate-300 bg-white">
+            <option value="VND">VND ₫</option>
+            <option value="HKD">HKD $</option>
+          </select>
+          <select id="exp-payer" class="sm:col-span-2 px-2.5 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+            <option value="旅伴 A">旅伴 A 墊付</option>
+            <option value="旅伴 B">旅伴 B 墊付</option>
+            <option value="旅伴 C">旅伴 C 墊付</option>
+            <option value="旅伴 D">旅伴 D 墊付</option>
+            <option value="旅伴 E">旅伴 E 墊付</option>
+          </select>
+          <button type="submit" class="sm:col-span-1 inline-flex items-center justify-center px-3 py-2 rounded-xl bg-jade-800 hover:bg-jade-900 text-white text-sm font-semibold transition-colors">
+            記帳
+          </button>
+        </form>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-2">
+          <div class="md:col-span-7">
+            <div class="text-xs font-semibold text-slate-500 mb-2">公數明細</div>
+            <div id="expense-list" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden bg-white"></div>
+          </div>
+          <div class="md:col-span-5">
+            <div class="text-xs font-semibold text-slate-500 mb-2">五人結算總覽（按目前匯率折算 HKD）</div>
+            <div id="expense-settlement" class="rounded-xl bg-ivory border border-slate-200 p-4 space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: VIETNAMESE PHRASE CARDS & CHECKLIST -->
+    <section id="panel-toolkit" class="tab-panel hidden space-y-6">
+      <!-- Vietnamese Communication Cards -->
+      <div class="elevated-card rounded-2xl p-5 space-y-4">
+        <div>
+          <h2 class="font-editorial text-xl font-bold text-jade-950">司機與餐廳實用越文溝通卡（點擊可全螢幕放大出示）</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">在胡志明市坐 Grab 或點菜遇上語言不通時，點選卡片「放大出示」直接給當地司機或店員閱讀。</p>
+        </div>
+        <div id="phrase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Booking & Packing Checklist -->
+      <div class="elevated-card rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-editorial text-xl font-bold text-jade-950">出發前預訂與五人準備清單</h2>
+            <p class="text-xs text-slate-500 mt-0.5">勾選進度自動儲存在瀏覽器，並可自由新增你們的專屬待辦事項。</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button type="button" data-cfilter="all" class="cfilter-btn px-3 py-1.5 rounded-lg font-semibold">全部</button>
+            <button type="button" data-cfilter="todo" class="cfilter-btn px-3 py-1.5 rounded-lg font-semibold">未完成</button>
+            <button type="button" data-cfilter="done" class="cfilter-btn px-3 py-1.5 rounded-lg font-semibold">已完成</button>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <span class="text-slate-600">整體完成進度</span>
+            <span id="checklist-progress-text" class="text-jade-700 font-mono">0 / 0 (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-jade-600 to-gold-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <form id="add-task-form" class="flex flex-col sm:flex-row gap-2 mb-5">
+          <select id="new-task-group" class="px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-jade-500">
+            <option value="出發前 2–3 星期必訂">出發前 2–3 星期必訂</option>
+            <option value="出發前 1 星期準備">出發前 1 星期準備</option>
+            <option value="五人行李與防坑必帶">五人行李與防坑必帶</option>
+          </select>
+          <input id="new-task-input" type="text" placeholder="新增待辦項目（例如：幫長輩買旅遊保險）..." class="flex-1 px-3.5 py-2 text-sm rounded-xl border border-slate-300 bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-jade-500" />
+          <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-jade-800 hover:bg-jade-900 text-white text-sm font-semibold transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i> 新增
+          </button>
+        </form>
+
+        <div id="checklist-container" class="space-y-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fullscreen Phrase Card Modal -->
+  <div id="phrase-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-jade-950/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gold-200 text-center space-y-4">
+      <div id="modal-phrase-tag" class="inline-block px-3 py-1 rounded-full bg-gold-100 text-gold-700 text-xs font-bold"></div>
+      <div id="modal-phrase-vi" class="text-2xl sm:text-3xl font-black text-jade-950 leading-snug break-words"></div>
+      <div id="modal-phrase-zh" class="text-base font-medium text-slate-600"></div>
+      <div id="modal-phrase-note" class="text-xs text-slate-400"></div>
+      <div class="flex items-center justify-center gap-2.5 pt-3">
+        <button type="button" id="modal-copy-vi" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-jade-800 hover:bg-jade-900 text-white text-sm font-semibold transition-colors">
+          <i data-lucide="copy" class="w-4 h-4"></i> 複製越文
+        </button>
+        <button type="button" id="modal-close" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-jade-950/85 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-gold-200">
+      <div class="relative bg-jade-950">
+        <img id="lightbox-img" src="" alt="實景參考相片" referrerpolicy="no-referrer" onerror="handleImgError(this)" class="w-full max-h-[70vh] object-cover" />
+        <button type="button" id="lightbox-close" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-jade-950/75 hover:bg-jade-950 text-white flex items-center justify-center transition-colors" title="關閉">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+        <div>
+          <div id="lightbox-title" class="font-editorial text-base sm:text-lg font-bold text-jade-950"></div>
+          <div id="lightbox-sub" class="text-xs text-slate-500 mt-0.5">實景參考相片（點擊背景或右上角關閉）</div>
+        </div>
+        <button type="button" id="lightbox-close-btn" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 shrink-0">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-jade-950 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-gold-400/30 flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-gold-400"></i>
+    <span id="toast-msg">已更新</span>
+  </div>
+
+  <script>
+    // ============== REAL REFERENCE PHOTOS (UNIQUE PER PLACE) ==============
+    const PHOTOS = {
+      // Hotel (2 distinct real photos)
+      hotel: "https://ak-d.tripcdn.com/images/1mc0o12000pg0a4svAA71_R_960_660_R5_D.jpg",
+      hotel_pool: "https://www.lachateauhotel.com/storage/app/uploads/public/6a3/4c3/864/thumb_842_1200_630_0_0_crop.jpg",
+
+      // Landmarks & Itinerary Stops (unique real photos)
+      binhtay: "https://d2vbr83hnyiux1.cloudfront.net/image/975050285728/image_hfvse8msa957lcfuf1n6bn767h",
+      independence: "https://cdn-general.cybassets.com/media/W1siZiIsIjMzMTU0L2Jsb2dzLzYzNDA4L3JldW5pZmljYXRpb24tcGFsYWNlLWd1aWRlXzdlM2Q3YWRkMjU3MWZjMjljMjM0LmpwZWciXSxbInAiLCJ0aHVtYiIsIjUwMHg1MDAiXV0.jpeg?sha=fffd6d40332f58ff",
+      warmuseum: "https://cdn-general.cybassets.com/media/W1siZiIsIjMzMTU0L2Jsb2dzLzYzNDA4L3dhci1yZW1uYW50cy1tdXNldW0tZ3VpZGUtMzIweDI0MF9jMmI1MmNlZmQ2OTEwNjJjMWRkNS5qcGVnIl1d.jpeg?sha=78541dc0137c35f6",
+      postoffice: "https://ak-d.tripcdn.com/images/1mi2m224x9a0ziduc628D.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E",
+      cafeapt: "https://ak-d.tripcdn.com/images/1mi5x224x9b8q5zd9BD48.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E",
+      cuchi: "https://cityhousebooking.com/public/thumbs/720x480x1/100_thumbnail-11-zAZU9vBHV7.webp",
+      mekong: "https://cdn.getyourguide.com/img/location/58c91e63bcc87.jpeg/68.jpg",
+      pinkchurch: "https://cdn.viet-go.com/public/images/attractions/13/b7f6f713-e82a-44c7-ba27-d295926a482b_desktop.webp",
+      thaodien: "https://ak-d.tripcdn.com/images/1mi4k224x90a5iqluADEB.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E",
+      takashimaya: "https://backpackandsnorkel.com/images8/Vietnam-cover-3D.webp",
+      benthanh: "https://static.wixstatic.com/media/093ae2_f117e900fc7b4f2394d2bc3f70bb5fba~mv2.jpg/v1/fill/w_568,h_426,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/093ae2_f117e900fc7b4f2394d2bc3f70bb5fba~mv2.jpg",
+      bookstreet: "https://sundaygo.vn/wp-content/uploads/2026/02/ho-chi-minh-city-book-street.jpg",
+
+      // 13 Restaurants (13 distinct real photos)
+      rest_bep_me_in: "https://prod-pics.guide.michelin.com/api/public/content/58ca3c105bc740f5bf4edca36bd831ac.jpeg?w=600&h=400&format=webp&org_if_sml=1",
+      rest_cuc_gach_quan: "https://prod-pics.guide.michelin.com/api/public/content/adf4f51d94be4a2a943e839f6479bdaa.jpeg?format=webp&w=500&h=500",
+      rest_hoa_tuc: "https://i.autoreserve.com/thumb/800x800/restaurant_image/image/065/570/188/65570188/3e296dad-6b04-4604-905a-d715c78625de.jpg?format=webp",
+      rest_pho_le: "https://phole.vn/upload/filemanager/files/Ph%E1%BB%9F%20Ngon%20Qu%E1%BA%ADn%205.jpg",
+      rest_pizza_4ps: "https://pizza4ps.com/wp-content/uploads/2023/07/Anh-man-hinh-2023-07-24-luc-19.14.54.png",
+      rest_benthanh_princess: "https://dynamic-media.tacdn.com/media/photo-o/2e/f3/6d/a0/caption.jpg?w=674&h=446&s=1",
+      rest_saigon_princess: "https://img.cnt.traveloka.com/tvlk/xpe-asset/GZtqLuOqb-33qvDmG1FcMeN1eFEH7PVvlsdFr2AUBT39jzSxIGG5kZNhhHY-p7nw/2000333681308/Saigon-Princess-Dinner-Cruise-on-Saigon-River-73a0338a-ad8a-4b5f-9d1d-70ef2a1a07d4.jpeg?_src=imagekit&tr=c-at_max,h-250,q-80,w-414",
+      rest_la_brasserie: "https://cms-images.7-eleven.vn/buffet_La_Brasserie_Restaura_4f1b6b5af8.jpg",
+      rest_nha_hang_ngon: "https://ak-d.tripcdn.com/images/fd/tg/g3/M02/71/39/CggYGVYJDLyAYkSdAAN59eV98gE165_Q90.jpg",
+      rest_secret_garden: "https://impresstravel.com/wp-content/uploads/2025/01/Ho-Chi-Minh-Tours-7-scaled.jpg",
+      rest_quan_bui: "https://quan-bui.com/wp-content/uploads/2020/10/118841149_3613442065357212_7758086415831028946_o.jpg",
+      rest_le_corto: "https://ak-d.tripcdn.com/images/0105g12000d60335gB7BA_D_640_320_R5_Q70.png_.webp?proc=autoorient",
+      rest_dim_tu_tac: "https://danielfooddiary.com/wp-content/uploads/2024/03/Dim-Tu-Tac-A-Hidden-Culinary-Gem-in-the-Heart-of-Ho-Chi-Minh-City.jpg",
+
+      // 12 Extra Attractions (12 distinct real photos)
+      ext_landmark81: "https://image.kkday.com/v2/image/get/c_fill%2Cq_75%2Ct_webp%2Cw_430/s1.kkday.com/product_34041/20250722154151_Tcfoj/png",
+      ext_waterbus: "https://cdn-general.cybassets.com/media/W1siZiIsIjMzMTU0L2Jsb2dzLzYzNDA4LzU3YTUyZThjLWQwZmYtNDU0My1iM2MyLWY5MjVmMGQ1YjY2Zl81YTU1N2VmMTJkODUyM2UxYTQ0MS5wbmciXSxbInAiLCJ0aHVtYiIsIjUwMHg1MDAiXV0.png?sha=34331b7033975074",
+      ext_bitexco: "https://ak-d.tripcdn.com/images/1mi65224x9b0jqyaj7852_W_320_0_R5_Q30.jpg?proc=source/trip",
+      ext_buivien: "https://unusualexpedition.com/storage/media/articles/bui-vien-walking-street-at-night/inline-images/bui-vien-walking-street-crowds-neon-signs-saigon-vietnam-ssfi-lg.webp?mt=05340d9a9c612d883464970853d878762ff825dec039b5fa84015f6e98d9e8d1",
+      ext_aoshow: "https://d1noej8wkmilgx.cloudfront.net/media/2024-08-23/ef4ebba4-a5a2-4c58-bf45-7f44030f4ce1.png",
+      ext_finearts: "https://sundaygo.vn/wp-content/uploads/2026/02/ho-chi-minh-city-museum-of-fine-arts.jpg",
+      ext_waterpuppet: "https://res.cloudinary.com/thetripguru/image/upload/f_auto,c_limit,w_1080,q_auto/y42aerfijnrngq1vbekq",
+      ext_saigonzoo: "https://adventure-journey.com/wp-content/uploads/2025/09/saigon-zoo-and-botanical-garden.jpg.webp",
+      ext_miumiu: "https://miumiuspa.com/content/upload/backend/images/thumbnails/Gallery267_LHZOLhcr0y.jpg",
+      ext_headspa: "https://sizspa.com/wp-content/uploads/2024/08/8a2642959c3fd5d2d33ade8f42e80938.jpg",
+      ext_hothiky: "https://cityhousebooking.com/public/upload/post/thumbnail-4-2pDmk6FPqr.png",
+      ext_japantown: "https://cdn-general.cybassets.com/media/W1siZiIsIjMzMTU0L2Jsb2dzLzYzNDA4L2U0YTE4M2RmLTg3OTEtNDU0Ni1iYjliLTBhNGU0M2RlM2NiM18zMGJiY2EzMDExNGZlMzY3ZTc4OC5wbmciXSxbInAiLCJ0aHVtYiIsIjUwMHg1MDAiXV0.png?sha=70312f4581550763"
+    };
+
+    function handleImgError(img) {
+      img.onerror = null;
+      const label = (img.alt || 'Ho Chi Minh City').slice(0, 22).replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0f766e"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><rect x="24" y="24" width="752" height="452" rx="18" fill="none" stroke="#d4af37" stroke-opacity="0.45" stroke-width="2"/><text x="400" y="240" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="28" font-weight="bold">${label}</text><text x="400" y="282" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="16">Ho Chi Minh City · Real Photo Preview</text></svg>`;
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const DAY_HERO_PHOTO = {
+      '1': { key: 'binhtay', caption: '第五郡堤岸百年平西市場鐘樓建築與老城風貌' },
+      '2': { key: 'postoffice', caption: '第一郡法式殖民地標：西貢中央郵政局' },
+      '3': { key: 'mekong', caption: '湄公河三角洲水椰林手搖舢舨水鄉' },
+      '4': { key: 'pinkchurch', caption: '第三郡夢幻粉紅教堂（耶穌聖心堂）' },
+      '5': { key: 'takashimaya', caption: 'Saigon Centre 高島屋與市中心最後掃貨' }
+    };
+
+    const REST_PHOTO_KEY = {
+      'bep-me-in': 'rest_bep_me_in',
+      'cuc-gach-quan': 'rest_cuc_gach_quan',
+      'hoa-tuc': 'rest_hoa_tuc',
+      'pho-le': 'rest_pho_le',
+      'nha-hang-ngon': 'rest_nha_hang_ngon',
+      'secret-garden': 'rest_secret_garden',
+      'quan-bui': 'rest_quan_bui',
+      'benthanh-princess': 'rest_benthanh_princess',
+      'saigon-princess': 'rest_saigon_princess',
+      'la-brasserie': 'rest_la_brasserie',
+      'le-corto': 'rest_le_corto',
+      'dim-tu-tac': 'rest_dim_tu_tac',
+      'pizza-4ps': 'rest_pizza_4ps'
+    };
+
+    const EXTRA_PHOTO_KEY = {
+      'ext-landmark81': 'ext_landmark81',
+      'ext-waterbus': 'ext_waterbus',
+      'ext-bitexco': 'ext_bitexco',
+      'ext-buivien': 'ext_buivien',
+      'ext-aoshow': 'ext_aoshow',
+      'ext-finearts': 'ext_finearts',
+      'ext-waterpuppet': 'ext_waterpuppet',
+      'ext-saigonzoo': 'ext_saigonzoo',
+      'ext-miumiu': 'ext_miumiu',
+      'ext-headspa': 'ext_headspa',
+      'ext-hothiky': 'ext_hothiky',
+      'ext-japantown': 'ext_japantown'
+    };
+
+    function getSlotPhotoKey(day, slot) {
+      if (slot.title.includes('古芝')) return 'cuchi';
+      if (slot.title.includes('湄公河')) return 'mekong';
+      if (slot.title.includes('獨立宮')) return 'independence';
+      if (slot.title.includes('戰爭遺跡')) return 'warmuseum';
+      if (slot.title.includes('咖啡公寓')) return 'cafeapt';
+      if (slot.title.includes('平西市場')) return 'binhtay';
+      if (slot.title.includes('粉紅教堂')) return 'pinkchurch';
+      if (slot.title.includes('草田區')) return 'thaodien';
+      if (slot.title.includes('濱城市場')) return 'benthanh';
+      if (slot.title.includes('泳池放空') || slot.title.includes('悠閒早餐')) return 'hotel_pool';
+      if (slot.title.includes('提取行李')) return 'hotel';
+      if (slot.restaurantId && REST_PHOTO_KEY[slot.restaurantId]) return REST_PHOTO_KEY[slot.restaurantId];
+      if (slot.type === 'hotel') return 'hotel';
+      return DAY_HERO_PHOTO[day] ? DAY_HERO_PHOTO[day].key : 'postoffice';
+    }
+
+    function openLightbox(photoKey, title) {
+      const src = PHOTOS[photoKey];
+      if (!src) return;
+      const img = document.getElementById('lightbox-img');
+      img.alt = title || '胡志明市行程實景參考相片';
+      img.src = src;
+      document.getElementById('lightbox-title').textContent = title || '胡志明市行程實景參考相片';
+      const m = document.getElementById('photo-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const m = document.getElementById('photo-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // ============== GROUNDED ITINERARY DATA (RELAXED 10:00 START + ROUTE COORDS) ==============
+    const HOTEL_COORD = [10.7258, 106.6202];
+    const DAY_COLORS = { '1': '#0d4e3e', '2': '#c45123', '3': '#0f766e', '4': '#be185d', '5': '#a87a2e' };
+
+    const ITINERARY_DATA = [
+      {
+        day: '1',
+        date: '12/26（六）',
+        title: '早機抵埗 × 第五郡堤岸慢遊與酒店休憩',
+        subtitle: '善用 Lachateau Hotel 距堤岸僅 3.6 km 的優勢，首日免奔波第一郡；吃碗米芝蓮牛河、輕鬆逛市場換匯後回酒店小休，晚上歎粵菜或池畔音樂夜。',
+        departBadge: '航班抵埗 10:35 · 午後慢遊',
+        transitNote: '市區短途 10–15 分鐘（機場往酒店約 45 分鐘）',
+        recommendedRests: ['pho-le', 'dim-tu-tac'],
+        slots: [
+          {
+            time: '08:40–10:35',
+            type: 'flight',
+            title: '國泰航空 CX767 香港飛胡志明市',
+            area: '機場',
+            desc: '香港機場 T1 起飛，當地時間 10:35 抵新山一機場 T2（慢香港 1 小時）。12 月底入境人潮較多，建議五人預訂 VIP 快速通關及 7–9 人座專車直接送抵酒店。',
+            transport: '專車接機（約 40–55 分鐘）',
+            mapQuery: 'Tan Son Nhat International Airport',
+            coords: [10.8188, 106.6519],
+            shortName: '新山一機場',
+            legFromPrev: '起點'
+          },
+          {
+            time: '12:15–14:15',
+            type: 'hotel',
+            title: 'Lachateau Hotel 寄存行李 × 第五郡錦麗牛肉粉午餐',
+            area: '第八郡 → 第五郡',
+            desc: '先到酒店（05 Vo Van Kiet St.）輕鬆放下行李，搭 10 分鐘車到第五郡 70 年老字號米芝蓮必比登「Phở Lệ 錦麗牛肉粉」，慢慢享用招牌牛丸生牛肉粉開啟假期。',
+            transport: 'GrabCar 7 座（約 12 分鐘）',
+            mapQuery: 'Pho Le 415 Nguyen Trai Ho Chi Minh City',
+            restaurantId: 'pho-le',
+            coords: [10.7556, 106.6708],
+            shortName: 'Phở Lệ 錦麗牛河',
+            legFromPrev: '12 分鐘 · 3.6 km'
+          },
+          {
+            time: '14:45–17:00',
+            type: 'sight',
+            title: '堤岸百年商埠慢步：平西市場／安東市場 × 金舖換匯',
+            area: '第五郡堤岸',
+            desc: '不必趕場，視體力挑選其一：欣賞 1928 年落成的平西市場（Bình Tây Market）百年鐘樓中庭，或到有冷氣的安東市場買腰果乾貨，順路於第五郡信譽金舖兌換越南盾。17:00 回酒店 Check-in 沖涼小休。',
+            transport: 'GrabCar 7 座（約 8 分鐘）',
+            mapQuery: 'Binh Tay Market Ho Chi Minh City',
+            coords: [10.7495, 106.6510],
+            shortName: '平西／安東市場',
+            legFromPrev: '8 分鐘 · 2.2 km'
+          },
+          {
+            time: '19:00–21:00',
+            type: 'food',
+            title: '堤岸點都得（Dim Tu Tac）晚餐 或 酒店週六池畔 Acoustic Night',
+            area: '第五郡 / 酒店',
+            desc: '休息充足後，可搭 10 分鐘車到 Hùng Vương Plaza 3 樓的 Dim Tu Tac 歎網上可訂位的精緻粵菜點心；或留在 Lachateau Hotel La Garden 泳池畔輕鬆聽週六現場音樂。',
+            transport: 'GrabCar 7 座（約 10 分鐘）',
+            mapQuery: 'Hung Vuong Plaza 126 Hong Bang Ho Chi Minh City',
+            restaurantId: 'dim-tu-tac',
+            coords: [10.7565, 106.6656],
+            shortName: '點都得 Dim Tu Tac',
+            legFromPrev: '10 分鐘 · 2.0 km'
+          }
+        ]
+      },
+      {
+        day: '2',
+        date: '12/27（日）',
+        title: '10:00 輕鬆出發 × 第一郡法式地標慢步 × 西貢河遊船',
+        subtitle: '睡飽吃好早餐 10:00 才出發！第一郡景點全數集中在步行圈內，上午看獨立宮、下午歎咖啡逛書街，傍晚悠閒登船賞聖誕燈海。',
+        departBadge: '10:00 輕鬆出發 · 步行慢遊',
+        transitNote: '往返第一郡各約 25 分鐘，日間景點步行 5–10 分鐘即達',
+        recommendedRests: ['nha-hang-ngon', 'secret-garden', 'benthanh-princess', 'saigon-princess'],
+        slots: [
+          {
+            time: '10:00–12:00',
+            type: 'sight',
+            title: '10:00 酒店出發 → 獨立宮（統一宮，Independence Palace）',
+            area: '第一郡',
+            desc: '週日上午 10:00 沿武文傑大道入城順暢無塞車，約 10:25 抵達參觀 1960 年代總統府大廳、地下指揮室與花園（若對越戰史更有興趣，亦可改訪車程 3 分鐘的戰爭遺跡博物館，兩者擇一最不趕）。',
+            transport: 'GrabCar 7 座（約 25 分鐘）',
+            mapQuery: 'Independence Palace Ho Chi Minh City',
+            coords: [10.7770, 106.6953],
+            shortName: '獨立宮',
+            legFromPrev: '25 分鐘 · 9.3 km'
+          },
+          {
+            time: '12:15–13:45',
+            type: 'food',
+            title: '午餐：Nhà Hàng Ngon（法式老宅越菜）或 Secret Garden',
+            area: '第一郡',
+            desc: '從獨立宮散步 5 分鐘即達百年黃色別墅 Nhà Hàng Ngon（冷氣充足、一次嚐遍全越美食）或優雅天台越菜 Secret Garden，慢慢吃飯吹冷氣避開正午烈日。',
+            transport: '步行 5 分鐘',
+            mapQuery: 'Nha Hang Ngon 160 Pasteur Ho Chi Minh City',
+            restaurantId: 'nha-hang-ngon',
+            coords: [10.7782, 106.6997],
+            shortName: 'Nhà Hàng Ngon',
+            legFromPrev: '步行 5 分鐘'
+          },
+          {
+            time: '14:15–16:45',
+            type: 'cafe',
+            title: '中央郵政局 × 紅教堂外觀 × 阮文平書街 × 咖啡公寓歎下午茶',
+            area: '第一郡步行圈',
+            desc: '飯後步行 3 分鐘參觀艾菲爾風格西貢中央郵政局、於西貢聖母聖殿主教座堂（紅教堂）外觀拍照，漫步綠蔭阮文平書街，再到 42 號咖啡公寓選間面景咖啡店坐下歇腳。',
+            transport: '輕鬆步行串聯',
+            mapQuery: 'The Cafe Apartments 42 Nguyen Hue Ho Chi Minh City',
+            coords: [10.7745, 106.7037],
+            shortName: '郵政局・書街・咖啡公寓',
+            legFromPrev: '步行 6–10 分鐘'
+          },
+          {
+            time: '18:30–21:30',
+            type: 'food',
+            title: '西貢河豪華遊船晚餐（Benthanh Princess / Saigon Princess）',
+            area: '西貢港口 05 號',
+            desc: '18:00 搭 5 分鐘車到 05 Nguyễn Tất Thành 碼頭登船，於微風中享用三至五道式套餐，飽覽 Bitexco 與 Landmark 81 夜景，21:30 下船搭 GrabCar 約 25 分鐘回酒店。',
+            transport: 'GrabCar 7 座（碼頭約 5 分鐘）',
+            mapQuery: 'Saigon Port 05 Nguyen Tat Thanh Ho Chi Minh City',
+            restaurantId: 'benthanh-princess',
+            coords: [10.7682, 106.7082],
+            shortName: '西貢河遊船碼頭',
+            legFromPrev: '車程 5 分鐘'
+          }
+        ]
+      },
+      {
+        day: '3',
+        date: '12/28（一）',
+        title: '私人七人座包車近郊遊 × 酒店放空與越式按摩',
+        subtitle: '預設「輕鬆慢活」：因湄公河距市區約 1.5 小時車程，09:00 專車出發剛剛好，下午 3 點便回酒店泳池休息；若想同日玩古芝地道可切換右上角「經典雙拼」。',
+        departBadge: '遠郊車程 · 09:00 專車出發',
+        transitNote: '五人包 7 座私人專車（獨立冷氣、彈性停靠最舒適）',
+        recommendedRests: ['hoa-tuc', 'bep-me-in', 'pizza-4ps'],
+        slotsRelaxed: [
+          {
+            time: '09:00–13:30',
+            type: 'sight',
+            title: '09:00 專車出發 → 湄公河三角洲（美托＋檳椥）輕鬆半日遊',
+            area: '美托近郊（車程約 1.5 小時）',
+            desc: '因屬遠郊路線提早至 09:00 酒店大堂出發，直達美托乘船遊覽泰山島、品嚐蜂蜜茶與椰子糖、體驗水椰林手搖舢舨，並於水鄉河畔享用象耳魚午餐，完全不趕行程。',
+            transport: '私人 7 座包車（單程約 1.5 小時）',
+            mapQuery: 'My Tho Tourist Boat Station Tien Giang',
+            coords: [10.3541, 106.3646],
+            shortName: '美托湄公河碼頭',
+            legFromPrev: '車程 90 分鐘 · 68 km'
+          },
+          {
+            time: '15:00–17:45',
+            type: 'hotel',
+            title: '返抵 Lachateau Hotel 泳池放空與午睡充電',
+            area: '第八郡酒店',
+            desc: '下午 3 點便舒服回到酒店！五人可自由游泳、午睡或在泳池畔歎杯冰滴咖啡，徹底消除舟車勞頓。',
+            transport: '專車直達酒店大堂',
+            mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City',
+            coords: [10.7258, 106.6202],
+            shortName: 'Lachateau Hotel',
+            legFromPrev: '回程 90 分鐘'
+          },
+          {
+            time: '18:30–21:30',
+            type: 'food',
+            title: '前鴉片工廠 Hoa Túc 現代越菜 × Miu Miu Spa 舒壓',
+            area: '第一郡',
+            desc: '晚間到百年歷史建築中庭 Hoa Túc 享用獲米芝蓮推薦的精緻現代越菜（可訂位），飯後步行至超人氣 Miu Miu Spa 享受 60–90 分鐘精油按摩。',
+            transport: 'GrabCar 7 座（約 25 分鐘）',
+            mapQuery: 'Hoa Tuc 74/7 Hai Ba Trung Ho Chi Minh City',
+            restaurantId: 'hoa-tuc',
+            coords: [10.7785, 106.7034],
+            shortName: 'Hoa Túc 餐廳 & Spa',
+            legFromPrev: '25 分鐘 · 9.6 km'
+          }
+        ],
+        slotsClassic: [
+          {
+            time: '08:00–11:45',
+            type: 'sight',
+            title: '08:00 遠郊提早出發 → 古芝地道（Củ Chi Tunnels）越戰地下迷宮',
+            area: '古芝縣（車程約 1.5 小時）',
+            desc: '因需同日暢遊兩個遠郊景點，提早 08:00 專車出發避開塞車與酷熱。體驗地道入口、參觀戰時陷阱與地下廚房，品嚐游擊隊木薯配花生鹽。',
+            transport: '私人 7 座包車（單程約 1.5 小時）',
+            mapQuery: 'Cu Chi Tunnels Ben Dinh Ho Chi Minh City',
+            coords: [11.1426, 106.4622],
+            shortName: '古芝地道',
+            legFromPrev: '車程 90 分鐘 · 55 km'
+          },
+          {
+            time: '12:30–16:30',
+            type: 'sight',
+            title: '美托（Mỹ Tho）湄公河三角洲水鄉遊',
+            area: '前江省美托',
+            desc: '驅車前往湄公河畔吃象耳魚午餐，乘機動船賞四靈島、品嚐熱帶鮮果與蜂蜜茶，搭乘傳統手搖舢舨穿梭水椰林運河，約 16:30 啟程返市區。',
+            transport: '私人包車＋機動船＋手搖舢舨',
+            mapQuery: 'My Tho Tourist Boat Station Tien Giang',
+            coords: [10.3541, 106.3646],
+            shortName: '美托湄公河',
+            legFromPrev: '車程 95 分鐘'
+          },
+          {
+            time: '18:30–21:30',
+            type: 'food',
+            title: '市區人氣晚餐（Bếp Mẹ Ỉn / Pizza 4P’s）× Miu Miu Spa 按摩',
+            area: '第一郡',
+            desc: '返回第一郡直奔米芝蓮必比登「Bếp Mẹ Ỉn」吃班煎餅與瓦煲魚，或去 Pizza 4P’s 歎手工布拉塔芝士薄餅，飯後直奔 Miu Miu Spa 徹底放鬆。',
+            transport: 'GrabCar 7 座 / 步行',
+            mapQuery: 'Bep Me In 136/9 Le Thanh Ton Ho Chi Minh City',
+            restaurantId: 'bep-me-in',
+            coords: [10.7734, 106.6976],
+            shortName: 'Bếp Mẹ Ỉn 晚餐',
+            legFromPrev: '回市區 90 分鐘'
+          }
+        ]
+      },
+      {
+        day: '4',
+        date: '12/29（二）',
+        title: '10:00 輕鬆出發 × 粉紅教堂 × 草田區慢活 × 週二龍蝦夜',
+        subtitle: '10:00 悠閒出發拍夢幻粉紅教堂，3 分鐘車程即達米芝蓮老宅吃午餐，午後逛第二郡文青草田區，晚上赴日航酒店週二限定龍蝦海鮮夜！',
+        departBadge: '10:00 輕鬆出發 · 美食慢活',
+        transitNote: '跨區行程（第三郡 → 第一郡 → 第二郡 → 日航酒店）',
+        recommendedRests: ['cuc-gach-quan', 'quan-bui', 'la-brasserie', 'le-corto'],
+        slots: [
+          {
+            time: '10:00–11:30',
+            type: 'sight',
+            title: '10:00 酒店出發 → 耶穌聖心堂（粉紅教堂）拍照與對面咖啡店打卡',
+            area: '第三郡',
+            desc: '10:00 輕鬆出發，約 10:30 抵人氣「粉紅教堂」（天主教耶穌聖心堂），可於教堂外庭拍照，再到對面二樓 Cộng Cà Phê 歎杯椰子冰沙咖啡俯拍教堂全景。',
+            transport: 'GrabCar 7 座（約 25–30 分鐘）',
+            mapQuery: 'Tan Dinh Church 289 Hai Ba Trung Ho Chi Minh City',
+            coords: [10.7890, 106.6906],
+            shortName: '粉紅教堂（耶穌聖心堂）',
+            legFromPrev: '28 分鐘 · 10.2 km'
+          },
+          {
+            time: '11:45–13:30',
+            type: 'food',
+            title: '午餐：Cục Gạch Quán（米芝蓮老宅家常越菜）',
+            area: '第一郡北側',
+            desc: '距粉紅教堂僅 3 分鐘車程！由法國建築師修復的百年老宅，主打無味精少油南越家庭料理，必點香茅脆豆腐、荷葉包飯與焦糖魚，預訂 12:00 座位最從容。',
+            transport: 'GrabCar 7 座（3 分鐘）或步行 8 分鐘',
+            mapQuery: 'Cuc Gach Quan 10 Dang Tat Ho Chi Minh City',
+            restaurantId: 'cuc-gach-quan',
+            coords: [10.7916, 106.6903],
+            shortName: 'Cục Gạch Quán',
+            legFromPrev: '3 分鐘 · 0.6 km'
+          },
+          {
+            time: '14:00–16:30',
+            type: 'cafe',
+            title: '第二郡草田區（Thảo Điền）精品選物與手工朱古力慢活',
+            area: '第二郡（Thủ Đức）',
+            desc: '搭 15 分鐘車過橋到歐美外籍人士聚居的綠意社區，逛 Maison Marou 旗艦店歎熱朱古力、打卡獨立咖啡館與生活選物店（若逛累亦可提早回酒店稍作梳洗）。',
+            transport: 'GrabCar 7 座（約 15–20 分鐘）',
+            mapQuery: 'Thao Dien Ho Chi Minh City',
+            restaurantId: 'quan-bui',
+            coords: [10.8045, 106.7336],
+            shortName: '草田區 Thảo Điền',
+            legFromPrev: '18 分鐘 · 5.2 km'
+          },
+          {
+            time: '18:00–21:00',
+            type: 'food',
+            title: '日航酒店 La Brasserie 週二龍蝦海鮮自助餐（選逛阮惠燈飾）',
+            area: '第一郡西側',
+            desc: '把握星期二限定！La Brasserie 無限供應冰鎮龍蝦、龍蝦刺身、生蠔與帝王蟹腳，配紅白酒任飲（務必提早預訂）。飯後如仍有精力可逛阮惠步行街聖誕燈飾，否則 20 分鐘直返酒店！',
+            transport: 'GrabCar 7 座（飯後回酒店僅 20 分鐘）',
+            mapQuery: 'Hotel Nikko Saigon 235 Nguyen Van Cu Ho Chi Minh City',
+            restaurantId: 'la-brasserie',
+            coords: [10.7641, 106.6829],
+            shortName: '日航 La Brasserie',
+            legFromPrev: '22 分鐘 · 7.5 km'
+          }
+        ]
+      },
+      {
+        day: '5',
+        date: '12/30（三）',
+        title: '10:00 自然醒退房 × 高島屋輕鬆掃貨 × 安心返港',
+        subtitle: '最後一天睡到自然醒，10:00 吃早餐整理戰利品退房，中午於高島屋吹冷氣一站式買手信兼吃告別午餐，16:00 準時出發機場零壓力。',
+        departBadge: '10:00 自然醒退房 · 鬆動返港',
+        transitNote: '16:00 務必從酒店準時出發（避開下班塞車＋年尾機場人潮）',
+        recommendedRests: ['pizza-4ps', 'dim-tu-tac', 'bep-me-in'],
+        slots: [
+          {
+            time: '10:00–11:00',
+            type: 'hotel',
+            title: '酒店自然醒早餐 × 整理行李與辦理退房寄存',
+            area: '第八郡酒店',
+            desc: '毋須早起！10:00 悠閒享用早餐、收拾所有咖啡豆與腰果手信，約 11:00 辦理退房並將大件行李寄存禮賓部。',
+            transport: '酒店內',
+            mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City',
+            coords: [10.7258, 106.6202],
+            shortName: 'Lachateau 退房',
+            legFromPrev: '起點'
+          },
+          {
+            time: '11:30–14:30',
+            type: 'sight',
+            title: 'Saigon Centre 高島屋一站式掃貨 × 告別午餐（Pizza 4P’s / 點都得）',
+            area: '第一郡',
+            desc: '於全冷氣的 Saigon Centre 輕鬆買齊 Marou 朱古力、L’Usine 精品與越南咖啡（就在旁邊的 Pizza 4P’s 或 5 樓 Dim Tu Tac 享用告別午餐，不用再急趕戶外市場）。',
+            transport: 'GrabCar 7 座（約 25 分鐘）',
+            mapQuery: 'Saigon Centre 65 Le Loi Ho Chi Minh City',
+            restaurantId: 'pizza-4ps',
+            coords: [10.7730, 106.7008],
+            shortName: 'Saigon Centre 高島屋',
+            legFromPrev: '25 分鐘 · 9.4 km'
+          },
+          {
+            time: '15:00–16:00',
+            type: 'hotel',
+            title: '提早返回 Lachateau Hotel 提取行李與大堂小休',
+            area: '第八郡酒店',
+            desc: '預留充裕緩衝時間返回酒店取回行李、最後核對五人護照、登機證及退稅單，輕鬆等候專車。',
+            transport: 'GrabCar 7 座（約 25 分鐘）',
+            mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City',
+            coords: [10.7258, 106.6202],
+            shortName: '返酒店取行李',
+            legFromPrev: '25 分鐘 · 9.4 km'
+          },
+          {
+            time: '16:00–23:25',
+            type: 'flight',
+            title: '16:00 準時出發機場 → 國泰 CX764 返港',
+            area: '新山一機場 T2 → 香港 T1',
+            desc: '預訂 7–9 人座專車 16:00 準時出發，預計 17:00 抵 T2 辦理登機與出境。CX764 19:45 起飛，預計香港時間 23:25 平安返抵香港！',
+            transport: '專車送機（約 50–60 分鐘）',
+            mapQuery: 'Tan Son Nhat International Airport',
+            coords: [10.8188, 106.6519],
+            shortName: '新山一機場 T2',
+            legFromPrev: '55 分鐘 · 11.9 km'
+          }
+        ]
+      }
+    ];
+
+    // ============== 13 VERIFIED RESTAURANTS ==============
+    const RESTAURANTS_DATA = [
+      {
+        id: 'bep-me-in',
+        name: 'Bếp Mẹ Ỉn（Lê Thánh Tôn 店）',
+        badge: '2026 米芝蓮必比登',
+        badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200',
+        category: 'michelin',
+        area: 'd1',
+        areaLabel: '第一郡・濱城市場旁',
+        bestDay: 'Day 3 晚餐 / Day 5 午餐',
+        hours: '每日 10:30 – 22:30',
+        priceVnd: '約 200,000–350,000 VND / 位',
+        priceHkd: '約 HK$65–110 / 位',
+        address: '136/9 Lê Thánh Tôn, Phường Bến Thành, Quận 1',
+        phone: '+84 28 2211 1119',
+        dishes: ['脆皮越式煎餅（Bánh Xèo）', '椰青蟹肉炒飯', '焦糖瓦煲豬肉', '青木瓜沙律'],
+        whyFive: '可經米芝蓮官網免費線上訂位，價格親民且份量適合五人多點分享，位置極近濱城市場與高島屋。',
+        bookingUrl: 'https://guide.michelin.com/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/bep-me-in-le-thanh-ton',
+        bookingLabel: '米芝蓮官網免費訂位'
+      },
+      {
+        id: 'cuc-gach-quan',
+        name: 'Cục Gạch Quán（老宅越菜）',
+        badge: '米芝蓮指南・團體首選',
+        badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200',
+        category: 'michelin',
+        area: 'd3',
+        areaLabel: '第一郡新定區・近粉紅教堂',
+        bestDay: 'Day 4 午餐（步行 5 分鐘）',
+        hours: '每日 09:00 – 23:30（務必預約）',
+        priceVnd: '約 350,000–550,000 VND / 位',
+        priceHkd: '約 HK$110–170 / 位',
+        address: '10 Đặng Tất, Phường Tân Định, Quận 1',
+        phone: '+84 28 3848 0144',
+        dishes: ['香茅脆炸手工豆腐', '越式蟹肉酸湯', '古法瓦煲燜魚', '軟殼蟹青芒果'],
+        whyFive: '法式復古別墅改建，米芝蓮指南特別標註「Good for Groups」，無味精少油家常菜，長輩小孩都會喜歡。',
+        bookingUrl: 'https://guide.michelin.com/us/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/cuc-gach-quan',
+        bookingLabel: '查看米芝蓮與訂位資訊'
+      },
+      {
+        id: 'hoa-tuc',
+        name: 'Hoa Túc（前鴉片工廠現代越菜）',
+        badge: '米芝蓮指南・法式庭園',
+        badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200',
+        category: 'michelin',
+        area: 'd1',
+        areaLabel: '第一郡・大劇院旁',
+        bestDay: 'Day 3 晚餐 / Day 4 晚餐',
+        hours: '每日 11:00 – 22:00',
+        priceVnd: '約 350,000–600,000 VND / 位',
+        priceHkd: '約 HK$110–185 / 位',
+        address: '74/7 Hai Bà Trưng, Phường Sài Gòn, Quận 1',
+        phone: '+84 28 3825 1676',
+        dishes: ['粉紅柚子蟹肉鮮蝦沙律', '檳榔葉烤牛肉配米網（Bò Lá Lốt）', '脆皮春卷拼盤'],
+        whyFive: '1900 年代初鴉片工廠改建的優雅露天與室內庭園，米芝蓮標註適合團體聚餐，距離大劇院與 Miu Miu Spa 很近。',
+        bookingUrl: 'https://hoatuc.com/vi/',
+        bookingLabel: '前往官網預約'
+      },
+      {
+        id: 'pho-le',
+        name: 'Phở Lệ（錦麗牛肉粉・第五郡總店）',
+        badge: '米芝蓮必比登・70年老字號',
+        badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200',
+        category: 'michelin',
+        area: 'd5',
+        areaLabel: '第五郡堤岸（距酒店 10 分鐘）',
+        bestDay: 'Day 1 抵埗午餐',
+        hours: '每日 05:30 – 00:00（只收現金）',
+        priceVnd: '約 90,000–110,000 VND / 碗',
+        priceHkd: '約 HK$28–35 / 碗',
+        address: '413–415 Nguyễn Trãi, Phường 7, Quận 5',
+        phone: '+84 28 3923 4008',
+        dishes: ['綜合全牛粉（生牛肉＋牛腩＋牛筋＋牛丸）', '招牌手打彈牙牛丸', '半熟水波蛋'],
+        whyFive: '全胡志明市最具代表性的南越甜香牛骨湯河！總店就在第五郡，二樓有冷氣大桌，抵埗寄存行李後立刻去吃超順路。',
+        bookingUrl: 'https://phole.vn/contact',
+        bookingLabel: '查看官網與分店資訊'
+      },
+      {
+        id: 'pizza-4ps',
+        name: 'Pizza 4P’s（Bến Thành 旗艦店）',
+        badge: '人氣必吃・自製水牛芝士',
+        badgeStyle: 'bg-amber-50 text-amber-800 border-amber-200',
+        category: 'western_cantonese',
+        area: 'd1',
+        areaLabel: '第一郡・濱城市場旁',
+        bestDay: 'Day 3 晚餐 / Day 5 午餐',
+        hours: '一至六 11:00–00:00 · 日 11:00–23:00',
+        priceVnd: '約 350,000–550,000 VND / 位',
+        priceHkd: '約 HK$110–170 / 位',
+        address: '08 Thủ Khoa Huân, Phường Bến Thành, Quận 1',
+        phone: '1900 6043',
+        dishes: ['原球手工 Burrata 巴馬火腿薄餅', '濃郁蟹肉番茄忌廉意粉', '三文魚刺身薄餅'],
+        whyFive: '紅遍全亞洲的越南日系手工薄餅名店！官網支援 30 日內即時線上訂位，五人可拼多款雙拼薄餅與意粉，營業至午夜。',
+        bookingUrl: 'https://booking.pizza4ps.com/',
+        bookingLabel: '官網即時線上訂位'
+      },
+      {
+        id: 'benthanh-princess',
+        name: 'Benthanh Princess 豪華遊船晚餐',
+        badge: '5.0★ 滿分口碑・72h免費取消',
+        badgeStyle: 'bg-gold-100 text-gold-700 border-gold-200',
+        category: 'cruise_buffet',
+        area: 'd1',
+        areaLabel: '西貢港 5 號碼頭',
+        bestDay: 'Day 2 晚餐（18:00 登船）',
+        hours: '18:00 登船 · 19:30–21:30 航行',
+        priceVnd: '約 950,000–1,450,000 VND / 位',
+        priceHkd: '約 HK$295–450 / 位',
+        address: 'Saigon Port 05, Đường Nguyễn Tất Thành',
+        phone: '+84 32 822 7878',
+        dishes: ['多款歐亞套餐（含素食與兒童餐）', '現場樂隊演奏', '桌邊近景魔術表演'],
+        whyFive: '官網可直接選 12 月日期與五人席位即時預訂，含稅與服務費，五人同桌賞西貢河聖誕夜景儀式感十足。',
+        bookingUrl: 'https://www.benthanhprincess.com.vn/en/booking/ve-nuoc-du-ngoan-200aa724b3',
+        bookingLabel: '官網即時訂船位'
+      },
+      {
+        id: 'saigon-princess',
+        name: 'Saigon Princess 西貢公主號',
+        badge: '經典法式遊船・線上即訂',
+        badgeStyle: 'bg-gold-100 text-gold-700 border-gold-200',
+        category: 'cruise_buffet',
+        area: 'd1',
+        areaLabel: '西貢港 5 號碼頭',
+        bestDay: 'Day 2 晚餐備選',
+        hours: '每日 18:15 – 21:30',
+        priceVnd: '套餐 980,000 VND 起 / 位',
+        priceHkd: '約 HK$300 起 / 位',
+        address: 'Saigon Port 05, Đường Nguyễn Tất Thành',
+        phone: '+84 888 901 068',
+        dishes: ['3 至 5 道式精緻西越融合套餐', '360 度頂層觀景甲板'],
+        whyFive: '三層法式典雅遊船，官網提供日曆線上預訂，若 Benthanh Princess 該晚爆滿可作同級首選替代。',
+        bookingUrl: 'https://www.saigonprincess.com.vn/calendar',
+        bookingLabel: '官網日曆線上預訂'
+      },
+      {
+        id: 'la-brasserie',
+        name: 'La Brasserie（Hotel Nikko Saigon）',
+        badge: '週一二限定・無限龍蝦刺身',
+        badgeStyle: 'bg-jade-50 text-jade-800 border-jade-200',
+        category: 'cruise_buffet',
+        area: 'd1',
+        areaLabel: '第一郡西側・較近酒店',
+        bestDay: 'Day 4（12/29 週二）告別晚餐',
+        hours: '晚市自助餐 18:00 – 22:00',
+        priceVnd: '1,650,000 VND++ / 位（含酒水暢飲）',
+        priceHkd: '約 HK$580 / 位（連稅費）',
+        address: '2/F, Hotel Nikko Saigon, 235 Nguyễn Văn Cừ, Quận 1',
+        phone: '+84 28 3929 5520',
+        dishes: ['週一二限定龍蝦刺身', '生蠔、長腳蟹與烤大蝦', '和牛與日式刺身', '紅白酒／啤酒無限暢飲'],
+        whyFive: 'Day 4 剛好是星期二！250 個寬敞座位最適合五人慶祝告別晚餐，且位處第一郡西側，飯後回酒店只需 20 分鐘。',
+        bookingUrl: 'https://hotelnikkosaigon.com.vn/dining/la-brasserie-restaurant/',
+        bookingLabel: '日航酒店官網訂座'
+      },
+      {
+        id: 'nha-hang-ngon',
+        name: 'Nhà Hàng Ngon（160 Pasteur）',
+        badge: '殖民大宅・300+ 越式名菜',
+        badgeStyle: 'bg-teal-50 text-teal-800 border-teal-200',
+        category: 'vietnamese',
+        area: 'd1',
+        areaLabel: '第一郡・近獨立宮與郵政局',
+        bestDay: 'Day 2 午餐',
+        hours: '每日 07:30 – 22:30',
+        priceVnd: '約 350,000–520,000 VND / 位',
+        priceHkd: '約 HK$110–160 / 位',
+        address: '160 Pasteur, Phường Bến Nghé, Quận 1',
+        phone: '+84 28 3827 7131',
+        dishes: ['即製脆皮煎餅（Bánh Xèo）', '順化牛肉粉（Bún Bò Huế）', '燒鴨與各式街頭小食'],
+        whyFive: '殖民地別墅結合開放式廚房檔口，圖文菜單極易點菜，讓五位旅伴一次安心吃遍乾淨版越南北中南街頭名菜。',
+        bookingUrl: 'https://nhahangngon.com.vn/',
+        bookingLabel: '官網線上訂座'
+      },
+      {
+        id: 'secret-garden',
+        name: 'Secret Garden（秘密花園天台越菜）',
+        badge: '燈籠天台庭園・打卡名店',
+        badgeStyle: 'bg-teal-50 text-teal-800 border-teal-200',
+        category: 'vietnamese',
+        area: 'd1',
+        areaLabel: '第一郡・距郵政局步行 3 分鐘',
+        bestDay: 'Day 2 午餐備選',
+        hours: '每日 10:00–15:00 · 17:00–22:00',
+        priceVnd: '約 150,000–250,000 VND / 位',
+        priceHkd: '約 HK$50–80 / 位',
+        address: '158 Bis/40-41 Pasteur, Quận 1（乘電梯至頂樓）',
+        phone: '+84 90 687 0102',
+        dishes: ['越式焦糖燜五花肉', '蓮藕鮮蝦沙律', '香烤原條河魚', '新鮮米紙春卷'],
+        whyFive: '藏身老舊公寓頂樓的驚喜天台花園，滿佈綠植與彩色燈籠，價錢親民且氣氛絕佳，建議致電或 Facebook 預約。',
+        bookingUrl: 'https://www.facebook.com/secretgarden158pasteur',
+        bookingLabel: '前往專頁預約訂座'
+      },
+      {
+        id: 'quan-bui',
+        name: 'Quán Bụi（Original / Thảo Điền Garden）',
+        badge: '印支復古・戶外庭園推介',
+        badgeStyle: 'bg-teal-50 text-teal-800 border-teal-200',
+        category: 'vietnamese',
+        area: 'thaodien',
+        areaLabel: '第一郡 / 第二郡草田區',
+        bestDay: 'Day 3 晚餐 或 Day 4 草田區',
+        hours: '每日 07:00 – 23:00',
+        priceVnd: '約 300,000–500,000 VND / 位',
+        priceHkd: '約 HK$95–155 / 位',
+        address: '19 Ngô Văn Năm (Q1) / 55 Ngô Quang Huy (Thảo Điền)',
+        phone: '+84 934 151 099',
+        dishes: ['傳統越式家庭菜拼盤', '蒜蓉炒空心菜', '炸蟹肉春卷', '黑椒瓦煲牛肉'],
+        whyFive: '口碑極穩定的印支復古越菜集團，草田區 Garden 分店更獲 2026 戶外座位推介，座位寬敞適合五人慢食。',
+        bookingUrl: 'https://quan-bui.com/vi/',
+        bookingLabel: '前往官網預約'
+      },
+      {
+        id: 'le-corto',
+        name: 'Le Corto（法式精緻料理）',
+        badge: '名廚主理・桌邊火焰牛扒',
+        badgeStyle: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        category: 'western_cantonese',
+        area: 'd1',
+        areaLabel: '第一郡・近白騰碼頭',
+        bestDay: 'Day 4 晚餐備選',
+        hours: '午 11:00–15:00（日至五）· 晚 17:30–22:00',
+        priceVnd: '約 800,000–1,400,000 VND / 位',
+        priceHkd: '約 HK$250–430 / 位',
+        address: '5D Nguyễn Siêu, Phường Bến Nghé, Quận 1',
+        phone: '+84 28 3822 0671',
+        dishes: ['桌邊干邑火焰牛扒', '威靈頓牛柳（Beef Wellington）', '法國焗蝸牛與香煎鵝肝'],
+        whyFive: '由名廚 Sakal Phoeung 主理，以香港一半價錢享受正宗法式 Fine Dining，官網須至少提前 24 小時預訂。',
+        bookingUrl: 'https://lecortovietnam.com/',
+        bookingLabel: '官網 Book Now 預訂'
+      },
+      {
+        id: 'dim-tu-tac',
+        name: 'Dim Tu Tac（點都得・堤岸／高島屋店）',
+        badge: '線上直訂 5 人大桌・港式粵菜',
+        badgeStyle: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        category: 'western_cantonese',
+        area: 'd5',
+        areaLabel: '第五郡堤岸（近酒店）/ 高島屋',
+        bestDay: 'Day 1 晚餐 / Day 5 高島屋午餐',
+        hours: '平日 10:00–22:00 · 週末 09:00–22:00',
+        priceVnd: '約 350,000–500,000 VND / 位',
+        priceHkd: '約 HK$110–155 / 位',
+        address: 'Hùng Vương Plaza 3/F, 126 Hồng Bàng (堤岸) / Saigon Centre 5/F (Q1)',
+        phone: '+84 28 3826 6668',
+        dishes: ['招牌流沙包與小籠包', '脆皮燒鵝與片皮鴨', '生猛海鮮小炒'],
+        whyFive: '官網直接支援選擇「5 people」與分店線上訂位。堤岸分店就在酒店附近，首晚想吃熟悉合胃口的中菜超方便。',
+        bookingUrl: 'https://www.dimtutac.com/reservation',
+        bookingLabel: '官網直接選 5 人訂位'
+      }
+    ];
+
+    // ============== 12 EXTRA ATTRACTIONS & EXPERIENCES ==============
+    const EXTRAS_DATA = [
+      {
+        id: 'ext-landmark81',
+        name: 'Landmark 81 SkyView 觀景台',
+        category: 'view',
+        catLabel: '高空夜景',
+        area: '平盛郡（距草田區 10 分鐘）',
+        hours: '10:00 – 22:00（最後入場 21:00）',
+        price: '平日成人 300,000 VND（140cm 以下半價）',
+        desc: '越南最高摩天大樓（461.3 米），79–81 樓設 360 度玻璃觀景台、SkyTouch 玻璃橋與 370 米高空 Miwaku 咖啡廊，極適合 Day 4 草田區後順路看日落。',
+        suggestedDay: '4',
+        mapQuery: 'Landmark 81 SkyView Ho Chi Minh City',
+        linkUrl: 'https://www.kkday.com/en/product/34041-landmark-81-saigon-ticket',
+        linkLabel: '查看門票資訊'
+      },
+      {
+        id: 'ext-aoshow',
+        name: 'A O Show 越南竹馬戲（大劇院）',
+        category: 'culture',
+        catLabel: '藝文表演',
+        area: '第一郡・胡志明市大劇院',
+        hours: '晚間場次（約 18:00，片長 1 小時）',
+        price: '視座位分區而定（官網線上選位）',
+        desc: '被譽為「越南太陽劇團」，以巨型竹籃、雜技與現場民族樂器演繹越南鄉村與城市變遷，無語言隔閡且於百年法式大劇院內演出，一家大小皆讚嘆。',
+        suggestedDay: '4',
+        mapQuery: 'Saigon Opera House Ho Chi Minh City',
+        linkUrl: 'https://www.luneproduction.com/ao-show',
+        linkLabel: 'Lune 官網購票'
+      },
+      {
+        id: 'ext-waterbus',
+        name: 'Saigon Waterbus 西貢水上巴士',
+        category: 'view',
+        catLabel: '高空夜景',
+        area: '白騰碼頭（10B Tôn Đức Thắng）',
+        hours: '短線往返 Bình An 10:00 – 23:00',
+        price: '單程僅 15,000 VND（來回 30,000 ₫ ≈ HK$9！）',
+        desc: '超高性價比西貢河黃昏遊船替代方案！乘短線由白騰碼頭至 Bình An 站，沿途經過巴松大橋與 Landmark 81，記得買來回票並坐船尾吹河風。',
+        suggestedDay: '2',
+        mapQuery: 'Bach Dang Pier Saigon Waterbus',
+        linkUrl: 'https://www.lanytrip.com/en/blogs/south-vietnam-attractions/saigon-waterbus-guide',
+        linkLabel: '查看航班攻略'
+      },
+      {
+        id: 'ext-finearts',
+        name: '胡志明市美術館（Fine Arts Museum）',
+        category: 'culture',
+        catLabel: '藝文表演',
+        area: '第一郡・濱城市場步行 5 分鐘',
+        hours: '每日 08:00 – 17:00',
+        price: '成人 30,000 VND · 60歲以上及6歲以下免費',
+        desc: '鵝黃色法中合璧華僑富商豪宅，內有復古花磚地、彩繪玻璃窗與旋轉樓梯，館藏逾 22,000 件越南漆畫與雕塑，打卡與避暑一流。',
+        suggestedDay: '5',
+        mapQuery: 'Ho Chi Minh City Museum of Fine Arts',
+        linkUrl: 'https://sundaygo.vn/en/ho-chi-minh-city-museum-of-fine-arts/',
+        linkLabel: '參觀指南'
+      },
+      {
+        id: 'ext-miumiu',
+        name: 'Miu Miu Spa 1 & 2（人氣日系按摩）',
+        category: 'spa',
+        catLabel: '按摩放鬆',
+        area: '第一郡日本街（Chu Mạnh Trinh）',
+        hours: '09:30 – 23:00（1店休週二、2店休週三）',
+        price: '60–90 分鐘約 450,000–700,000 VND',
+        desc: '胡志明市口碑極高且明碼實價的正規 Spa，主打熱石、薑油精油、指壓與洗頭，附設儲物櫃與淋浴。五人同行務必提前透過官網或 WhatsApp 預約！',
+        suggestedDay: '3',
+        mapQuery: 'Miu Miu Spa 2B Chu Manh Trinh Ho Chi Minh City',
+        linkUrl: 'https://miumiuspa.com/booking',
+        linkLabel: '官網 / WhatsApp 預約'
+      },
+      {
+        id: 'ext-hothiky',
+        name: 'Hồ Thị Kỷ 鮮花市集與街頭夜市',
+        category: 'market',
+        catLabel: '夜市散步',
+        area: '第十郡（距第五郡／酒店僅 15 分鐘）',
+        hours: '美食夜市約 17:00 – 23:00 最熱鬧',
+        price: '免費入場（小食每份 20,000–50,000 ₫）',
+        desc: '西貢最大 24 小時批發花市兼地道美食巷！烤牛肉串、越式薄餅（Bánh Tráng Nướng）、海鮮燒烤與榴槤甜品林立，離 Lachateau Hotel 很近。',
+        suggestedDay: '1',
+        mapQuery: 'Ho Thi Ky Flower Market Ho Chi Minh City',
+        linkUrl: 'https://www.google.com/maps/search/?api=1&query=Ho+Thi+Ky+Flower+Market+Ho+Chi+Minh+City',
+        linkLabel: '地圖位置'
+      },
+      {
+        id: 'ext-saigonzoo',
+        name: '西貢動植物園（Saigon Zoo & Botanical Gardens）',
+        category: 'culture',
+        catLabel: '藝文自然',
+        area: '第一郡・2 Nguyễn Bỉnh Khiêm（近粉紅教堂）',
+        hours: '每日 07:00 – 18:30',
+        price: '成人約 60,000 ₫（約 HK$19）',
+        desc: '建於 1864 年、全球最古老動植物園之一！園內古樹參天、蘭花園與法式溫室林蔭清幽，適合一家人散步避暑打卡，Day 4 拍完粉紅教堂後搭車約 8 分鐘即達。',
+        suggestedDay: '4',
+        mapQuery: 'Saigon Zoo and Botanical Gardens Ho Chi Minh City',
+        linkUrl: 'https://www.google.com/maps/search/?api=1&query=Saigon+Zoo+and+Botanical+Gardens+Ho+Chi+Minh+City',
+        linkLabel: '地圖位置'
+      },
+      {
+        id: 'ext-japantown',
+        name: '西貢日本街（Lê Thánh Tôn 巷弄）',
+        category: 'market',
+        catLabel: '夜市散步',
+        area: '第一郡・近大劇院與 Miu Miu Spa',
+        hours: '傍晚 17:30 後居酒屋與拉麵最熱鬧',
+        price: '免費散步',
+        desc: '充滿京都小巷氛圍的日籍社區，集結正宗博多拉麵、炭火燒鳥居酒屋、甜品店與高質日式按摩，晚上散步非常有異國情調。',
+        suggestedDay: '3',
+        mapQuery: 'Japan Town Le Thanh Ton Ho Chi Minh City',
+        linkUrl: 'https://www.google.com/maps/search/?api=1&query=Japan+Town+Le+Thanh+Ton+Ho+Chi+Minh+City',
+        linkLabel: '地圖位置'
+      },
+      {
+        id: 'ext-bitexco',
+        name: 'Bitexco 金融塔 Saigon Skydeck',
+        category: 'view',
+        catLabel: '高空夜景',
+        area: '第一郡・阮惠步行街旁',
+        hours: '每日 09:30 – 21:30',
+        price: '成人約 240,000 VND',
+        desc: '49 樓蓮花造型地標觀景台，就在第一郡核心與咖啡公寓旁，適合 Day 2 下午登船前順道俯瞰西貢河彎道與城市黃昏。',
+        suggestedDay: '2',
+        mapQuery: 'Bitexco Financial Tower Saigon Skydeck',
+        linkUrl: 'https://www.google.com/maps/search/?api=1&query=Bitexco+Financial+Tower+Saigon+Skydeck',
+        linkLabel: '地圖位置'
+      },
+      {
+        id: 'ext-waterpuppet',
+        name: '金龍水上木偶劇院（Golden Dragon）',
+        category: 'culture',
+        catLabel: '藝文表演',
+        area: '第一郡・騷壇公園旁',
+        hours: '每日晚間場次（約 17:00 / 18:30）',
+        price: '約 300,000 VND / 位',
+        desc: '欣賞越南千年非物質文化遺產水上木偶戲，現場民樂配樂生動活潑，片長約 50 分鐘，特別適合帶長輩或小朋友感受傳統文化。',
+        suggestedDay: '2',
+        mapQuery: 'Golden Dragon Water Puppet Theatre Ho Chi Minh City',
+        linkUrl: 'https://www.google.com/maps/search/?api=1&query=Golden+Dragon+Water+Puppet+Theatre',
+        linkLabel: '地圖位置'
+      },
+      {
+        id: 'ext-buivien',
+        name: '范五老街 / 碧文步行街（Bùi Viện）',
+        category: 'market',
+        catLabel: '夜市散步',
+        area: '第一郡西側',
+        hours: '20:00 – 深夜',
+        price: '免費感受霓虹夜色',
+        desc: '胡志明市最狂歡的霓虹酒吧夜市，街頭表演、現場樂隊與平價生啤林立；若想體驗熱鬧西貢夜生活可來走一圈（注意保管隨身財物）。',
+        suggestedDay: '3',
+        mapQuery: 'Bui Vien Walking Street Ho Chi Minh City',
+        linkUrl: 'https://www.google.com/maps/search/?api=1&query=Bui+Vien+Walking+Street',
+        linkLabel: '地圖位置'
+      },
+      {
+        id: 'ext-headspa',
+        name: '越式養生洗頭＋採耳水療體驗',
+        category: 'spa',
+        catLabel: '按摩放鬆',
+        area: '第一郡 / 第五郡多間分店',
+        hours: '每日 10:00 – 22:00',
+        price: '60 分鐘約 250,000–450,000 VND',
+        desc: '香港遊客近年赴越必試！包含草本頭療、水循環水柱沖洗、肩頸熱敷按摩與敷面膜，Day 5 返港前或 Day 1 落機後去按最寫意。',
+        suggestedDay: '5',
+        mapQuery: 'Vietnamese Hair Wash Spa District 1 Ho Chi Minh City',
+        linkUrl: 'https://www.google.com/maps/search/?api=1&query=Vietnamese+Hair+Wash+Spa+District+1+Ho+Chi+Minh+City',
+        linkLabel: '搜尋附近好評店'
+      }
+    ];
+
+    // ============== VIETNAMESE PHRASE CARDS ==============
+    const PHRASE_CARDS = [
+      { id: 'hotel', tag: '給 Grab / 司機看', vi: 'Cho tôi đến Khách sạn Lachateau, số 5 Võ Văn Kiệt, Phường Phú Định.', zh: '請載我們到 Lachateau Hotel（武文傑大道 5 號，富定坊）。', note: '出門迷路或回程直接全螢幕出示給司機' },
+      { id: 'airport', tag: 'Day 5 返機場', vi: 'Cho tôi đến Sân bay Tân Sơn Nhất, Ga Quốc tế (T2).', zh: '請載我們到新山一機場「國際線航廈 T2」。', note: '注意國際線是 T2，勿去錯國內線 T1' },
+      { id: 'fivepax', tag: '餐廳入座', vi: 'Nhóm tôi có 5 người. Tôi đã đặt bàn trước.', zh: '我們一行五人，我已經提前訂位了。', note: '入座米芝蓮餐廳或遊船時出示' },
+      { id: 'nocoriander', tag: '飲食忌口', vi: 'Không hành, không ngò (rau mùi), ít cay nhé!', zh: '走蔥、走芫荽（香菜）、少辣，謝謝！', note: '如只需走芫荽可指著「không ngò」' },
+      { id: 'lessice', tag: '越式咖啡', vi: 'Cho tôi ít đá, ít đường nhé!', zh: '請給我少冰、少甜，謝謝！', note: '越南冰咖啡預設冰塊極多且偏甜' },
+      { id: 'bill', tag: '餐廳結帳', vi: 'Tính tiền giúp tôi nhé! Có thể trả bằng thẻ không?', zh: '唔該埋單！請問可以碌卡嗎？', note: '老字號牛河（如 Phở Lệ）通常只收現金' },
+      { id: 'howmuch', tag: '市場購物', vi: 'Cái này bao nhiêu tiền? Bớt chút được không?', zh: '這個多少錢？可以便宜一點嗎？', note: '適用於濱城市場與平西市場議價' },
+      { id: 'toilet', tag: '實用查詢', vi: 'Xin hỏi nhà vệ sinh ở đâu ạ?', zh: '請問洗手間在哪裡？', note: '禮貌用語，商場與餐廳皆適用' },
+      { id: 'thanks', tag: '日常禮貌', vi: 'Cảm ơn nhiều ạ! Rất ngon!', zh: '非常感謝！好好味！', note: '發音近似「感恩牛啊」' }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'c1', group: '出發前 2–3 星期必訂', text: '為五人申請越南電子簽證（e-Visa）並檢查護照有效期逾 6 個月', deadline: '建議 12/15 前', done: false },
+      { id: 'c2', group: '出發前 2–3 星期必訂', text: '預訂 Day 2 西貢河遊船晚餐（Benthanh Princess 或 Saigon Princess）', deadline: '12 月底易爆滿', done: false },
+      { id: 'c3', group: '出發前 2–3 星期必訂', text: '預訂 Day 4 午餐 Cục Gạch Quán 及晚餐 La Brasserie 週二龍蝦自助餐', deadline: '提早 2 星期', done: false },
+      { id: 'c4', group: '出發前 2–3 星期必訂', text: '預訂 Day 3 近郊 7–9 人座私人包車（確認古芝＋湄公河或單遊湄公河）', deadline: '提早 2 星期', done: false },
+      { id: 'c5', group: '出發前 2–3 星期必訂', text: '預訂人氣餐廳（Pizza 4P’s / Bếp Mẹ Ỉn / Miu Miu Spa 五人時段）', deadline: '提早 1–2 星期', done: false },
+      { id: 'c6', group: '出發前 1 星期準備', text: '預訂新山一機場（SGN）VIP 快速通關＋來回 7–9 座專車接送', deadline: '出發前 1 星期', done: false },
+      { id: 'c7', group: '出發前 1 星期準備', text: '下載 Grab App 並綁定信用卡（開通海外交易，當地一律叫 7-seater）', deadline: '出發前 1 星期', done: false },
+      { id: 'c8', group: '出發前 1 星期準備', text: '購買越南 eSIM / 數據卡（5 日無限或每日 2–3GB）', deadline: '出發前 1 星期', done: false },
+      { id: 'c9', group: '五人行李與防坑必帶', text: '列印五份 e-Visa 紙本、機票與 Lachateau Hotel 確認單', deadline: '登機前', done: false },
+      { id: 'c10', group: '五人行李與防坑必帶', text: '透氣夏裝、太陽眼鏡、防曬霜＋一件薄外套（商場與遊船冷氣強）', deadline: '登機前', done: false },
+      { id: 'c11', group: '五人行李與防坑必帶', text: '斜揹防盜袋或手機掛繩（街頭防電單車飛車搶劫）', deadline: '登機前', done: false }
+    ];
+
+    // ============== STATE ==============
+    const STORAGE_KEY = 'hcmc_trip_2026_v3';
+    let state = {
+      activeTab: 'itinerary',
+      selectedDay: '1',
+      day3Mode: 'relaxed',
+      showMapRestaurants: false,
+      restaurantCategory: 'all',
+      restaurantArea: 'all',
+      restaurantQuery: '',
+      extraCategory: 'all',
+      bookedRestaurants: {},
+      customDayStops: { '1': [], '2': [], '3': [], '4': [], '5': [] },
+      checklist: DEFAULT_CHECKLIST.map(i => ({ ...i })),
+      checklistFilter: 'all',
+      fxRate: 3250,
+      travelers: 5,
+      budgetOpts: {
+        fastTrack: true,
+        cruise: true,
+        privateCarDay3: true,
+        nikkoBuffet: true,
+        spa: true
+      },
+      dailyFoodHkd: 160,
+      dailyGrabHkd: 40,
+      expenses: [
+        { id: 'demo1', desc: '範例：機場來回 7–9 座專車', amount: 1200000, currency: 'VND', payer: '旅伴 A' }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hcmc_trip_2026_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.bookedRestaurants) state.bookedRestaurants = parsed.bookedRestaurants;
+        if (Array.isArray(parsed.checklist) && parsed.checklist.length > 0) state.checklist = parsed.checklist;
+        if (parsed.day3Mode === 'classic' || parsed.day3Mode === 'relaxed') state.day3Mode = parsed.day3Mode;
+        if (parsed.customDayStops) state.customDayStops = parsed.customDayStops;
+        if (Array.isArray(parsed.expenses)) state.expenses = parsed.expenses;
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          bookedRestaurants: state.bookedRestaurants,
+          checklist: state.checklist,
+          day3Mode: state.day3Mode,
+          customDayStops: state.customDayStops,
+          expenses: state.expenses
+        }));
+      } catch (e) { /* ignore storage restrictions */ }
+    }
+
+    // ============== LIVE CLOCK & COUNTDOWN ==============
+    function updateClockAndCountdown() {
+      const now = new Date();
+      // Saigon is UTC+7
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const saigon = new Date(utcMs + 7 * 3600000);
+      const hh = String(saigon.getHours()).padStart(2, '0');
+      const mm = String(saigon.getMinutes()).padStart(2, '0');
+      const clockEl = document.getElementById('saigon-clock');
+      if (clockEl) clockEl.textContent = `${hh}:${mm}`;
+
+      // Target: 2026-12-26 08:40 HKT (UTC+8 => 00:40 UTC)
+      const departUtc = Date.UTC(2026, 11, 26, 0, 40, 0);
+      const diffDays = Math.ceil((departUtc - now.getTime()) / 86400000);
+      const cdEl = document.getElementById('countdown-badge');
+      if (cdEl) {
+        cdEl.textContent = diffDays > 0 ? `${diffDays} 天` : (diffDays >= -4 ? '旅程進行中！' : '美好回憶');
+      }
+    }
+
+    // ============== TOAST & COPY ==============
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label || '已複製')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || '已複製');
+      } catch (e) {
+        showToast('無法自動複製，請手動選取');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function shareItineraryText() {
+      const lines = [
+        '【胡志明市五日四夜・五人行程摘要】',
+        '日期：2026/12/26（六）– 12/30（三）',
+        '航班：去程 CX767 (08:40→10:35)｜回程 CX764 (19:45→23:25)',
+        '酒店：Lachateau Hotel (05 Vo Van Kiet St., District 8)',
+        ''
+      ];
+      ITINERARY_DATA.forEach(d => {
+        lines.push(`▸ Day ${d.day} ${d.date}｜${d.title}`);
+        const slots = d.day === '3' ? (state.day3Mode === 'classic' ? d.slotsClassic : d.slotsRelaxed) : d.slots;
+        slots.forEach(s => lines.push(`  • ${s.time} ${s.title}`));
+        const custom = state.customDayStops[d.day] || [];
+        custom.forEach(cid => {
+          const ex = EXTRAS_DATA.find(x => x.id === cid);
+          if (ex) lines.push(`  • [自訂加入] ${ex.name} (${ex.area})`);
+        });
+        lines.push('');
+      });
+      copyText(lines.join('\n'), '已複製完整文字行程，可直接貼到 WhatsApp 群組！');
+    }
+
+    // ============== HEADER BADGES ==============
+    function updateHeaderBadges() {
+      const bookedCount = Object.values(state.bookedRestaurants).filter(Boolean).length;
+      document.getElementById('booked-count').textContent = bookedCount;
+
+      const total = state.checklist.length;
+      const done = state.checklist.filter(i => i.done).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('check-progress-mini').textContent = pct + '%';
+
+      const customTotal = Object.values(state.customDayStops).reduce((acc, arr) => acc + (arr ? arr.length : 0), 0);
+      const customEl = document.getElementById('custom-added-count');
+      if (customEl) customEl.textContent = customTotal;
+    }
+
+    // ============== TABS ==============
+    function setTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('bg-jade-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== 'panel-' + tab);
+      });
+      if (tab === 'itinerary' && tripMap) { setTimeout(() => tripMap.invalidateSize(), 80); }
+      if (tab === 'budget') {
+        renderBudget();
+        renderExpenses();
+      }
+      if (tab === 'extras') renderExtras();
+      if (tab === 'toolkit') {
+        renderPhrases();
+        renderChecklist();
+      }
+    }
+
+    // ============== RENDER TAB 1: ITINERARY ==============
+    // ============== INTERACTIVE LEAFLET ROUTE MAP ENGINE ==============
+    const REST_COORDS = {
+      'bep-me-in': [10.7734, 106.6976],
+      'cuc-gach-quan': [10.7916, 106.6903],
+      'hoa-tuc': [10.7785, 106.7034],
+      'pho-le': [10.7556, 106.6708],
+      'pizza-4ps': [10.7736, 106.6974],
+      'benthanh-princess': [10.7682, 106.7082],
+      'saigon-princess': [10.7676, 106.7086],
+      'la-brasserie': [10.7641, 106.6829],
+      'nha-hang-ngon': [10.7782, 106.6997],
+      'secret-garden': [10.7784, 106.6992],
+      'quan-bui': [10.7815, 106.7048],
+      'le-corto': [10.7789, 106.7042],
+      'dim-tu-tac': [10.7565, 106.6656]
+    };
+
+    let tripMap = null;
+    let routeLayerGroup = null;
+    let restLayerGroup = null;
+    let activeMarkers = [];
+
+    function initRouteMapIfNeeded() {
+      if (tripMap || typeof L === 'undefined') return;
+      const el = document.getElementById('trip-route-map');
+      if (!el) return;
+      tripMap = L.map('trip-route-map', {
+        center: [10.765, 106.675],
+        zoom: 12,
+        scrollWheelZoom: false
+      });
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 18
+      }).addTo(tripMap);
+      routeLayerGroup = L.layerGroup().addTo(tripMap);
+      restLayerGroup = L.layerGroup().addTo(tripMap);
+    }
+
+    function createPinIcon(label, bgColor, extraClass = '') {
+      return L.divIcon({
+        className: '',
+        html: `<div class="custom-pin ${extraClass}" style="width:30px;height:30px;${extraClass ? '' : 'background:' + bgColor + ';'}">${label}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -16]
+      });
+    }
+
+    function renderRouteMap() {
+      const card = document.getElementById('route-map-card');
+      if (!card) return;
+      initRouteMapIfNeeded();
+
+      const isAll = state.selectedDay === 'all';
+      const activeDayObj = isAll ? null : ITINERARY_DATA.find(d => d.day === state.selectedDay);
+      const dayTitleEl = document.getElementById('route-map-title');
+      const departBadgeEl = document.getElementById('route-depart-badge');
+      const gmapsBtn = document.getElementById('btn-gmaps-route');
+      const stepperEl = document.getElementById('route-stepper');
+      const restBtnLabel = document.getElementById('btn-toggle-map-rests-label');
+
+      if (restBtnLabel) {
+        restBtnLabel.textContent = state.showMapRestaurants ? '隱藏推薦餐廳圖釘' : '顯示 13 間推薦餐廳';
+      }
+
+      if (isAll) {
+        dayTitleEl.textContent = '五日總覽全城路線圖（以 Lachateau Hotel 為基地放射串聯）';
+        departBadgeEl.textContent = '每日預設 10:00 出發（遠郊除外）';
+      } else if (activeDayObj) {
+        const badgeText = activeDayObj.day === '3'
+          ? (state.day3Mode === 'classic' ? '遠郊雙點 · 08:00 提早出發' : '遠郊車程 · 09:00 專車出發')
+          : (activeDayObj.departBadge || '10:00 輕鬆出發');
+        departBadgeEl.textContent = badgeText;
+        dayTitleEl.textContent = `Day ${activeDayObj.day} 路線圖：${activeDayObj.title}`;
+      }
+
+      activeMarkers = [];
+      if (routeLayerGroup) routeLayerGroup.clearLayers();
+      if (restLayerGroup) restLayerGroup.clearLayers();
+
+      const boundsPoints = [HOTEL_COORD];
+
+      // Always add Lachateau Hotel Home Pin
+      if (tripMap && routeLayerGroup) {
+        const hotelMarker = L.marker(HOTEL_COORD, {
+          icon: createPinIcon('🏠', '#c59643', 'hotel-pin'),
+          zIndexOffset: 500
+        }).bindPopup(`
+          <div class="text-xs space-y-1">
+            <div class="font-bold text-jade-950 text-sm">🏠 Lachateau Hotel（下榻酒店）</div>
+            <div class="text-slate-600">05 Vo Van Kiet St., Phu Dinh Ward, District 8</div>
+            <div class="text-gold-700 font-semibold">每日 10:00 輕鬆出發基地（遠郊日除外）</div>
+          </div>
+        `).addTo(routeLayerGroup);
+        activeMarkers.push({ id: 'hotel', marker: hotelMarker, coords: HOTEL_COORD });
+      }
+
+      const daysToDraw = isAll ? ITINERARY_DATA : (activeDayObj ? [activeDayObj] : []);
+      let stepperHtml = '';
+      let gmapsWaypoints = [];
+
+      daysToDraw.forEach(d => {
+        const slots = d.day === '3'
+          ? (state.day3Mode === 'classic' ? d.slotsClassic : d.slotsRelaxed)
+          : d.slots;
+        const color = DAY_COLORS[d.day] || '#0d4e3e';
+        const linePts = [];
+
+        // Start from Hotel on Days 2, 3, 4 (Day 1 starts from Airport, Day 5 starts from Hotel)
+        if (d.day !== '1' && d.day !== '5') {
+          linePts.push(HOTEL_COORD);
+        }
+
+        if (!isAll) {
+          if (d.day !== '1' && d.day !== '5') {
+            stepperHtml += `
+              <button type="button" data-focus-idx="0" class="route-step-btn shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-gold-50 hover:bg-gold-100 border border-gold-200 text-left transition-colors">
+                <span class="w-6 h-6 rounded-full bg-gold-500 text-jade-950 text-xs font-black flex items-center justify-center">🏠</span>
+                <div>
+                  <div class="text-xs font-bold text-jade-950">Lachateau 酒店</div>
+                  <div class="text-[10px] text-gold-700 font-medium">${d.day === '3' ? (state.day3Mode === 'classic' ? '08:00 出發' : '09:00 出發') : '10:00 出發'}</div>
+                </div>
+              </button>
+            `;
+            gmapsWaypoints.push('Lachateau+Hotel+Ho+Chi+Minh+City');
+          }
+        }
+
+        slots.forEach((s, idx) => {
+          if (!s.coords) return;
+          linePts.push(s.coords);
+          boundsPoints.push(s.coords);
+
+          const stepNum = idx + 1;
+          const markerIdx = activeMarkers.length;
+          if (tripMap && routeLayerGroup) {
+            const m = L.marker(s.coords, {
+              icon: createPinIcon(isAll ? `D${d.day}` : String(stepNum), color)
+            }).bindPopup(`
+              <div class="text-xs space-y-1 max-w-[230px]">
+                <div class="text-[10px] font-bold uppercase tracking-wider" style="color:${color}">Day ${d.day} · ${s.time}</div>
+                <div class="font-bold text-slate-900 text-sm leading-snug">${s.title}</div>
+                <div class="text-slate-600 leading-relaxed">${s.transport}</div>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapQuery)}" target="_blank" rel="noopener" class="inline-block mt-1 font-bold text-jade-700 hover:underline">在 Google Maps 開啟 ↗</a>
+              </div>
+            `).addTo(routeLayerGroup);
+            activeMarkers.push({ id: `d${d.day}-s${idx}`, marker: m, coords: s.coords });
+          }
+
+          if (!isAll) {
+            const showArrow = (d.day !== '1' && d.day !== '5') || idx > 0;
+            if (showArrow) {
+              stepperHtml += `
+                <div class="shrink-0 flex flex-col items-center px-1 text-slate-400">
+                  <span class="text-[10px] font-semibold text-jade-700 whitespace-nowrap">${s.legFromPrev || ''}</span>
+                  <span class="text-xs leading-none">━━▶</span>
+                </div>
+              `;
+            }
+            stepperHtml += `
+              <button type="button" data-focus-idx="${markerIdx}" class="route-step-btn shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-jade-50 border border-slate-200 hover:border-jade-300 text-left transition-colors shadow-sm">
+                <span class="w-6 h-6 rounded-full text-white text-xs font-black flex items-center justify-center shrink-0" style="background:${color}">${stepNum}</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-900 whitespace-nowrap">${s.shortName || s.title.slice(0, 12)}</div>
+                  <div class="text-[10px] text-slate-500 whitespace-nowrap">${s.time}</div>
+                </div>
+              </button>
+            `;
+            gmapsWaypoints.push(encodeURIComponent(s.mapQuery));
+          }
+        });
+
+        // Return leg to hotel for Days 1, 2, 4
+        if (d.day === '1' || d.day === '2' || d.day === '4') {
+          linePts.push(HOTEL_COORD);
+          if (!isAll) {
+            stepperHtml += `
+              <div class="shrink-0 flex flex-col items-center px-1 text-slate-400">
+                <span class="text-[10px] font-semibold text-gold-700 whitespace-nowrap">回程休息</span>
+                <span class="text-xs leading-none">━━▶</span>
+              </div>
+              <button type="button" data-focus-idx="0" class="route-step-btn shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-gold-50 hover:bg-gold-100 border border-gold-200 text-left transition-colors">
+                <span class="w-6 h-6 rounded-full bg-gold-500 text-jade-950 text-xs font-black flex items-center justify-center">🏠</span>
+                <div>
+                  <div class="text-xs font-bold text-jade-950">返回酒店</div>
+                  <div class="text-[10px] text-gold-700 font-medium">安心休息</div>
+                </div>
+              </button>
+            `;
+          }
+        }
+
+        if (tripMap && routeLayerGroup && linePts.length >= 2) {
+          L.polyline(linePts, {
+            color: color,
+            weight: isAll ? 3 : 4,
+            opacity: isAll ? 0.72 : 0.88,
+            dashArray: '8, 7'
+          }).addTo(routeLayerGroup);
+        }
+      });
+
+      if (isAll) {
+        stepperHtml = ITINERARY_DATA.map(d => {
+          const c = DAY_COLORS[d.day];
+          return `
+            <button type="button" data-jump-day="${d.day}" class="jump-day-map-btn shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-jade-50 border border-slate-200 text-left transition-colors shadow-sm">
+              <span class="w-6 h-6 rounded-full text-white text-[11px] font-black flex items-center justify-center" style="background:${c}">D${d.day}</span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">${d.date}</div>
+                <div class="text-[10px] text-slate-500">${d.departBadge}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+        gmapsWaypoints = ['Lachateau+Hotel+Ho+Chi+Minh+City', 'Binh+Tay+Market+Ho+Chi+Minh+City', 'Independence+Palace+Ho+Chi+Minh+City', 'Tan+Dinh+Church+Ho+Chi+Minh+City', 'Saigon+Centre+Ho+Chi+Minh+City'];
+      }
+
+      if (stepperEl) {
+        stepperEl.innerHTML = stepperHtml;
+        stepperEl.querySelectorAll('.route-step-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.focusIdx);
+            const target = activeMarkers[idx];
+            if (target && tripMap) {
+              tripMap.flyTo(target.coords, 14, { duration: 0.65 });
+              target.marker.openPopup();
+            }
+          });
+        });
+        stepperEl.querySelectorAll('.jump-day-map-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDay = btn.dataset.jumpDay;
+            renderItinerary();
+          });
+        });
+      }
+
+      if (gmapsBtn && gmapsWaypoints.length >= 2) {
+        gmapsBtn.href = `https://www.google.com/maps/dir/${gmapsWaypoints.join('/')}`;
+      }
+
+      // Optional 13 Restaurants Layer
+      if (state.showMapRestaurants && tripMap && restLayerGroup) {
+        RESTAURANTS_DATA.forEach(r => {
+          const rc = REST_COORDS[r.id];
+          if (!rc) return;
+          L.marker(rc, {
+            icon: createPinIcon('🍽', '#c45123', 'rest-pin')
+          }).bindPopup(`
+            <div class="text-xs space-y-1 max-w-[220px]">
+              <div class="text-[10px] font-bold text-terra-600">${r.bestDay} · ${r.areaLabel}</div>
+              <div class="font-bold text-slate-900 text-sm">${r.name}</div>
+              <div class="text-slate-600">${r.price}</div>
+              <a href="${r.bookingUrl}" target="_blank" rel="noopener" class="inline-block mt-1 font-bold text-jade-700 hover:underline">${r.bookingLabel} ↗</a>
+            </div>
+          `).addTo(restLayerGroup);
+        });
+      }
+
+      if (tripMap && boundsPoints.length > 0) {
+        setTimeout(() => {
+          tripMap.invalidateSize();
+          tripMap.fitBounds(L.latLngBounds(boundsPoints), { padding: [36, 36], maxZoom: 14 });
+        }, 60);
+      }
+    }
+
+    const TYPE_META = {
+      flight: { icon: 'plane', color: 'bg-sky-50 text-sky-700 border-sky-200' },
+      hotel: { icon: 'building-2', color: 'bg-gold-50 text-gold-700 border-gold-200' },
+      sight: { icon: 'landmark', color: 'bg-jade-50 text-jade-800 border-jade-200' },
+      food: { icon: 'utensils', color: 'bg-terra-50 text-terra-700 border-terra-100' },
+      cafe: { icon: 'coffee', color: 'bg-amber-50 text-amber-800 border-amber-200' }
+    };
+
+    function renderItinerary() {
+      const pillsEl = document.getElementById('day-pills');
+      const pillItems = [
+        { id: '1', label: 'Day 1 · 12/26' },
+        { id: '2', label: 'Day 2 · 12/27' },
+        { id: '3', label: 'Day 3 · 12/28' },
+        { id: '4', label: 'Day 4 · 12/29' },
+        { id: '5', label: 'Day 5 · 12/30' },
+        { id: 'all', label: '五日總覽' }
+      ];
+      pillsEl.innerHTML = pillItems.map(p => {
+        const active = state.selectedDay === p.id;
+        const extraCount = p.id !== 'all' ? (state.customDayStops[p.id] || []).length : 0;
+        const badge = extraCount > 0 ? `<span class="ml-1 px-1.5 py-0.2 text-[10px] rounded-full ${active ? 'bg-gold-400 text-jade-950' : 'bg-gold-100 text-gold-700'}">+${extraCount}</span>` : '';
+        return `<button type="button" data-day="${p.id}" class="day-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition-all ${
+          active
+            ? 'bg-jade-800 text-white border-jade-800 shadow-sm'
+            : 'bg-white text-slate-600 border-slate-200 hover:border-jade-300'
+        }">${p.label}${badge}</button>`;
+      }).join('');
+
+      const isClassic = state.day3Mode === 'classic';
+      document.getElementById('btn-day3-classic').className = `px-2.5 py-1.5 rounded-lg font-semibold transition-colors ${isClassic ? 'bg-jade-800 text-white' : 'text-slate-600 hover:bg-slate-100'}`;
+      document.getElementById('btn-day3-relaxed').className = `px-2.5 py-1.5 rounded-lg font-semibold transition-colors ${!isClassic ? 'bg-jade-800 text-white' : 'text-slate-600 hover:bg-slate-100'}`;
+
+      const daysToShow = state.selectedDay === 'all'
+        ? ITINERARY_DATA
+        : ITINERARY_DATA.filter(d => d.day === state.selectedDay);
+
+      const container = document.getElementById('itinerary-container');
+      container.innerHTML = daysToShow.map(d => {
+        const slots = d.day === '3'
+          ? (state.day3Mode === 'classic' ? d.slotsClassic : d.slotsRelaxed)
+          : d.slots;
+
+        const day3Tag = d.day === '3'
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isClassic ? 'bg-amber-100 text-amber-800' : 'bg-jade-100 text-jade-800'}">${isClassic ? '經典雙拼：古芝＋湄公河' : '輕鬆慢活：單遊湄公河＋酒店泳池'}</span>`
+          : '';
+
+        const recChips = (d.recommendedRests || []).map(rid => {
+          const r = RESTAURANTS_DATA.find(x => x.id === rid);
+          if (!r) return '';
+          return `<button type="button" data-jump-rest="${r.id}" class="jump-rest-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-gold-50 border border-gold-200 text-xs font-semibold text-jade-900 transition-colors">
+            <i data-lucide="utensils" class="w-3 h-3 text-gold-600"></i> ${r.name.split('（')[0]}
+          </button>`;
+        }).join('');
+
+        const customStops = (state.customDayStops[d.day] || []).map(eid => {
+          const ex = EXTRAS_DATA.find(x => x.id === eid);
+          if (!ex) return '';
+          const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ex.mapQuery);
+          return `
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row gap-3 sm:gap-5 bg-gold-50/60 border-l-4 border-gold-500">
+              <div class="sm:w-28 shrink-0">
+                <div class="inline-flex items-center gap-1 text-xs font-bold text-gold-700 bg-gold-100 px-2 py-0.5 rounded-md">自訂加入</div>
+                <span class="block mt-1.5 text-[11px] font-medium text-slate-500">${ex.catLabel}</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-base font-bold text-jade-950">${ex.name}</h4>
+                  <button type="button" data-remove-extra="${d.day}:${ex.id}" class="remove-extra-btn text-xs text-rose-600 hover:text-rose-800 font-semibold px-2 py-0.5 rounded-md hover:bg-rose-50 shrink-0">移除</button>
+                </div>
+                <p class="text-sm text-slate-600 mt-1 leading-relaxed">${ex.desc}</p>
+                <div class="flex flex-wrap items-center gap-2 mt-2.5 text-xs">
+                  <span class="text-slate-600 bg-white border border-slate-200 px-2.5 py-1 rounded-lg">${ex.hours}</span>
+                  <span class="text-jade-800 bg-jade-50 px-2.5 py-1 rounded-lg font-medium">${ex.price}</span>
+                  <a href="${mapHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-jade-800 bg-white border border-jade-200 px-2.5 py-1 rounded-lg hover:bg-jade-50">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 地圖
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="elevated-card rounded-2xl overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-12 bg-gradient-to-r from-jade-950 to-jade-800 text-white">
+              <div class="md:col-span-8 p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="font-mono text-xs font-bold text-jade-950 bg-gold-400 px-2.5 py-0.5 rounded-full">DAY 0${d.day} · ${d.date}</span>
+                    ${day3Tag}
+                  </div>
+                  <h3 class="font-editorial text-lg sm:text-xl font-bold text-white">${d.title}</h3>
+                  <p class="text-xs sm:text-sm text-emerald-100/85 mt-1">${d.subtitle}</p>
+                </div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-medium text-gold-100 bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl self-start">
+                  <i data-lucide="car" class="w-3.5 h-3.5 text-gold-400"></i> ${d.transitNote}
+                </div>
+              </div>
+              <div class="md:col-span-4 relative h-44 md:h-auto overflow-hidden cursor-pointer group photo-trigger" data-photo-key="${DAY_HERO_PHOTO[d.day].key}" data-photo-title="Day ${d.day}｜${DAY_HERO_PHOTO[d.day].caption}">
+                <img src="${PHOTOS[DAY_HERO_PHOTO[d.day].key]}" alt="${DAY_HERO_PHOTO[d.day].caption}" referrerpolicy="no-referrer" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-jade-950/75 via-transparent to-transparent"></div>
+                <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-jade-950/75 text-gold-200 text-[11px] font-medium backdrop-blur-sm">
+                  <i data-lucide="zoom-in" class="w-3 h-3"></i> 點擊放大
+                </span>
+              </div>
+            </div>
+
+            <!-- Day-matched Restaurant Quick Bar -->
+            <div class="px-5 py-3 bg-gold-50/70 border-b border-gold-200/60 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-gold-700 flex items-center gap-1">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 本日順路推薦餐廳：
+              </span>
+              ${recChips}
+            </div>
+
+            <div class="divide-y divide-slate-100">
+              ${slots.map(s => {
+                const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.mapQuery);
+                const meta = TYPE_META[s.type] || TYPE_META.sight;
+                const restBtn = s.restaurantId
+                  ? `<button type="button" data-jump-rest="${s.restaurantId}" class="jump-rest-btn inline-flex items-center gap-1 text-xs font-semibold text-terra-700 hover:text-white bg-terra-50 hover:bg-terra-600 px-2.5 py-1 rounded-lg transition-colors">
+                      <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 查看餐廳與訂位
+                    </button>`
+                  : '';
+                return `
+                  <div class="p-4 sm:p-5 flex flex-col sm:flex-row gap-3 sm:gap-5 hover:bg-ivory/60 transition-colors items-start">
+                    <div class="sm:w-28 shrink-0">
+                      <div class="font-mono text-sm font-bold text-jade-800">${s.time}</div>
+                      <span class="inline-flex items-center gap-1 mt-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-md border ${meta.color}">
+                        <i data-lucide="${meta.icon}" class="w-3 h-3"></i> ${s.area}
+                      </span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <h4 class="text-base font-bold text-jade-950">${s.title}</h4>
+                      <p class="text-sm text-slate-600 mt-1 leading-relaxed">${s.desc}</p>
+                      <div class="flex flex-wrap items-center gap-2 mt-3">
+                        <span class="inline-flex items-center gap-1 text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+                          <i data-lucide="navigation" class="w-3.5 h-3.5 text-slate-400"></i> ${s.transport}
+                        </span>
+                        <a href="${mapHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-jade-800 hover:bg-jade-100 bg-jade-50 px-2.5 py-1 rounded-lg transition-colors">
+                          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google Maps
+                        </a>
+                        ${restBtn}
+                      </div>
+                    </div>
+                    ${s.type !== 'flight' ? `
+                      <div class="w-full sm:w-32 h-28 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-slate-200 cursor-pointer group relative photo-trigger" data-photo-key="${getSlotPhotoKey(d.day, s)}" data-photo-title="${s.title}">
+                        <img src="${PHOTOS[getSlotPhotoKey(d.day, s)]}" alt="${s.title}" referrerpolicy="no-referrer" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+              ${customStops}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderRouteMap();
+      lucide.createIcons();
+    }
+
+    // ============== RENDER TAB 2: RESTAURANTS ==============
+    function renderRestaurants() {
+      const cats = [
+        { id: 'all', label: '全部 (13)' },
+        { id: 'michelin', label: '米芝蓮推介' },
+        { id: 'vietnamese', label: '越式庭園／老宅' },
+        { id: 'cruise_buffet', label: '遊船／龍蝦自助餐' },
+        { id: 'western_cantonese', label: '薄餅／法餐／粵菜' }
+      ];
+      document.getElementById('cat-filters').innerHTML = cats.map(c => {
+        const active = state.restaurantCategory === c.id;
+        return `<button type="button" data-rcat="${c.id}" class="rcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+          active ? 'bg-jade-800 text-white border-jade-800' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+        }">${c.label}</button>`;
+      }).join('');
+
+      const areas = [
+        { id: 'all', label: '全部區域' },
+        { id: 'd1', label: '第一郡／碼頭' },
+        { id: 'd3', label: '第三郡／新定' },
+        { id: 'thaodien', label: '草田區' },
+        { id: 'd5', label: '第五郡堤岸（近酒店）' }
+      ];
+      document.getElementById('area-filters').innerHTML = areas.map(a => {
+        const active = state.restaurantArea === a.id;
+        return `<button type="button" data-rarea="${a.id}" class="rarea-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+          active ? 'bg-gold-600 text-white border-gold-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+        }">${a.label}</button>`;
+      }).join('');
+
+      const q = state.restaurantQuery.trim().toLowerCase();
+      const filtered = RESTAURANTS_DATA.filter(r => {
+        if (state.restaurantCategory !== 'all' && r.category !== state.restaurantCategory) return false;
+        if (state.restaurantArea !== 'all' && r.area !== state.restaurantArea) return false;
+        if (q) {
+          const hay = (r.name + ' ' + r.areaLabel + ' ' + r.bestDay + ' ' + r.dishes.join(' ') + ' ' + r.whyFive + ' ' + r.badge).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('restaurant-summary').textContent = `顯示 ${filtered.length} / ${RESTAURANTS_DATA.length} 間核實名店`;
+
+      const grid = document.getElementById('restaurant-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full elevated-card rounded-2xl p-8 text-center text-sm text-slate-500">找不到符合條件的餐廳，請嘗試切換篩選條件或清除搜尋字詞。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => {
+        const isBooked = !!state.bookedRestaurants[r.id];
+        const rPhoto = REST_PHOTO_KEY[r.id] || 'rest_nha_hang_ngon';
+        return `
+          <div id="rest-card-${r.id}" class="elevated-card rounded-2xl overflow-hidden ${isBooked ? 'ring-2 ring-jade-500' : ''} flex flex-col justify-between transition-all">
+            <div>
+              <div class="relative h-44 w-full overflow-hidden cursor-pointer group photo-trigger" data-photo-key="${rPhoto}" data-photo-title="${r.name}（餐飲氛圍參考）">
+                <img src="${PHOTOS[rPhoto]}" alt="${r.name}" referrerpolicy="no-referrer" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-jade-950/65 via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-sm ${r.badgeStyle}">${r.badge}</span>
+                <span class="absolute bottom-2.5 right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-jade-950/70 text-white text-[11px] backdrop-blur-sm">
+                  <i data-lucide="camera" class="w-3 h-3 text-gold-400"></i> 參考相片
+                </span>
+              </div>
+              <div class="p-5 pb-0">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold text-gold-700">${r.bestDay}</span>
+
+                <button type="button" data-book-toggle="${r.id}" class="book-toggle-btn inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors ${
+                  isBooked
+                    ? 'bg-jade-700 text-white border-jade-700'
+                    : 'bg-ivory text-slate-600 border-slate-200 hover:bg-slate-100'
+                }">
+                  <i data-lucide="${isBooked ? 'check-circle-2' : 'bookmark'}" class="w-3.5 h-3.5"></i>
+                  ${isBooked ? '已標記訂位' : '標記已訂位'}
+                </button>
+              </div>
+              <h3 class="font-editorial text-lg font-bold text-jade-950">${r.name}</h3>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-1">
+                <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${r.areaLabel}</span>
+                <span class="inline-flex items-center gap-1 text-gold-700 font-semibold"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${r.bestDay}</span>
+              </div>
+
+              <div class="mt-3 text-xs text-slate-600 space-y-1 bg-ivory rounded-xl p-3 border border-slate-200/70">
+                <div><strong>營業：</strong>${r.hours}</div>
+                <div><strong>消費：</strong>${r.priceHkd} <span class="text-slate-400">(${r.priceVnd})</span></div>
+                <div><strong>地址：</strong>${r.address}</div>
+              </div>
+
+              <div class="mt-3">
+                <div class="text-xs font-semibold text-slate-700 mb-1.5">必點招牌</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${r.dishes.map(d => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-jade-50 text-jade-800 font-medium">${d}</span>`).join('')}
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed">${r.whyFive}</p>
+            </div>
+
+            </div>
+            <div class="flex flex-wrap items-center gap-2 px-5 py-4 mt-3 border-t border-slate-100 bg-ivory/40">
+              <a href="${r.bookingUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-jade-800 hover:bg-jade-900 text-white text-xs sm:text-sm font-semibold transition-colors">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> ${r.bookingLabel}
+              </a>
+              <button type="button" data-copy="${r.phone}" class="copy-btn inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i> 複製電話
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // ============== RENDER TAB 3: EXTRA ATTRACTIONS ==============
+    function renderExtras() {
+      const cats = [
+        { id: 'all', label: '全部備選 (12)' },
+        { id: 'view', label: '高空夜景 / 河景' },
+        { id: 'culture', label: '藝文表演 / 古蹟' },
+        { id: 'spa', label: '人氣 Spa / 洗頭' },
+        { id: 'market', label: '夜市 / 特色街道' }
+      ];
+      document.getElementById('extra-filters').innerHTML = cats.map(c => {
+        const active = state.extraCategory === c.id;
+        return `<button type="button" data-ecat="${c.id}" class="ecat-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+          active ? 'bg-jade-800 text-white border-jade-800' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+        }">${c.label}</button>`;
+      }).join('');
+
+      const list = EXTRAS_DATA.filter(x => state.extraCategory === 'all' || x.category === state.extraCategory);
+      document.getElementById('extras-grid').innerHTML = list.map(ex => {
+        // Check which days already have this extra
+        const addedDays = Object.keys(state.customDayStops).filter(d => (state.customDayStops[d] || []).includes(ex.id));
+        const addedBadge = addedDays.length > 0
+          ? `<span class="text-[11px] font-bold text-jade-800 bg-jade-100 px-2 py-0.5 rounded-full">已加入 Day ${addedDays.join(', ')}</span>`
+          : `<span class="text-[11px] font-medium text-gold-700 bg-gold-50 px-2 py-0.5 rounded-full">建議搭配 Day ${ex.suggestedDay}</span>`;
+
+        const ePhoto = EXTRA_PHOTO_KEY[ex.id] || 'postoffice';
+        return `
+          <div class="elevated-card rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative h-40 w-full overflow-hidden cursor-pointer group photo-trigger" data-photo-key="${ePhoto}" data-photo-title="${ex.name}（景點體驗參考）">
+                <img src="${PHOTOS[ePhoto]}" alt="${ex.name}" referrerpolicy="no-referrer" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-jade-950/60 via-transparent to-transparent"></div>
+                <span class="absolute top-2.5 left-2.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/90 text-jade-950 shadow-sm">${ex.catLabel}</span>
+              </div>
+              <div class="p-4 pb-0">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+
+                ${addedBadge}
+              </div>
+              <h3 class="font-editorial text-base font-bold text-jade-950">${ex.name}</h3>
+              <div class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i> ${ex.area}
+              </div>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${ex.desc}</p>
+              <div class="mt-3 text-[11px] text-slate-600 bg-ivory rounded-xl p-2.5 border border-slate-200/60 space-y-0.5">
+                <div><strong>時間：</strong>${ex.hours}</div>
+                <div><strong>費用：</strong>${ex.price}</div>
+              </div>
+            </div>
+
+            </div>
+            <div class="space-y-2 px-4 py-3.5 mt-3 border-t border-slate-100 bg-ivory/40">
+              <div class="flex items-center gap-1.5">
+                <select id="sel-day-${ex.id}" class="flex-1 text-xs rounded-xl border border-slate-300 bg-white px-2.5 py-2 font-medium text-slate-700">
+                  <option value="1" ${ex.suggestedDay === '1' ? 'selected' : ''}>加入 Day 1 (12/26)</option>
+                  <option value="2" ${ex.suggestedDay === '2' ? 'selected' : ''}>加入 Day 2 (12/27)</option>
+                  <option value="3" ${ex.suggestedDay === '3' ? 'selected' : ''}>加入 Day 3 (12/28)</option>
+                  <option value="4" ${ex.suggestedDay === '4' ? 'selected' : ''}>加入 Day 4 (12/29)</option>
+                  <option value="5" ${ex.suggestedDay === '5' ? 'selected' : ''}>加入 Day 5 (12/30)</option>
+                </select>
+                <button type="button" data-add-extra="${ex.id}" class="add-extra-btn inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-jade-800 hover:bg-jade-900 text-white text-xs font-semibold transition-colors shrink-0">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> 加入
+                </button>
+              </div>
+              <a href="${ex.linkUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1 text-xs font-semibold text-jade-800 hover:bg-jade-50 py-1.5 rounded-lg border border-jade-200 transition-colors">
+                <i data-lucide="external-link" class="w-3 h-3"></i> ${ex.linkLabel}
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateHeaderBadges();
+      lucide.createIcons();
+    }
+
+    // ============== RENDER TAB 5: BUDGET, CONVERTER & EXPENSE SPLITTER ==============
+    let budgetChartInstance = null;
+
+    function syncConverterFromVnd() {
+      const rate = Math.max(1, Number(document.getElementById('fx-rate-input').value) || 3250);
+      const vnd = Math.max(0, Number(document.getElementById('vnd-input').value) || 0);
+      state.fxRate = rate;
+      document.getElementById('hkd-input').value = (vnd / rate).toFixed(1);
+      renderBudget();
+      renderExpenses();
+    }
+
+    function syncConverterFromHkd() {
+      const rate = Math.max(1, Number(document.getElementById('fx-rate-input').value) || 3250);
+      const hkd = Math.max(0, Number(document.getElementById('hkd-input').value) || 0);
+      state.fxRate = rate;
+      document.getElementById('vnd-input').value = Math.round(hkd * rate);
+      renderBudget();
+      renderExpenses();
+    }
+
+    function renderBudget() {
+      const pax = Math.min(10, Math.max(1, Number(state.travelers) || 5));
+      const rate = Math.max(1, Number(state.fxRate) || 3250);
+
+      const cFastTrack = state.budgetOpts.fastTrack ? 260 * pax : 0;
+      const cCruise = state.budgetOpts.cruise ? 320 * pax : 0;
+      const cDay3Car = state.budgetOpts.privateCarDay3 ? 420 * pax : 0;
+      const cNikko = state.budgetOpts.nikkoBuffet ? 580 * pax : 0;
+      const cSpa = state.budgetOpts.spa ? 240 * pax : 0;
+      const cFood = state.dailyFoodHkd * 4 * pax;
+      const cGrab = state.dailyGrabHkd * 4 * pax;
+
+      document.getElementById('cost-fastTrack').textContent = 'HK$' + (260 * pax).toLocaleString();
+      document.getElementById('cost-cruise').textContent = 'HK$' + (320 * pax).toLocaleString();
+      document.getElementById('cost-privateCarDay3').textContent = 'HK$' + (420 * pax).toLocaleString();
+      document.getElementById('cost-nikkoBuffet').textContent = 'HK$' + (580 * pax).toLocaleString();
+      document.getElementById('cost-spa').textContent = 'HK$' + (240 * pax).toLocaleString();
+      document.getElementById('lbl-daily-food').textContent = 'HK$' + state.dailyFoodHkd;
+      document.getElementById('lbl-daily-grab').textContent = 'HK$' + state.dailyGrabHkd;
+
+      const totalHkd = cFastTrack + cCruise + cDay3Car + cNikko + cSpa + cFood + cGrab;
+      const perPersonHkd = pax > 0 ? Math.round(totalHkd / pax) : 0;
+      const totalVnd = Math.round(totalHkd * rate);
+
+      document.getElementById('total-pax-lbl').textContent = pax;
+      document.getElementById('total-per-person').textContent = 'HK$' + perPersonHkd.toLocaleString();
+      document.getElementById('total-group-hkd').textContent = 'HK$' + totalHkd.toLocaleString();
+      document.getElementById('total-group-vnd').textContent = '≈ ' + totalVnd.toLocaleString() + ' ₫';
+
+      const ctx = document.getElementById('budget-chart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      const chartData = [cFood + cNikko + cCruise, cFastTrack + cDay3Car + cGrab, cSpa];
+
+      if (budgetChartInstance) {
+        budgetChartInstance.data.datasets[0].data = chartData;
+        budgetChartInstance.update();
+      } else {
+        budgetChartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['餐飲・遊船・龍蝦自助餐', '機場快通・包車・Grab', '越式按摩與水療'],
+            datasets: [{
+              data: chartData,
+              backgroundColor: ['#0d4e3e', '#c59643', '#c45123'],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { font: { family: 'Inter, Noto Sans TC, sans-serif', size: 12 }, padding: 14, usePointStyle: true }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (context) => {
+                    const val = context.parsed || 0;
+                    const sum = chartData.reduce((a, b) => a + b, 0);
+                    const pct = sum > 0 ? Math.round((val / sum) * 100) : 0;
+                    return ` HK$${val.toLocaleString()} (${pct}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderExpenses() {
+      const rate = Math.max(1, Number(state.fxRate) || 3250);
+      const listEl = document.getElementById('expense-list');
+      const settleEl = document.getElementById('expense-settlement');
+
+      if (state.expenses.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">尚未有公數紀錄，在上方輸入金額即可自動 AA 分帳。</div>`;
+        settleEl.innerHTML = `<div class="text-slate-400">新增紀錄後將即時計算五人結算差額。</div>`;
+        return;
+      }
+
+      const members = ['旅伴 A', '旅伴 B', '旅伴 C', '旅伴 D', '旅伴 E'];
+      const paidMap = { '旅伴 A': 0, '旅伴 B': 0, '旅伴 C': 0, '旅伴 D': 0, '旅伴 E': 0 };
+      let totalHkd = 0;
+
+      listEl.innerHTML = state.expenses.map(ex => {
+        const hkd = ex.currency === 'VND' ? ex.amount / rate : ex.amount;
+        totalHkd += hkd;
+        if (paidMap[ex.payer] !== undefined) paidMap[ex.payer] += hkd;
+        const rawStr = ex.currency === 'VND' ? `${Math.round(ex.amount).toLocaleString()} ₫` : `HK$${Number(ex.amount).toFixed(1)}`;
+        return `
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs hover:bg-ivory">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-800 truncate">${ex.desc}</div>
+              <div class="text-slate-400">${ex.payer} 墊付 · ${rawStr}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-mono font-bold text-jade-800">HK$${hkd.toFixed(1)}</span>
+              <button type="button" data-del-exp="${ex.id}" class="del-exp-btn text-slate-400 hover:text-rose-600 p-1" title="刪除">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const perPerson = totalHkd / members.length;
+      const rows = members.map(m => {
+        const diff = paidMap[m] - perPerson;
+        const badge = diff > 0.5
+          ? `<span class="font-mono font-bold text-jade-700">應收回 HK$${diff.toFixed(1)}</span>`
+          : (diff < -0.5
+              ? `<span class="font-mono font-bold text-terra-700">需付 HK$${Math.abs(diff).toFixed(1)}</span>`
+              : `<span class="font-mono text-slate-400">已平帳</span>`);
+        return `<div class="flex items-center justify-between py-1 border-b border-slate-200/70 last:border-0">
+          <span class="font-semibold text-slate-700">${m} <span class="text-slate-400 font-normal">(墊 HK$${paidMap[m].toFixed(0)})</span></span>
+          ${badge}
+        </div>`;
+      }).join('');
+
+      settleEl.innerHTML = `
+        <div class="flex justify-between pb-2 mb-1 border-b border-slate-200 font-bold text-jade-950">
+          <span>總公數：HK$${totalHkd.toFixed(1)}</span>
+          <span class="text-gold-700">每人：HK$${perPerson.toFixed(1)}</span>
+        </div>
+        ${rows}
+      `;
+      lucide.createIcons();
+    }
+
+    // ============== RENDER TAB 6: PHRASE CARDS & CHECKLIST ==============
+    function renderPhrases() {
+      document.getElementById('phrase-grid').innerHTML = PHRASE_CARDS.map(p => `
+        <div class="rounded-2xl border border-slate-200 bg-ivory/70 p-4 flex flex-col justify-between gap-3 hover:border-gold-400 transition-colors">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-100 text-gold-700 mb-2">${p.tag}</span>
+            <div class="text-sm font-bold text-jade-950 leading-snug">${p.vi}</div>
+            <div class="text-xs text-slate-600 mt-1">${p.zh}</div>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-200/70">
+            <button type="button" data-show-phrase="${p.id}" class="show-phrase-btn flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-jade-800 hover:bg-jade-900 text-white text-xs font-semibold transition-colors">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> 放大出示
+            </button>
+            <button type="button" data-copy="${p.vi}" class="copy-btn px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors">
+              複製
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openPhraseModal(id) {
+      const p = PHRASE_CARDS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-phrase-tag').textContent = p.tag;
+      document.getElementById('modal-phrase-vi').textContent = p.vi;
+      document.getElementById('modal-phrase-zh').textContent = p.zh;
+      document.getElementById('modal-phrase-note').textContent = p.note;
+      document.getElementById('modal-copy-vi').dataset.copy = p.vi;
+      const modal = document.getElementById('phrase-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhraseModal() {
+      const modal = document.getElementById('phrase-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderChecklist() {
+      document.querySelectorAll('.cfilter-btn').forEach(btn => {
+        const active = btn.dataset.cfilter === state.checklistFilter;
+        btn.className = `cfilter-btn px-3 py-1.5 rounded-lg font-semibold transition-colors ${
+          active ? 'bg-jade-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+        }`;
+      });
+
+      const total = state.checklist.length;
+      const done = state.checklist.filter(i => i.done).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('checklist-progress-text').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('checklist-progress-bar').style.width = pct + '%';
+
+      const groups = ['出發前 2–3 星期必訂', '出發前 1 星期準備', '五人行李與防坑必帶'];
+      const container = document.getElementById('checklist-container');
+
+      const filtered = state.checklist.filter(item => {
+        if (state.checklistFilter === 'todo') return !item.done;
+        if (state.checklistFilter === 'done') return item.done;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">目前篩選條件下沒有項目。</div>`;
+        updateHeaderBadges();
+        return;
+      }
+
+      container.innerHTML = groups.map(g => {
+        const items = filtered.filter(i => i.group === g);
+        if (items.length === 0) return '';
+        return `
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gold-700 mb-2">${g}</h3>
+            <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+              ${items.map(item => `
+                <div class="flex items-center justify-between gap-3 px-4 py-3 bg-white hover:bg-ivory transition-colors">
+                  <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
+                    <input type="checkbox" data-check-id="${item.id}" ${item.done ? 'checked' : ''} class="check-item-box mt-0.5 w-4 h-4 accent-emerald-800 rounded shrink-0" />
+                    <span class="text-sm ${item.done ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${item.text}</span>
+                  </label>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${item.deadline ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">${item.deadline}</span>` : ''}
+                    <button type="button" data-del-id="${item.id}" class="del-item-btn text-slate-400 hover:text-rose-600 p-1 rounded-lg transition-colors" title="刪除項目">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateHeaderBadges();
+      lucide.createIcons();
+    }
+
+    // ============== EVENT LISTENERS ==============
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateClockAndCountdown();
+      setInterval(updateClockAndCountdown, 30000);
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-share-itinerary').addEventListener('click', shareItineraryText);
+
+      // Modal close
+      document.getElementById('modal-close').addEventListener('click', closePhraseModal);
+      document.getElementById('phrase-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'phrase-modal') closePhraseModal();
+      });
+      document.getElementById('modal-copy-vi').addEventListener('click', (e) => {
+        copyText(e.currentTarget.dataset.copy || '', '已複製越文句子');
+      });
+
+      // Photo Lightbox & Hotel Showcase Image
+      const hotelImg = document.getElementById('hotel-showcase-img');
+      if (hotelImg) hotelImg.src = PHOTOS.hotel;
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-close-btn').addEventListener('click', closeLightbox);
+      document.getElementById('photo-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'photo-modal') closeLightbox();
+      });
+
+      // Delegated clicks
+      document.addEventListener('click', (e) => {
+        const photoTrig = e.target.closest('.photo-trigger');
+        if (photoTrig) {
+          openLightbox(photoTrig.dataset.photoKey, photoTrig.dataset.photoTitle);
+          return;
+        }
+
+        const dayPill = e.target.closest('.day-pill');
+        if (dayPill) {
+          state.selectedDay = dayPill.dataset.day;
+          renderItinerary();
+          return;
+        }
+
+        const jumpBtn = e.target.closest('.jump-rest-btn');
+        if (jumpBtn) {
+          const rid = jumpBtn.dataset.jumpRest;
+          state.restaurantCategory = 'all';
+          state.restaurantArea = 'all';
+          state.restaurantQuery = '';
+          document.getElementById('restaurant-search').value = '';
+          setTab('restaurants');
+          renderRestaurants();
+          const card = document.getElementById('rest-card-' + rid);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const rcat = e.target.closest('.rcat-btn');
+        if (rcat) {
+          state.restaurantCategory = rcat.dataset.rcat;
+          renderRestaurants();
+          return;
+        }
+
+        const rarea = e.target.closest('.rarea-btn');
+        if (rarea) {
+          state.restaurantArea = rarea.dataset.rarea;
+          renderRestaurants();
+          return;
+        }
+
+        const ecat = e.target.closest('.ecat-btn');
+        if (ecat) {
+          state.extraCategory = ecat.dataset.ecat;
+          renderExtras();
+          return;
+        }
+
+        const addExtra = e.target.closest('.add-extra-btn');
+        if (addExtra) {
+          const eid = addExtra.dataset.addExtra;
+          const sel = document.getElementById('sel-day-' + eid);
+          const day = sel ? sel.value : '1';
+          if (!state.customDayStops[day]) state.customDayStops[day] = [];
+          if (!state.customDayStops[day].includes(eid)) {
+            state.customDayStops[day].push(eid);
+            saveState();
+            renderExtras();
+            renderItinerary();
+            updateHeaderBadges();
+            showToast(`已加入至 Day ${day} 行程！`);
+          } else {
+            showToast(`此景點已在 Day ${day} 行程中`);
+          }
+          return;
+        }
+
+        const remExtra = e.target.closest('.remove-extra-btn');
+        if (remExtra) {
+          const parts = remExtra.dataset.removeExtra.split(':');
+          const day = parts[0], eid = parts[1];
+          if (state.customDayStops[day]) {
+            state.customDayStops[day] = state.customDayStops[day].filter(x => x !== eid);
+            saveState();
+            renderItinerary();
+            renderExtras();
+            updateHeaderBadges();
+            showToast('已從行程移除該備選景點');
+          }
+          return;
+        }
+
+        const bookToggle = e.target.closest('.book-toggle-btn');
+        if (bookToggle) {
+          const rid = bookToggle.dataset.bookToggle;
+          state.bookedRestaurants[rid] = !state.bookedRestaurants[rid];
+          saveState();
+          updateHeaderBadges();
+          renderRestaurants();
+          showToast(state.bookedRestaurants[rid] ? '已標記為完成訂位' : '已取消訂位標記');
+          return;
+        }
+
+        const copyBtn = e.target.closest('.copy-btn');
+        if (copyBtn) {
+          copyText(copyBtn.dataset.copy, '已複製：' + copyBtn.dataset.copy);
+          return;
+        }
+
+        const showPhrase = e.target.closest('.show-phrase-btn');
+        if (showPhrase) {
+          openPhraseModal(showPhrase.dataset.showPhrase);
+          return;
+        }
+
+        const qVnd = e.target.closest('.quick-vnd');
+        if (qVnd) {
+          document.getElementById('vnd-input').value = qVnd.dataset.vnd;
+          syncConverterFromVnd();
+          return;
+        }
+
+        const cFilter = e.target.closest('.cfilter-btn');
+        if (cFilter) {
+          state.checklistFilter = cFilter.dataset.cfilter;
+          renderChecklist();
+          return;
+        }
+
+        const delBtn = e.target.closest('.del-item-btn');
+        if (delBtn) {
+          const id = delBtn.dataset.delId;
+          state.checklist = state.checklist.filter(i => i.id !== id);
+          saveState();
+          renderChecklist();
+          showToast('已刪除清單項目');
+          return;
+        }
+
+        const delExp = e.target.closest('.del-exp-btn');
+        if (delExp) {
+          const id = delExp.dataset.delExp;
+          state.expenses = state.expenses.filter(x => x.id !== id);
+          saveState();
+          renderExpenses();
+          showToast('已刪除該筆公數');
+          return;
+        }
+      });
+
+      // Day 3 pace buttons
+      const toggleRestsBtn = document.getElementById('btn-toggle-map-rests');
+      if (toggleRestsBtn) {
+        toggleRestsBtn.addEventListener('click', () => {
+          state.showMapRestaurants = !state.showMapRestaurants;
+          renderRouteMap();
+          showToast(state.showMapRestaurants ? '已在地圖顯示 13 間推薦餐廳位置' : '已隱藏推薦餐廳圖釘');
+        });
+      }
+      document.getElementById('btn-day3-classic').addEventListener('click', () => {
+        state.day3Mode = 'classic';
+        saveState();
+        renderItinerary();
+        showToast('Day 3 已切換為「經典雙拼版」');
+      });
+      document.getElementById('btn-day3-relaxed').addEventListener('click', () => {
+        state.day3Mode = 'relaxed';
+        saveState();
+        renderItinerary();
+        showToast('Day 3 已切換為「輕鬆慢活版」');
+      });
+
+      // Restaurant search
+      document.getElementById('restaurant-search').addEventListener('input', (e) => {
+        state.restaurantQuery = e.target.value;
+        renderRestaurants();
+      });
+
+      // Budget & converter
+      document.getElementById('fx-rate-input').addEventListener('input', syncConverterFromVnd);
+      document.getElementById('vnd-input').addEventListener('input', syncConverterFromVnd);
+      document.getElementById('hkd-input').addEventListener('input', syncConverterFromHkd);
+      document.getElementById('traveler-count').addEventListener('input', (e) => {
+        state.travelers = Math.min(10, Math.max(1, Number(e.target.value) || 5));
+        renderBudget();
+      });
+      ['fastTrack', 'cruise', 'privateCarDay3', 'nikkoBuffet', 'spa'].forEach(key => {
+        document.getElementById('opt-' + key).addEventListener('change', (e) => {
+          state.budgetOpts[key] = e.target.checked;
+          renderBudget();
+        });
+      });
+      document.getElementById('slider-food').addEventListener('input', (e) => {
+        state.dailyFoodHkd = Number(e.target.value);
+        renderBudget();
+      });
+      document.getElementById('slider-grab').addEventListener('input', (e) => {
+        state.dailyGrabHkd = Number(e.target.value);
+        renderBudget();
+      });
+
+      // Expense splitter form
+      document.getElementById('expense-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const descEl = document.getElementById('exp-desc');
+        const amtEl = document.getElementById('exp-amount');
+        const cur = document.getElementById('exp-currency').value;
+        const payer = document.getElementById('exp-payer').value;
+        const desc = descEl.value.trim();
+        const amount = Number(amtEl.value);
+        if (!desc || !amount || amount <= 0) {
+          showToast('請輸入項目名稱與有效金額');
+          return;
+        }
+        state.expenses.unshift({ id: 'exp_' + Date.now(), desc, amount, currency: cur, payer });
+        descEl.value = '';
+        amtEl.value = '';
+        saveState();
+        renderExpenses();
+        showToast('已記錄公數並更新五人結算');
+      });
+
+      document.getElementById('btn-clear-expenses').addEventListener('click', () => {
+        state.expenses = [];
+        saveState();
+        renderExpenses();
+        showToast('已清空所有公數紀錄');
+      });
+
+      // Checklist toggles & add form
+      document.addEventListener('change', (e) => {
+        if (e.target.classList.contains('check-item-box')) {
+          const id = e.target.dataset.checkId;
+          const found = state.checklist.find(i => i.id === id);
+          if (found) {
+            found.done = e.target.checked;
+            saveState();
+            renderChecklist();
+          }
+        }
+      });
+
+      document.getElementById('add-task-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('new-task-input');
+        const group = document.getElementById('new-task-group').value;
+        const text = input.value.trim();
+        if (!text) return;
+        state.checklist.unshift({
+          id: 'custom_' + Date.now(),
+          group,
+          text,
+          deadline: '自訂項目',
+          done: false
+        });
+        input.value = '';
+        saveState();
+        renderChecklist();
+        showToast('已新增待辦事項');
+      });
+
+      // Initial render
+      setTab('itinerary');
+      renderItinerary();
+      renderRestaurants();
+      renderExtras();
+      renderPhrases();
+      renderChecklist();
+      updateHeaderBadges();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

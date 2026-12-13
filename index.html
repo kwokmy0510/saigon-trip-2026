@@ -173,7 +173,7 @@
           <i data-lucide="calendar-days" class="w-4 h-4"></i> 每日行程
         </button>
         <button type="button" data-tab="restaurants" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
-          <i data-lucide="utensils-crossed" class="w-4 h-4"></i> 必吃預訂餐廳 <span class="text-[11px] px-1.5 py-0.2 rounded-full bg-gold-100 text-gold-700 font-mono">13</span>
+          <i data-lucide="utensils-crossed" class="w-4 h-4"></i> 必吃預訂餐廳 <span class="text-[11px] px-1.5 py-0.2 rounded-full bg-gold-100 text-gold-700 font-mono">19</span>
         </button>
         <button type="button" data-tab="extras" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
           <i data-lucide="compass" class="w-4 h-4"></i> 備選景點體驗 <span class="text-[11px] px-1.5 py-0.2 rounded-full bg-jade-100 text-jade-800 font-mono">12</span>
@@ -222,7 +222,7 @@
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" id="btn-toggle-map-rests" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition-colors">
               <i data-lucide="utensils" class="w-3.5 h-3.5 text-gold-400"></i>
-              <span id="btn-toggle-map-rests-label">顯示 13 間推薦餐廳</span>
+              <span id="btn-toggle-map-rests-label">顯示 19 間推薦餐廳</span>
             </button>
             <a id="btn-gmaps-route" href="https://www.google.com/maps" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-jade-950 text-xs font-bold shadow-sm transition-colors">
               <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Google Maps 開啟當日路線
@@ -255,12 +255,12 @@
       <div id="itinerary-container" class="space-y-6"></div>
     </section>
 
-    <!-- TAB 2: RESERVABLE RESTAURANTS (13 VERIFIED SPOTS) -->
+    <!-- TAB 2: RESERVABLE RESTAURANTS (19 VERIFIED SPOTS) -->
     <section id="panel-restaurants" class="tab-panel hidden space-y-5">
       <div class="elevated-card rounded-2xl p-5 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 class="font-editorial text-xl font-bold text-jade-950">精選 13 間必吃名店・依每日行程順路推薦</h2>
+            <h2 class="font-editorial text-xl font-bold text-jade-950">精選 19 間必吃名店・依每日行程順路推薦</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">涵蓋米芝蓮必比登、百年老宅越菜、西貢河豪華遊船、週二龍蝦自助餐、人氣手工薄餅與堤岸老字號牛河，全部附核實預訂連結或電話。</p>
           </div>
           <div class="relative w-full md:w-72">
@@ -841,7 +841,13 @@
       'la-brasserie': 'rest_la_brasserie',
       'le-corto': 'rest_le_corto',
       'dim-tu-tac': 'rest_dim_tu_tac',
-      'pizza-4ps': 'rest_pizza_4ps'
+      'pizza-4ps': 'rest_pizza_4ps',
+      'quince-saigon': 'rest_le_corto',
+      'runam-dor': 'cafeapt',
+      'pho-hoa-pasteur': 'rest_pho_le',
+      'pho-huong-binh': 'rest_pho_le',
+      'banh-mi-huynh-hoa': 'benthanh',
+      'five-boys': 'ext_buivien'
     };
 
     const EXTRA_PHOTO_KEY = {
@@ -903,10 +909,10 @@
         day: '1',
         date: '12/26（六）',
         title: '早機抵埗 × 第五郡堤岸慢遊與酒店休憩',
-        subtitle: '善用 Lachateau Hotel 距堤岸僅 3.6 km 的優勢，首日免奔波第一郡；吃碗米芝蓮牛河、輕鬆逛市場換匯後回酒店小休，晚上歎粵菜或池畔音樂夜。',
+        subtitle: '善用 Lachateau Hotel 距堤岸僅 3.6 km 的優勢，首日免奔波第一郡；吃碗米芝蓮牛河、輕鬆逛市場換匯後回酒店小休，晚上歎 Quince 木火法式 Fusion，或留酒店聽池畔音樂夜。',
         departBadge: '航班抵埗 10:35 · 午後慢遊',
         transitNote: '市區短途 10–15 分鐘（機場往酒店約 45 分鐘）',
-        recommendedRests: ['pho-le', 'dim-tu-tac'],
+        recommendedRests: ['pho-le', 'quince-saigon'],
         slots: [
           {
             time: '08:40–10:35',
@@ -948,15 +954,15 @@
           {
             time: '19:00–21:00',
             type: 'food',
-            title: '堤岸點都得（Dim Tu Tac）晚餐 或 酒店週六池畔 Acoustic Night',
-            area: '第五郡 / 酒店',
-            desc: '休息充足後，可搭 10 分鐘車到 Hùng Vương Plaza 3 樓的 Dim Tu Tac 歎網上可訂位的精緻粵菜點心；或留在 Lachateau Hotel La Garden 泳池畔輕鬆聽週六現場音樂。',
-            transport: 'GrabCar 7 座（約 10 分鐘）',
-            mapQuery: 'Hung Vuong Plaza 126 Hong Bang Ho Chi Minh City',
-            restaurantId: 'dim-tu-tac',
-            coords: [10.7565, 106.6656],
-            shortName: '點都得 Dim Tu Tac',
-            legFromPrev: '10 分鐘 · 2.0 km'
+            title: '晚餐：Quince Saigon 法式木火 Fusion（首晚慶祝）或 酒店週六池畔 Acoustic Night',
+            area: '第一郡 / 酒店',
+            desc: '休息充足後，首晚優先歎旅伴精選的 Quince Saigon：殖民老宅內的木火廚房，只做晚市（17:30–22:30，最後落單 21:45），必試 Hummus 配自家製辣肉腸、熟成 Barbary 鴨胸及 Iberico 豬肩，務必經 TableCheck／官網預先訂位五人枱；若想輕鬆一點，亦可留在 Lachateau Hotel La Garden 泳池畔聽週六現場音樂。',
+            transport: 'GrabCar 7 座（約 25 分鐘）',
+            mapQuery: 'Quince Saigon 37bis Ky Con Ho Chi Minh City',
+            restaurantId: 'quince-saigon',
+            coords: [10.7662, 106.6993],
+            shortName: 'Quince Saigon',
+            legFromPrev: '25 分鐘 · 9.4 km'
           }
         ]
       },
@@ -967,7 +973,7 @@
         subtitle: '睡飽吃好早餐 10:00 才出發！第一郡景點全數集中在步行圈內，上午看獨立宮、下午歎咖啡逛書街，傍晚悠閒登船賞聖誕燈海。',
         departBadge: '10:00 輕鬆出發 · 步行慢遊',
         transitNote: '往返第一郡各約 25 分鐘，日間景點步行 5–10 分鐘即達',
-        recommendedRests: ['nha-hang-ngon', 'secret-garden', 'benthanh-princess', 'saigon-princess'],
+        recommendedRests: ['nha-hang-ngon', 'runam-dor', 'secret-garden', 'benthanh-princess', 'saigon-princess'],
         slots: [
           {
             time: '10:00–12:00',
@@ -997,11 +1003,12 @@
           {
             time: '14:15–16:45',
             type: 'cafe',
-            title: '中央郵政局 × 紅教堂外觀 × 阮文平書街 × 咖啡公寓歎下午茶',
+            title: '中央郵政局 × 紅教堂 × RuNam d’Or 蛋咖啡下午茶 × 書街 × 咖啡公寓',
             area: '第一郡步行圈',
-            desc: '飯後步行 3 分鐘參觀艾菲爾風格西貢中央郵政局、於西貢聖母聖殿主教座堂（紅教堂）外觀拍照，漫步綠蔭阮文平書街，再到 42 號咖啡公寓選間面景咖啡店坐下歇腳。',
+            desc: '飯後步行 3 分鐘參觀艾菲爾風格西貢中央郵政局、於西貢聖母聖殿主教座堂（紅教堂）外觀拍照，然後到教堂旁法式別墅 RuNam d’Or（3 Công Xã Paris）歎招牌蛋咖啡（150,000 VND）及蟹肉意粉下午茶，坐露台望住教堂歇腳；之後漫步綠蔭阮文平書街，再到 42 號咖啡公寓選間面景咖啡店坐下。',
             transport: '輕鬆步行串聯',
-            mapQuery: 'The Cafe Apartments 42 Nguyen Hue Ho Chi Minh City',
+            mapQuery: 'RuNam dOr 3 Cong Xa Paris Ho Chi Minh City',
+            restaurantId: 'runam-dor',
             coords: [10.7745, 106.7037],
             shortName: '郵政局・書街・咖啡公寓',
             legFromPrev: '步行 6–10 分鐘'
@@ -1115,26 +1122,39 @@
         subtitle: '10:00 悠閒出發拍夢幻粉紅教堂，3 分鐘車程即達米芝蓮老宅吃午餐，午後逛第二郡文青草田區，晚上赴日航酒店週二限定龍蝦海鮮夜！',
         departBadge: '10:00 輕鬆出發 · 美食慢活',
         transitNote: '跨區行程（第三郡 → 第一郡 → 第二郡 → 日航酒店）',
-        recommendedRests: ['cuc-gach-quan', 'quan-bui', 'la-brasserie', 'le-corto'],
+        recommendedRests: ['pho-hoa-pasteur', 'pho-huong-binh', 'cuc-gach-quan', 'quan-bui', 'la-brasserie', 'le-corto'],
         slots: [
           {
-            time: '10:00–11:30',
-            type: 'sight',
-            title: '10:00 酒店出發 → 耶穌聖心堂（粉紅教堂）拍照與對面咖啡店打卡',
+            time: '10:30–11:20',
+            type: 'food',
+            title: '第三郡河粉早午餐：Phở Hòa Pasteur × Phở Hương Bình（雙名店二揀一）',
             area: '第三郡',
-            desc: '10:00 輕鬆出發，約 10:30 抵人氣「粉紅教堂」（天主教耶穌聖心堂），可於教堂外庭拍照，再到對面二樓 Cộng Cà Phê 歎杯椰子冰沙咖啡俯拍教堂全景。',
+            desc: '10:00 酒店出發先食河粉：兩間旅伴精選老字號只相距約 7 分鐘車程，二揀一做正餐、另一間可外賣試味。Phở Hòa Pasteur（260C Pasteur，05:30–22:30）係米芝蓮必比登南越牛河，普通碗約 95,000 VND；Phở Hương Bình（148 Võ Thị Sáu，06:30–21:00）以 1975 年傳承的雞河聞名，約 50,000–95,000 VND。兩間都只宜 walk-in，避開 12:00 人龍。',
+            transport: 'GrabCar 7 座（約 28 分鐘）',
+            mapQuery: 'Pho Hoa Pasteur 260C Pasteur Ho Chi Minh City',
+            restaurantId: 'pho-hoa-pasteur',
+            coords: [10.7867, 106.6892],
+            shortName: 'Phở Hòa Pasteur',
+            legFromPrev: '28 分鐘 · 10.0 km'
+          },
+          {
+            time: '11:30–12:15',
+            type: 'sight',
+            title: '耶穌聖心堂（粉紅教堂）拍照與對面咖啡店打卡',
+            area: '第三郡',
+            desc: '由河粉店搭約 7 分鐘車抵人氣「粉紅教堂」（天主教耶穌聖心堂），可於教堂外庭拍照，再到對面二樓 Cộng Cà Phê 歎杯椰子冰沙咖啡俯拍教堂全景。',
             transport: 'GrabCar 7 座（約 25–30 分鐘）',
             mapQuery: 'Tan Dinh Church 289 Hai Ba Trung Ho Chi Minh City',
             coords: [10.7890, 106.6906],
             shortName: '粉紅教堂（耶穌聖心堂）',
-            legFromPrev: '28 分鐘 · 10.2 km'
+            legFromPrev: '7 分鐘 · 1.2 km'
           },
           {
-            time: '11:45–13:30',
+            time: '12:30–14:00',
             type: 'food',
             title: '午餐：Cục Gạch Quán（米芝蓮老宅家常越菜）',
             area: '第一郡北側',
-            desc: '距粉紅教堂僅 3 分鐘車程！由法國建築師修復的百年老宅，主打無味精少油南越家庭料理，必點香茅脆豆腐、荷葉包飯與焦糖魚，預訂 12:00 座位最從容。',
+            desc: '距粉紅教堂僅 3 分鐘車程！由法國建築師修復的百年老宅，主打無味精少油南越家庭料理，必點香茅脆豆腐、荷葉包飯與焦糖魚，預訂 12:30 座位最從容。',
             transport: 'GrabCar 7 座（3 分鐘）或步行 8 分鐘',
             mapQuery: 'Cuc Gach Quan 10 Dang Tat Ho Chi Minh City',
             restaurantId: 'cuc-gach-quan',
@@ -1143,7 +1163,7 @@
             legFromPrev: '3 分鐘 · 0.6 km'
           },
           {
-            time: '14:00–16:30',
+            time: '14:15–16:30',
             type: 'cafe',
             title: '第二郡草田區（Thảo Điền）精品選物與手工朱古力慢活',
             area: '第二郡（Thủ Đức）',
@@ -1177,7 +1197,7 @@
         subtitle: '最後一天睡到自然醒，10:00 吃早餐整理戰利品退房，中午於高島屋吹冷氣一站式買手信兼吃告別午餐，16:00 準時出發機場零壓力。',
         departBadge: '10:00 自然醒退房 · 鬆動返港',
         transitNote: '16:00 務必從酒店準時出發（避開下班塞車＋年尾機場人潮）',
-        recommendedRests: ['pizza-4ps', 'dim-tu-tac', 'bep-me-in'],
+        recommendedRests: ['pizza-4ps', 'banh-mi-huynh-hoa', 'five-boys', 'dim-tu-tac'],
         slots: [
           {
             time: '10:00–11:00',
@@ -1194,9 +1214,9 @@
           {
             time: '11:30–14:30',
             type: 'sight',
-            title: 'Saigon Centre 高島屋一站式掃貨 × 告別午餐（Pizza 4P’s / 點都得）',
+            title: 'Saigon Centre 高島屋掃貨 × Pizza 4P’s 告別午餐 × Huynh Hoa 法包 × Five Boys 果昔',
             area: '第一郡',
-            desc: '於全冷氣的 Saigon Centre 輕鬆買齊 Marou 朱古力、L’Usine 精品與越南咖啡（就在旁邊的 Pizza 4P’s 或 5 樓 Dim Tu Tac 享用告別午餐，不用再急趕戶外市場）。',
+            desc: '於全冷氣的 Saigon Centre 輕鬆買齊 Marou 朱古力、L’Usine 精品與越南咖啡，先到旁邊 Pizza 4P’s 享用旅伴優先的告別午餐（手工 Burrata 薄餅）；之後順路到 Lê Thị Riêng 的 Bánh Mì Huynh Hoa 外賣招牌法包（約 78,000 VND／個，買 3 個五人分享），再到 Bùi Viện 84 號 Five Boys Number One 歎自選水果 Smoothie／Yogurt（11:00–22:00，每杯 100,000 VND 以下）作甜品，先至回酒店取行李。',
             transport: 'GrabCar 7 座（約 25 分鐘）',
             mapQuery: 'Saigon Centre 65 Le Loi Ho Chi Minh City',
             restaurantId: 'pizza-4ps',
@@ -1232,8 +1252,122 @@
       }
     ];
 
-    // ============== 13 VERIFIED RESTAURANTS ==============
+    // ============== 19 VERIFIED RESTAURANTS ==============
     const RESTAURANTS_DATA = [
+      {
+        id: 'quince-saigon',
+        name: 'Quince Saigon（法式木火 Fusion）',
+        badge: '旅伴優先・只做晚市必訂',
+        badgeStyle: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        category: 'western_cantonese',
+        area: 'd1',
+        areaLabel: '第一郡・濱城區 Ký Con',
+        bestDay: 'Day 1 首晚慶祝晚餐',
+        hours: '每日 17:30 – 22:30（最後落單 21:45）',
+        priceVnd: '約 1,000,000 VND 起 / 位',
+        priceHkd: '約 HK$310 起 / 位',
+        address: '37bis Ký Con, Phường Bến Thành, Quận 1',
+        phone: '+84 28 3821 8661',
+        dishes: ['Hummus 配自家製辣肉腸', '熟成 Barbary 鴨胸', 'Iberico 豬肩 Secreto', '鵝肝醬 Foie Gras Parfait'],
+        whyFive: '旅伴精選第一位：殖民老宅內的木火開放廚房，只做晚市，五人可預訂一樓私人房或大枱分享多款主菜，首晚慶祝最有儀式感，務必提早訂位。',
+        bookingUrl: 'https://www.quincesaigon.com/',
+        bookingLabel: '官網／TableCheck 訂位'
+      },
+      {
+        id: 'runam-dor',
+        name: 'RuNam d’Or（紅教堂旁法式別墅）',
+        badge: '旅伴優先・蛋咖啡名店',
+        badgeStyle: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        category: 'western_cantonese',
+        area: 'd1',
+        areaLabel: '第一郡・中央郵政局／紅教堂旁',
+        bestDay: 'Day 2 下午茶（郵政局行程內）',
+        hours: '每日 07:00 – 23:00',
+        priceVnd: '約 250,000–600,000 VND / 位',
+        priceHkd: '約 HK$77–185 / 位',
+        address: '3 Công trường Công xã Paris, Phường Bến Nghé, Quận 1',
+        phone: '+84 28 3829 3229',
+        dishes: ['招牌蛋咖啡 Egg Coffee（150,000 VND）', '曹霸蟹肉意粉／大蝦闊條麵', '和牛闊條麵', '法式早午餐與甜品'],
+        whyFive: '正正在紅教堂與中央郵政局旁邊，Day 2 行程零繞路：140 個座位連露台，五人下午茶坐得舒服，望住教堂歎蛋咖啡最順路。',
+        bookingUrl: 'https://caferunam.com/vi/menu/menu-runam-dor',
+        bookingLabel: '官網餐牌與訂座資訊'
+      },
+      {
+        id: 'pho-hoa-pasteur',
+        name: 'Phở Hòa Pasteur（米芝蓮必比登牛河）',
+        badge: '旅伴優先・米芝蓮必比登',
+        badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200',
+        category: 'michelin',
+        area: 'd3',
+        areaLabel: '第三郡・Pasteur 街',
+        bestDay: 'Day 4 早午餐（粉紅教堂前）',
+        hours: '每日 05:30 – 22:30（walk-in）',
+        priceVnd: '約 95,000–110,000 VND / 碗',
+        priceHkd: '約 HK$29–34 / 碗',
+        address: '260C Pasteur, Phường 8, Quận 3',
+        phone: '+84 28 3829 7943',
+        dishes: ['特級綜合牛河（生牛肉＋牛腩＋牛筋＋牛丸）', '牛河配油炸鬼', '春卷與蒸包小食'],
+        whyFive: '1968 年起的南越牛河代表，湯底清甜、份量大，五人 Day 4 去粉紅教堂前先食最順路；同 Phở Hương Bình 只相距約 7 分鐘，可二揀一。',
+        bookingUrl: 'http://www.facebook.com/PhoHoaRestaurant/',
+        bookingLabel: '專頁資訊（不設訂位）'
+      },
+      {
+        id: 'pho-huong-binh',
+        name: 'Phở Hương Bình（雞河老字號・第三郡）',
+        badge: '旅伴優先・雞河始祖',
+        badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200',
+        category: 'michelin',
+        area: 'd3',
+        areaLabel: '第三郡・Võ Thị Sáu 街',
+        bestDay: 'Day 4 早午餐（與 Phở Hòa 二揀一）',
+        hours: '每日 06:30 – 21:00（walk-in）',
+        priceVnd: '約 50,000–95,000 VND / 碗',
+        priceHkd: '約 HK$15–29 / 碗',
+        address: '148 Võ Thị Sáu, Phường Võ Thị Sáu, Quận 3',
+        phone: '+84 788 897 777',
+        dishes: ['招牌雞河 Phở Gà（手撕雞）', '牛肉河 Phở Bò', '雞肉配薑汁'],
+        whyFive: '前身 Phở Gà Hiền Vương 1975，雞湯清香不油膩，係食慣濃牛河之外最值得試的另一派；Day 4 與 Phở Hòa Pasteur 同區，五人可分工試齊兩間。',
+        bookingUrl: 'https://www.facebook.com/PhoHuongBinh?mibextid=LQQJ4d',
+        bookingLabel: '專頁資訊（不設訂位）'
+      },
+      {
+        id: 'banh-mi-huynh-hoa',
+        name: 'Bánh Mì Huynh Hoa（最出名法包）',
+        badge: '旅伴優先・外賣必吃',
+        badgeStyle: 'bg-teal-50 text-teal-800 border-teal-200',
+        category: 'vietnamese',
+        area: 'd1',
+        areaLabel: '第一郡・濱城市場西側',
+        bestDay: 'Day 5 外賣（高島屋／機場前）',
+        hours: '每日 06:00 – 22:00（外賣 walk-in）',
+        priceVnd: '約 78,000 VND / 個',
+        priceHkd: '約 HK$24 / 個',
+        address: '26–32 Lê Thị Riêng, Phường Bến Thành, Quận 1',
+        phone: '1900 8021',
+        dishes: ['招牌特級法包（肝醬＋多款凍肉＋肉鬆）', '真空包裝法包（帶返港）'],
+        whyFive: '35 年以上名店，一個法包約 450g 餡料爆滿，五人買 3 個分享剛好；Day 5 午餐後順路外賣，回酒店或去機場途中食最方便，晚市人龍最長要避開。',
+        bookingUrl: 'https://banhmihuynhhoa.vn/',
+        bookingLabel: '官網資訊（不設訂位）'
+      },
+      {
+        id: 'five-boys',
+        name: 'Five Boys Number One（水果 Smoothie／Yogurt）',
+        badge: '旅伴優先・背包客街果昔',
+        badgeStyle: 'bg-teal-50 text-teal-800 border-teal-200',
+        category: 'vietnamese',
+        area: 'd1',
+        areaLabel: '第一郡・Bùi Viện 背包客街',
+        bestDay: 'Day 5 甜品（法包之後）',
+        hours: '每日 11:00 – 22:00（walk-in）',
+        priceVnd: '每杯 100,000 VND 以下',
+        priceHkd: '每杯約 HK$30 以下',
+        address: '84 Bùi Viện, Phường Phạm Ngũ Lão, Quận 1',
+        phone: '+84 704 531 215',
+        dishes: ['牛油果芒果 Smoothie', '芒果百香果奶昔', '自選 2–3 款鮮果特調／Yogurt'],
+        whyFive: 'Bùi Viện 巷口人氣果昔檔，可自選 2–3 款鮮果即打，份量大又解渴；Day 5 食完法包行 5 分鐘就到，五人一人一杯作行程甜品收尾。',
+        bookingUrl: 'https://www.foody.vn/ho-chi-minh/five-boys-sinh-to-bui-vien',
+        bookingLabel: 'Foody 頁面（不設訂位）'
+      },
       {
         id: 'bep-me-in',
         name: 'Bếp Mẹ Ỉn（Lê Thánh Tôn 店）',
@@ -1674,6 +1808,7 @@
       { id: 'c3', group: '出發前 2–3 星期必訂', text: '預訂 Day 4 午餐 Cục Gạch Quán 及晚餐 La Brasserie 週二龍蝦自助餐', deadline: '提早 2 星期', done: false },
       { id: 'c4', group: '出發前 2–3 星期必訂', text: '預訂 Day 3 近郊 7–9 人座私人包車（確認古芝＋湄公河或單遊湄公河）', deadline: '提早 2 星期', done: false },
       { id: 'c5', group: '出發前 2–3 星期必訂', text: '預訂人氣餐廳（Pizza 4P’s / Bếp Mẹ Ỉn / Miu Miu Spa 五人時段）', deadline: '提早 1–2 星期', done: false },
+      { id: 'c12', group: '出發前 2–3 星期必訂', text: '預訂 Day 1 晚餐 Quince Saigon 五人枱（只做晚市 17:30 起，經 TableCheck／官網訂位）', deadline: '提早 2 星期', done: false },
       { id: 'c6', group: '出發前 1 星期準備', text: '預訂新山一機場（SGN）VIP 快速通關＋來回 7–9 座專車接送', deadline: '出發前 1 星期', done: false },
       { id: 'c7', group: '出發前 1 星期準備', text: '下載 Grab App 並綁定信用卡（開通海外交易，當地一律叫 7-seater）', deadline: '出發前 1 星期', done: false },
       { id: 'c8', group: '出發前 1 星期準備', text: '購買越南 eSIM / 數據卡（5 日無限或每日 2–3GB）', deadline: '出發前 1 星期', done: false },
@@ -1874,7 +2009,13 @@
       'secret-garden': [10.7784, 106.6992],
       'quan-bui': [10.7815, 106.7048],
       'le-corto': [10.7789, 106.7042],
-      'dim-tu-tac': [10.7565, 106.6656]
+      'dim-tu-tac': [10.7565, 106.6656],
+      'quince-saigon': [10.7662, 106.6993],
+      'runam-dor': [10.7792, 106.6989],
+      'pho-hoa-pasteur': [10.7867, 106.6892],
+      'pho-huong-binh': [10.7871, 106.6910],
+      'banh-mi-huynh-hoa': [10.7715, 106.6924],
+      'five-boys': [10.7672, 106.6932]
     };
 
     let tripMap = null;
@@ -1923,7 +2064,7 @@
       const restBtnLabel = document.getElementById('btn-toggle-map-rests-label');
 
       if (restBtnLabel) {
-        restBtnLabel.textContent = state.showMapRestaurants ? '隱藏推薦餐廳圖釘' : '顯示 13 間推薦餐廳';
+        restBtnLabel.textContent = state.showMapRestaurants ? '隱藏推薦餐廳圖釘' : '顯示 19 間推薦餐廳';
       }
 
       if (isAll) {
@@ -2296,7 +2437,7 @@
     // ============== RENDER TAB 2: RESTAURANTS ==============
     function renderRestaurants() {
       const cats = [
-        { id: 'all', label: '全部 (13)' },
+        { id: 'all', label: '全部 (19)' },
         { id: 'michelin', label: '米芝蓮推介' },
         { id: 'vietnamese', label: '越式庭園／老宅' },
         { id: 'cruise_buffet', label: '遊船／龍蝦自助餐' },
@@ -2913,7 +3054,7 @@
         toggleRestsBtn.addEventListener('click', () => {
           state.showMapRestaurants = !state.showMapRestaurants;
           renderRouteMap();
-          showToast(state.showMapRestaurants ? '已在地圖顯示 13 間推薦餐廳位置' : '已隱藏推薦餐廳圖釘');
+          showToast(state.showMapRestaurants ? '已在地圖顯示 19 間推薦餐廳位置' : '已隱藏推薦餐廳圖釘');
         });
       }
       document.getElementById('btn-day3-classic').addEventListener('click', () => {

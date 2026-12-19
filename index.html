@@ -912,10 +912,10 @@
         day: '1',
         date: '12/26（六）',
         title: '早機抵埗 × 第五郡堤岸慢遊與酒店休憩',
-        subtitle: '善用 Lachateau Hotel 距堤岸僅 3.6 km 的優勢，首日免奔波第一郡；吃碗米芝蓮牛河、輕鬆逛市場換匯後回酒店小休，晚上歎 Quince 木火法式 Fusion，或留酒店聽池畔音樂夜。',
+        subtitle: '善用 Lachateau Hotel 距堤岸僅 3.6 km 的優勢，首日免奔波第一郡；吃碗米芝蓮牛河、輕鬆逛市場換匯後回酒店小休，晚上歎近酒店的點都得港式粵菜，或留酒店聽池畔音樂夜。',
         departBadge: '航班抵埗 10:35 · 午後慢遊',
         transitNote: '市區短途 10–15 分鐘（機場往酒店約 45 分鐘）',
-        recommendedRests: ['pho-le', 'quince-saigon'],
+        recommendedRests: ['pho-le', 'dim-tu-tac'],
         slots: [
           {
             time: '08:40–10:35',
@@ -957,15 +957,15 @@
           {
             time: '19:00–21:00',
             type: 'food',
-            title: '晚餐：Quince Saigon 法式木火 Fusion（首晚慶祝）或 酒店週六池畔 Acoustic Night',
-            area: '第一郡 / 酒店',
-            desc: '休息充足後，首晚優先歎旅伴精選的 Quince Saigon：殖民老宅內的木火廚房，只做晚市（17:30–22:30，最後落單 21:45），必試 Hummus 配自家製辣肉腸、熟成 Barbary 鴨胸及 Iberico 豬肩，務必經 TableCheck／官網預先訂位五人枱；若想輕鬆一點，亦可留在 Lachateau Hotel La Garden 泳池畔聽週六現場音樂。',
-            transport: 'GrabCar 7 座（約 25 分鐘）',
-            mapQuery: 'Quince Saigon 37bis Ky Con Ho Chi Minh City',
-            restaurantId: 'quince-saigon',
-            coords: [10.7662, 106.6993],
-            shortName: 'Quince Saigon',
-            legFromPrev: '25 分鐘 · 9.4 km'
+            title: '晚餐：點都得 Dim Tu Tac 港式粵菜（堤岸店）或 酒店週六池畔 Acoustic Night',
+            area: '第五郡堤岸（近酒店）/ 酒店',
+            desc: '休息充足後，首晚食近酒店的點都得（Hùng Vương Plaza 3 樓，126 Hồng Bàng）：港式粵菜最合胃口，招牌流沙包、小籠包、脆皮燒鵝，官網可直接訂 5 人大桌；若舟車勞頓想輕鬆一點，亦可留在 Lachateau Hotel La Garden 泳池畔聽週六現場音樂。',
+            transport: 'GrabCar 7 座（約 10 分鐘）',
+            mapQuery: 'Dim Tu Tac Hung Vuong Plaza Ho Chi Minh City',
+            restaurantId: 'dim-tu-tac',
+            coords: [10.7563, 106.6631],
+            shortName: '點都得堤岸店',
+            legFromPrev: '10 分鐘 · 3.6 km'
           }
         ]
       },
@@ -1121,11 +1121,11 @@
       {
         day: '4',
         date: '12/29（二）',
-        title: '10:00 輕鬆出發 × 粉紅教堂 × 草田區慢活 × 週二龍蝦夜',
-        subtitle: '10:00 悠閒出發拍夢幻粉紅教堂，3 分鐘車程即達米芝蓮老宅吃午餐，午後逛第二郡文青草田區，晚上赴日航酒店週二限定龍蝦海鮮夜！',
+        title: '10:00 輕鬆出發 × 粉紅教堂 × 草田區慢活 × Quince 木火晚餐',
+        subtitle: '10:00 悠閒出發拍夢幻粉紅教堂，3 分鐘車程即達米芝蓮老宅吃午餐，午後逛第二郡文青草田區，晚上赴第一郡歎已訂位的 Quince 木火法式晚餐！',
         departBadge: '10:00 輕鬆出發 · 美食慢活',
-        transitNote: '跨區行程（第三郡 → 第一郡 → 第二郡 → 日航酒店）',
-        recommendedRests: ['pho-hoa-pasteur', 'pho-huong-binh', 'cuc-gach-quan', 'quan-bui', 'la-brasserie', 'le-corto'],
+        transitNote: '跨區行程（第三郡 → 草田區 → 回酒店小休 → 第一郡 Quince）',
+        recommendedRests: ['pho-hoa-pasteur', 'pho-huong-binh', 'cuc-gach-quan', 'quan-bui', 'quince-saigon', 'le-corto'],
         slots: [
           {
             time: '10:30–11:20',
@@ -1179,17 +1179,29 @@
             legFromPrev: '18 分鐘 · 5.2 km'
           },
           {
-            time: '18:00–21:00',
+            time: '16:45–19:15',
+            type: 'hotel',
+            title: '回酒店梳洗小休 × 19:15 出發往 Quince',
+            area: '第八郡酒店',
+            desc: '草田區後回酒店沖涼小休、換件衫，19:15 準時出發往第一郡（晚市繁忙時間預留 35–45 分鐘車程），訂位只保留 15 分鐘，務必準時到 Quince。',
+            transport: 'GrabCar 7 座',
+            mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City',
+            coords: [10.7258, 106.6202],
+            shortName: '酒店小休',
+            legFromPrev: '約 30 分鐘'
+          },
+          {
+            time: '20:00–22:00',
             type: 'food',
-            title: '日航酒店 La Brasserie 週二龍蝦海鮮自助餐（選逛阮惠燈飾）',
-            area: '第一郡西側',
-            desc: '把握星期二限定！La Brasserie 無限供應冰鎮龍蝦、龍蝦刺身、生蠔與帝王蟹腳，配紅白酒任飲（務必提早預訂）。飯後如仍有精力可逛阮惠步行街聖誕燈飾，否則 20 分鐘直返酒店！',
-            transport: 'GrabCar 7 座（飯後回酒店僅 20 分鐘）',
-            mapQuery: 'Hotel Nikko Saigon 235 Nguyen Van Cu Ho Chi Minh City',
-            restaurantId: 'la-brasserie',
-            coords: [10.7641, 106.6829],
-            shortName: '日航 La Brasserie',
-            legFromPrev: '22 分鐘 · 7.5 km'
+            title: '晚餐：Quince Saigon 法式木火 Fusion（已訂位 20:00）',
+            area: '第一郡',
+            desc: '已訂位：12/29（二）20:00 五人枱！殖民老宅內的木火廚房，只做晚市（17:30–22:30，最後落單 21:45），必試 Hummus 配自家製辣肉腸、熟成 Barbary 鴨胸及 Iberico 豬肩。飯後約 25 分鐘返酒店。（原定的 La Brasserie 週二龍蝦自助餐因與 Quince 撞期，已按決定取消。）',
+            transport: 'GrabCar 7 座（約 35 分鐘）',
+            mapQuery: 'Quince Saigon 37bis Ky Con Ho Chi Minh City',
+            restaurantId: 'quince-saigon',
+            coords: [10.7662, 106.6993],
+            shortName: 'Quince Saigon',
+            legFromPrev: '35 分鐘 · 9.4 km'
           }
         ]
       },
@@ -1265,14 +1277,14 @@
         category: 'western_cantonese',
         area: 'd1',
         areaLabel: '第一郡・濱城區 Ký Con',
-        bestDay: 'Day 1 首晚慶祝晚餐',
+        bestDay: 'Day 4 晚餐（已訂 12/29 20:00）',
         hours: '每日 17:30 – 22:30（最後落單 21:45）',
         priceVnd: '約 1,000,000 VND 起 / 位',
         priceHkd: '約 HK$310 起 / 位',
         address: '37bis Ký Con, Phường Bến Thành, Quận 1',
         phone: '+84 28 3821 8661',
         dishes: ['Hummus 配自家製辣肉腸', '熟成 Barbary 鴨胸', 'Iberico 豬肩 Secreto', '鵝肝醬 Foie Gras Parfait'],
-        whyFive: '旅伴精選第一位：殖民老宅內的木火開放廚房，只做晚市，五人可預訂一樓私人房或大枱分享多款主菜，首晚慶祝最有儀式感，務必提早訂位。',
+        whyFive: '旅伴精選第一位：殖民老宅內的木火開放廚房，只做晚市，五人可預訂一樓私人房或大枱分享多款主菜。已訂位：12/29（二）20:00 五人枱，訂位只保留 15 分鐘，務必準時。',
         bookingUrl: 'https://www.quincesaigon.com/',
         bookingLabel: '官網／TableCheck 訂位'
       },
@@ -1512,7 +1524,7 @@
         category: 'cruise_buffet',
         area: 'd1',
         areaLabel: '第一郡西側・較近酒店',
-        bestDay: 'Day 4（12/29 週二）告別晚餐',
+        bestDay: '備選（本行程未安排）',
         hours: '晚市自助餐 18:00 – 22:00',
         priceVnd: '1,650,000 VND++ / 位（含酒水暢飲）',
         priceHkd: '約 HK$580 / 位（連稅費）',
@@ -1850,10 +1862,10 @@
     const DEFAULT_CHECKLIST = [
       { id: 'c1', group: '出發前 2–3 星期必訂', text: '為五人申請越南電子簽證（e-Visa）並檢查護照有效期逾 6 個月', deadline: '建議 12/15 前', done: false },
       { id: 'c2', group: '出發前 2–3 星期必訂', text: '預訂 Day 2 西貢河遊船晚餐（Benthanh Princess 或 Saigon Princess）', deadline: '12 月底易爆滿', done: false },
-      { id: 'c3', group: '出發前 2–3 星期必訂', text: '預訂 Day 4 午餐 Cục Gạch Quán 及晚餐 La Brasserie 週二龍蝦自助餐', deadline: '提早 2 星期', done: false },
+      { id: 'c3', group: '出發前 2–3 星期必訂', text: '預訂 Day 4 午餐 Cục Gạch Quán', deadline: '提早 2 星期', done: false },
       { id: 'c4', group: '出發前 2–3 星期必訂', text: '預訂 Day 3 近郊 7–9 人座私人包車（確認古芝＋湄公河或單遊湄公河）', deadline: '提早 2 星期', done: false },
       { id: 'c5', group: '出發前 2–3 星期必訂', text: '預訂人氣餐廳（Pizza 4P’s / Bếp Mẹ Ỉn / Miu Miu Spa 五人時段）', deadline: '提早 1–2 星期', done: false },
-      { id: 'c12', group: '出發前 2–3 星期必訂', text: '預訂 Day 1 晚餐 Quince Saigon 五人枱（只做晚市 17:30 起，經 TableCheck／官網訂位）', deadline: '提早 2 星期', done: false },
+      { id: 'c12', group: '出發前 2–3 星期必訂', text: 'Quince Saigon 五人枱已訂：Day 4（12/29 二）20:00', deadline: '已訂位', done: true },
       { id: 'c6', group: '出發前 1 星期準備', text: '預訂新山一機場（SGN）VIP 快速通關＋來回 7–9 座專車接送', deadline: '出發前 1 星期', done: false },
       { id: 'c7', group: '出發前 1 星期準備', text: '下載 Grab App 並綁定信用卡（開通海外交易，當地一律叫 7-seater）', deadline: '出發前 1 星期', done: false },
       { id: 'c8', group: '出發前 1 星期準備', text: '購買越南 eSIM / 數據卡（5 日無限或每日 2–3GB）', deadline: '出發前 1 星期', done: false },

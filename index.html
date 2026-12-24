@@ -130,7 +130,7 @@
             胡志明市五日四夜・西貢慢遊互動手冊
           </h1>
           <p class="text-sm sm:text-base text-emerald-100/85 mt-2.5 leading-relaxed max-w-2xl">
-            2026 年 12 月 26 日（六）至 30 日（三）· 下榻第八郡 <strong>Lachateau Hotel</strong>（武文傑大道 5 號），以國泰早去晚返串聯堤岸、第一郡法式地標、近郊包車與草田區慢活。
+            2026 年 12 月 26 日（六）至 30 日（三）· 下榻第八郡 <strong>Lachateau Hotel</strong>（武文傑大道 5 號），以國泰早去晚返串聯堤岸、第一郡法式地標、市區海鮮按摩與草田區慢活。
           </p>
         </div>
 
@@ -198,7 +198,7 @@
     <section id="panel-itinerary" class="tab-panel space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div id="day-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-        <div class="flex items-center gap-1.5 shrink-0 bg-white border border-slate-200 rounded-xl p-1 text-xs shadow-sm">
+        <div class="hidden">
           <span class="px-2 text-slate-500 font-medium">Day 3 節奏：</span>
           <button type="button" id="btn-day3-classic" class="px-2.5 py-1.5 rounded-lg font-semibold transition-colors">經典雙拼</button>
           <button type="button" id="btn-day3-relaxed" class="px-2.5 py-1.5 rounded-lg font-semibold transition-colors">輕鬆慢活</button>
@@ -222,7 +222,7 @@
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" id="btn-toggle-map-rests" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition-colors">
               <i data-lucide="utensils" class="w-3.5 h-3.5 text-gold-400"></i>
-              <span id="btn-toggle-map-rests-label">顯示 19 間推薦餐廳</span>
+              <span id="btn-toggle-map-rests-label">顯示 20 間推薦餐廳</span>
             </button>
             <a id="btn-gmaps-route" href="https://www.google.com/maps" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-jade-950 text-xs font-bold shadow-sm transition-colors">
               <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Google Maps 開啟當日路線
@@ -260,7 +260,7 @@
       <div class="elevated-card rounded-2xl p-5 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 class="font-editorial text-xl font-bold text-jade-950">精選 20 間必吃名店・依每日行程順路推薦</h2>
+            <h2 class="font-editorial text-xl font-bold text-jade-950">精選 21 間必吃名店・依每日行程順路推薦</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">涵蓋米芝蓮必比登、百年老宅越菜、Au Parc 地中海菜、Quince 木火晚餐、人氣手工薄餅與堤岸老字號牛河，全部附核實預訂連結或電話。</p>
           </div>
           <div class="relative w-full md:w-72">
@@ -551,11 +551,11 @@
               <div class="flex items-center gap-2.5">
                 <input type="checkbox" id="opt-privateCarDay3" checked class="budget-opt w-4 h-4 accent-emerald-800 rounded" />
                 <div>
-                  <div class="text-sm font-semibold text-slate-900">Day 3 近郊 7–9 座私人包車＋門票船費</div>
-                  <div class="text-xs text-slate-500">古芝地道／湄公河獨立成團約 HK$420 / 人</div>
+                  <div class="text-sm font-semibold text-slate-900">Day 3 Vua Cua 海鮮午餐</div>
+                  <div class="text-xs text-slate-500">約 HK$190 / 人</div>
                 </div>
               </div>
-              <span class="font-mono text-xs font-bold text-jade-800" id="cost-privateCarDay3">HK$2,100</span>
+              <span class="font-mono text-xs font-bold text-jade-800" id="cost-privateCarDay3">HK$950</span>
             </label>
 
             <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:bg-ivory cursor-pointer transition-colors">
@@ -823,7 +823,7 @@
     const DAY_HERO_PHOTO = {
       '1': { key: 'binhtay', caption: '第五郡堤岸百年平西市場鐘樓建築與老城風貌' },
       '2': { key: 'postoffice', caption: '第一郡法式殖民地標：西貢中央郵政局' },
-      '3': { key: 'mekong', caption: '湄公河三角洲水椰林手搖舢舨水鄉' },
+      '3': { key: 'hotel_pool', caption: '市區慢活：酒店泳池、Vua Cua 海鮮午餐與 Miu Miu 按摩' },
       '4': { key: 'pinkchurch', caption: '第三郡夢幻粉紅教堂（耶穌聖心堂）' },
       '5': { key: 'takashimaya', caption: 'Saigon Centre 高島屋與市中心最後掃貨' }
     };
@@ -875,6 +875,14 @@
       if (slot.title.includes('戰爭遺跡')) return 'warmuseum';
       if (slot.title.includes('大劇院')) return 'ext_aoshow';
       if (slot.title.includes('市政廳')) return 'cafeapt';
+      if (slot.title.includes('PARC MALL')) return 'takashimaya';
+      if (slot.title.includes('大教堂')) return 'postoffice';
+      if (slot.title.includes('Diamond Plaza')) return 'ext_bitexco';
+      if (slot.title.includes('Union Square')) return 'ext_bitexco';
+      if (slot.title.includes('Mạc Ty Nho')) return 'pinkchurch';
+      if (slot.title.includes('Saigon Centre')) return 'takashimaya';
+      if (slot.title.includes('夜燈')) return 'pinkchurch';
+      if (slot.title.includes('Miu Miu')) return 'ext_miumiu';
       if (slot.title.includes('咖啡公寓')) return 'cafeapt';
       if (slot.title.includes('平西市場')) return 'binhtay';
       if (slot.title.includes('粉紅教堂')) return 'pinkchurch';
@@ -914,7 +922,7 @@
         day: '1',
         date: '12/26（六）',
         title: '早機抵埗 × 第五郡堤岸慢遊與酒店休憩',
-        subtitle: '善用 Lachateau Hotel 距堤岸僅 3.6 km 的優勢，午後免奔波；吃碗米芝蓮牛河、輕鬆逛市場換匯後回酒店小休，晚上到第一郡紅教堂旁歎 Au Parc 地中海菜。',
+        subtitle: '善用 Lachateau Hotel 距堤岸僅 3.6 km 的優勢，午後免奔波；吃碗米芝蓮牛河、輕鬆逛市場換匯後回酒店 Check-in，黃昏去 PARC MALL 睇人工雪，晚上到第一郡紅教堂旁歎 Au Parc，飯後睇埋大教堂同 Diamond Plaza 燈飾。',
         departBadge: '航班抵埗 10:35 · 午後慢遊',
         transitNote: '市區短途 10–15 分鐘（機場往酒店約 45 分鐘）',
         recommendedRests: ['pho-le', 'au-parc'],
@@ -957,17 +965,52 @@
             legFromPrev: '8 分鐘 · 2.2 km'
           },
           {
+            time: '17:10–18:10',
+            type: 'sight',
+            title: 'PARC MALL 聖誕佈置 × 18:00 Grand Hall 人工雪',
+            area: '第八郡・近酒店',
+            desc: 'Check-in 後唔好休息太耐，17:10 由酒店出發去第八郡 PARC MALL 睇聖誕佈置，趕 18:00 Grand Hall 人工雪場次（室內場次 18:00／20:00，人工雪只做到 12/27，今晚係唯一順路機會）。18:15 搭 Grab 去 Au Parc（約 6.3 km、18 分鐘）。',
+            transport: 'GrabCar 7 座（酒店出發約 10 分鐘）',
+            mapQuery: 'PARC MALL District 8 Ho Chi Minh City',
+            shortName: 'PARC MALL 人工雪',
+            legFromPrev: '酒店出發'
+          },
+          {
             time: '19:00–21:00',
             type: 'food',
-            title: '晚餐：Au Parc 地中海菜（已申請訂位 19:00）或 酒店週六池畔 Acoustic Night',
-            area: '第一郡・紅教堂旁 / 酒店',
-            desc: '休息充足後，首晚到紅教堂旁的 Au Parc 歎地中海菜：Mezze 拼盤、羊肉 Tagine、烤魚，殖民老樓面向公園，環境悠閒。已於官網提交 12/26 19:00 五人訂位申請（待餐廳電郵確認）；若舟車勞頓想輕鬆一點，亦可留在 Lachateau Hotel La Garden 泳池畔聽週六現場音樂。',
-            transport: 'GrabCar 7 座（約 30 分鐘）',
+            title: '晚餐：Au Parc 地中海菜（已訂位 19:00）',
+            area: '第一郡・紅教堂旁',
+            desc: '首晚到紅教堂旁的 Au Parc 歎地中海菜：Mezze 拼盤、羊肉 Tagine、烤魚，殖民老樓面向公園，環境悠閒。已訂位：12/26（六）19:00 五人枱（餐廳已電郵確認）。',
+            transport: 'GrabCar 7 座（PARC MALL 過來約 18 分鐘）',
             mapQuery: 'Au Parc Saigon 23 Han Thuyen Ho Chi Minh City',
             restaurantId: 'au-parc',
             coords: [10.7789, 106.6982],
             shortName: 'Au Parc',
-            legFromPrev: '30 分鐘 · 9 km'
+            legFromPrev: '18 分鐘 · 6.3 km'
+          },
+          {
+            time: '21:05–21:30',
+            type: 'sight',
+            title: '聖母大教堂（紅教堂）聖誕燈飾',
+            area: '第一郡・Au Parc 旁',
+            desc: '晚餐後步行幾步就到西貢聖母聖殿主教座堂（紅教堂），夜晚睇聖誕燈飾同外觀夜景，影完相慢慢行去 Diamond Plaza。',
+            transport: '步行約 3 分鐘',
+            mapQuery: 'Notre Dame Cathedral of Saigon',
+            coords: [10.7797, 106.6990],
+            shortName: '大教堂燈飾',
+            legFromPrev: '步行 3 分鐘'
+          },
+          {
+            time: '21:35–21:55',
+            type: 'sight',
+            title: 'Diamond Plaza 雪景聖誕佈置',
+            area: '第一郡・大教堂旁',
+            desc: '由大教堂步行約 5 分鐘到 Diamond Plaza 睇雪景聖誕佈置，睇完搭 Grab 返酒店休息（約 30 分鐘）。',
+            transport: '步行約 5 分鐘；其後 Grab 回酒店',
+            mapQuery: 'Diamond Plaza Le Duan Ho Chi Minh City',
+            coords: [10.7807, 106.6986],
+            shortName: 'Diamond Plaza',
+            legFromPrev: '步行 5 分鐘'
           }
         ]
       },
@@ -1019,11 +1062,11 @@
             legFromPrev: '步行 6–10 分鐘'
           },
           {
-            time: '16:50–17:30',
+            time: '16:50–17:05',
             type: 'sight',
             title: '西貢大劇院（市立歌劇院）外觀拍照',
             area: '第一郡・同起街',
-            desc: '由咖啡公寓步行約 5 分鐘，到 1900 年落成的法式殖民地標西貢大劇院，只作外觀拍照（內部只於演出時開放；A O Show 仍屬備選、未排入）。睇完沿黎利街方向慢行去阮惠步行街北端，接市政廳時段，唔使趕。',
+            desc: '由咖啡公寓步行約 5 分鐘，到 1900 年落成的法式殖民地標西貢大劇院，快影外觀（內部只於演出時開放；A O Show 仍屬備選、未排入），17:05 前出發去市政廳趕黃昏燈飾。',
             transport: '步行約 5 分鐘',
             mapQuery: 'Saigon Opera House Ho Chi Minh City',
             coords: [10.7766, 106.7033],
@@ -1031,24 +1074,36 @@
             legFromPrev: '步行 5 分鐘'
           },
           {
-            time: '17:45–18:45',
+            time: '17:10–17:45',
             type: 'sight',
-            title: '市政廳（人民委員會大廳）× 阮惠步行街 × Bitexco 聖誕燈飾慢步',
+            title: '市政廳（人民委員會大廳）× 阮惠步行街聖誕燈飾',
             area: '第一郡',
-            desc: '先到阮惠步行街北端欣賞市政廳（人民委員會大廳）的法式外觀同門前胡志明像（大廳不對外開放，只作外觀拍照），再沿阮惠步行街慢步，欣賞 Bitexco 一帶的聖誕燈飾，然後短程前往 Hai Bà Trưng 的 Hoa Túc。',
-            transport: '步行／Grab 短程',
+            desc: '黃昏到阮惠步行街北端，欣賞市政廳（人民委員會大廳）的法式外觀、門前胡志明像同聖誕燈飾（大廳不對外開放，只作外觀拍照），再沿步行街慢步影燈飾，然後步行去 Union Square。',
+            transport: '步行約 7 分鐘',
             mapQuery: 'Ho Chi Minh City Peoples Committee Hall',
             coords: [10.7764, 106.7010],
             shortName: '市政廳・阮惠步行街',
-            legFromPrev: '步行約 10 分鐘'
+            legFromPrev: '步行約 7 分鐘'
+          },
+          {
+            time: '17:55–18:40',
+            type: 'sight',
+            title: 'Union Square Christmas Square 聖誕廣場',
+            area: '第一郡・同起街',
+            desc: '步行到同起街 Union Square 睇 Christmas Square 聖誕佈置，慢慢影相，18:40 出發去 Hoa Túc（步行約 12 分鐘或 Grab 約 5 分鐘，帶老人家建議搭 Grab）。',
+            transport: '步行約 8 分鐘',
+            mapQuery: 'Union Square 171 Dong Khoi Ho Chi Minh City',
+            coords: [10.7763, 106.7042],
+            shortName: 'Union Square',
+            legFromPrev: '步行約 8 分鐘'
           },
           {
             time: '19:00–21:00',
             type: 'food',
-            title: '晚餐：Hoa Túc 現代越菜（已申請訂位 19:00）',
+            title: '晚餐：Hoa Túc 現代越菜（已訂位 19:00）',
             area: '第一郡・大劇院旁',
-            desc: '已於官網提交 12/27 19:00 五人訂位申請（待餐廳聯絡確認）：前鴉片工廠庭院的米芝蓮現代越菜，必試粉紅柚子蟹肉沙律、檳榔葉烤牛肉與脆皮春卷。飯後搭 GrabCar 約 25 分鐘回酒店。（原定的西貢河遊船晚餐已按決定取消。）',
-            transport: 'GrabCar 7 座（飯後回酒店約 25 分鐘）',
+            desc: '已訂位：12/27（日）19:00 五人枱（餐廳已電郵確認）：前鴉片工廠庭院的米芝蓮現代越菜，必試粉紅柚子蟹肉沙律、檳榔葉烤牛肉與脆皮春卷。飯後搭 GrabCar 約 25 分鐘回酒店。（原定的西貢河遊船晚餐已按決定取消。）',
+            transport: '步行約 12 分鐘／Grab 約 5 分鐘（飯後回酒店約 25 分鐘）',
             mapQuery: 'Hoa Tuc 74/7 Hai Ba Trung Ho Chi Minh City',
             restaurantId: 'hoa-tuc',
             coords: [10.7785, 106.7034],
@@ -1060,95 +1115,93 @@
       {
         day: '3',
         date: '12/28（一）',
-        title: '私人七人座包車近郊遊 × 酒店放空與越式按摩',
-        subtitle: '預設「輕鬆慢活」：因湄公河距市區約 1.5 小時車程，09:00 專車出發剛剛好，下午 3 點便回酒店泳池休息；若想同日玩古芝地道可切換右上角「經典雙拼」。',
-        departBadge: '遠郊車程 · 09:00 專車出發',
-        transitNote: '五人包 7 座私人專車（獨立冷氣、彈性停靠最舒適）',
-        recommendedRests: ['bep-me-in', 'hoa-tuc'],
-        slotsRelaxed: [
+        title: '市區慢活 × Vua Cua 海鮮午餐 × Miu Miu 按摩 × Bếp Mẹ Ỉn 晚餐',
+        subtitle: '唔出遠郊、唔去寺廟：上午酒店早餐加泳池游水，中午到第一郡武文傑大道 Vua Cua 食蟹海鮮，下午返酒店小休，黃昏去 Chu Mạnh Trinh 做按摩，晚上到已訂位的 Bếp Mẹ Ỉn 食晚餐。',
+        departBadge: '10:00 輕鬆出發 · 市區短途',
+        transitNote: '全日市區短途 Grab（酒店 ↔ 第一郡約 20–25 分鐘），唔使包車',
+        recommendedRests: ['vua-cua', 'bep-me-in'],
+        slots: [
           {
-            time: '09:00–13:30',
-            type: 'sight',
-            title: '09:00 專車出發 → 湄公河三角洲（美托＋檳椥）輕鬆半日遊',
-            area: '美托近郊（車程約 1.5 小時）',
-            desc: '因屬遠郊路線提早至 09:00 酒店大堂出發，直達美托乘船遊覽泰山島、品嚐蜂蜜茶與椰子糖、體驗水椰林手搖舢舨，並於水鄉河畔享用象耳魚午餐，完全不趕行程。',
-            transport: '私人 7 座包車（單程約 1.5 小時）',
-            mapQuery: 'My Tho Tourist Boat Station Tien Giang',
-            coords: [10.3541, 106.3646],
-            shortName: '美托湄公河碼頭',
-            legFromPrev: '車程 90 分鐘 · 68 km'
-          },
-          {
-            time: '15:00–17:45',
+            time: '09:30–10:15',
             type: 'hotel',
-            title: '返抵 Lachateau Hotel 泳池放空與午睡充電',
+            title: '酒店慢活早餐',
             area: '第八郡酒店',
-            desc: '下午 3 點便舒服回到酒店！五人可自由游泳、午睡或在泳池畔歎杯冰滴咖啡，徹底消除舟車勞頓。',
-            transport: '專車直達酒店大堂',
+            desc: '唔趕行程：慢慢食早餐，食完落泳池游水。',
+            transport: '酒店內',
             mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City',
             coords: [10.7258, 106.6202],
             shortName: 'Lachateau Hotel',
-            legFromPrev: '回程 90 分鐘'
+            legFromPrev: '起點'
           },
           {
-            time: '18:30–21:30',
+            time: '10:15–11:45',
+            type: 'hotel',
+            title: '酒店泳池游水（La Garden 法式庭園泳池）',
+            area: '第八郡酒店',
+            desc: '喺 Lachateau 標誌性的法式庭園泳池游水、曬太陽，老人家可以喺池邊休息；游完沖涼換衫，11:45 出發去第一郡食海鮮午餐。',
+            transport: '酒店內',
+            mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City',
+            coords: [10.7258, 106.6202],
+            shortName: '酒店泳池游水',
+            legFromPrev: '酒店內'
+          },
+          {
+            time: '12:30–14:15',
             type: 'food',
-            title: '晚餐：Bếp Mẹ Ỉn 米芝蓮必比登越菜（已訂 18:30）× Miu Miu Spa 舒壓',
-            area: '第一郡',
-            desc: '已訂位：12/28（一）18:30 五人枱（DiningCity 確認，保留 15 分鐘）。到濱城市場旁巷弄的 Bếp Mẹ Ỉn 歎脆皮煎餅、椰青蟹肉炒飯與焦糖瓦煲豬肉，飯後步行至超人氣 Miu Miu Spa 享受 60–90 分鐘精油按摩。（Hoa Túc 改列備選餐廳。）',
+            title: '午餐：Vua Cua（蟹王）海鮮 — 武文傑大道第一郡店',
+            area: '第一郡・武文傑大道 376 號',
+            desc: '訂位：12/28（一）12:30 五人枱（官網故障未能網上訂位：憑證已過期、網站暫停；建議致電熱線 1900 633 387 或經 Facebook 專頁「nhahangvuacua」訂位）。主打金邊蟹多款醬汁（鹹蛋黃、黑椒、羅望子等，亦有清蒸），另有龍蝦、大蝦、生蠔；醬汁偏濃，幫老人家點清蒸／少辣。由酒店沿武文傑大道東行約 20–25 分鐘。',
+            transport: 'GrabCar 7 座（約 20–25 分鐘）',
+            mapQuery: 'Vua Cua 376 Vo Van Kiet Ho Chi Minh City',
+            restaurantId: 'vua-cua',
+            coords: [10.7545, 106.6875],
+            shortName: 'Vua Cua 蟹王',
+            legFromPrev: '25 分鐘 · 6 km'
+          },
+          {
+            time: '14:30–16:15',
+            type: 'hotel',
+            title: '返酒店小休／再落泳池游水',
+            area: '第八郡酒店',
+            desc: '午餐後返酒店沖涼小休，想游水可以再落庭園泳池游一陣，避開下午最熱時段，16:15 出發去第一郡按摩。',
+            transport: 'GrabCar 7 座（約 20–25 分鐘）',
+            mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City',
+            coords: [10.7258, 106.6202],
+            shortName: '酒店小休',
+            legFromPrev: '回程約 25 分鐘'
+          },
+          {
+            time: '16:45–17:45',
+            type: 'sight',
+            title: 'Miu Miu Spa 按摩（必做行程・稍後預約）',
+            area: '第一郡・日本街旁',
+            desc: 'Day 3 必做行程：12/28（一）16:45 五人同時段、60 分鐘香薰按摩（稍後再預約）。Miu Miu Spa：1 店 4 Chu Mạnh Trinh（逢星期二休息）／2 店 2B Chu Mạnh Trinh（逢星期三休息，60 分鐘以上送桑拿蒸氣），星期一兩間都開 09:30–23:00。價錢參考：足部護理 70 分鐘 440,000₫、香薰按摩 60 分鐘 550,000₫／90 分鐘 700,000₫。電話：1 店 028 6659 3609／2 店 028 6680 2652；做完步行約 7 分鐘去 Bếp Mẹ Ỉn 食晚餐。',
             transport: 'GrabCar 7 座（約 25 分鐘）',
-            mapQuery: 'Bep Me In 136/9 Le Thanh Ton Ho Chi Minh City',
-            restaurantId: 'bep-me-in',
-            coords: [10.7734, 106.6976],
-            shortName: 'Bếp Mẹ Ỉn 晚餐',
-            legFromPrev: '25 分鐘 · 9.6 km'
-          }
-        ],
-        slotsClassic: [
-          {
-            time: '08:00–11:45',
-            type: 'sight',
-            title: '08:00 遠郊提早出發 → 古芝地道（Củ Chi Tunnels）越戰地下迷宮',
-            area: '古芝縣（車程約 1.5 小時）',
-            desc: '因需同日暢遊兩個遠郊景點，提早 08:00 專車出發避開塞車與酷熱。體驗地道入口、參觀戰時陷阱與地下廚房，品嚐游擊隊木薯配花生鹽。',
-            transport: '私人 7 座包車（單程約 1.5 小時）',
-            mapQuery: 'Cu Chi Tunnels Ben Dinh Ho Chi Minh City',
-            coords: [11.1426, 106.4622],
-            shortName: '古芝地道',
-            legFromPrev: '車程 90 分鐘 · 55 km'
+            mapQuery: 'Miu Miu Spa 2B Chu Manh Trinh Ho Chi Minh City',
+            coords: [10.7817, 106.7049],
+            shortName: 'Miu Miu Spa',
+            legFromPrev: '25 分鐘 · 9 km'
           },
           {
-            time: '12:30–16:30',
-            type: 'sight',
-            title: '美托（Mỹ Tho）湄公河三角洲水鄉遊',
-            area: '前江省美托',
-            desc: '驅車前往湄公河畔吃象耳魚午餐，乘機動船賞四靈島、品嚐熱帶鮮果與蜂蜜茶，搭乘傳統手搖舢舨穿梭水椰林運河，約 16:30 啟程返市區。',
-            transport: '私人包車＋機動船＋手搖舢舨',
-            mapQuery: 'My Tho Tourist Boat Station Tien Giang',
-            coords: [10.3541, 106.3646],
-            shortName: '美托湄公河',
-            legFromPrev: '車程 95 分鐘'
-          },
-          {
-            time: '18:30–21:30',
+            time: '18:30–20:30',
             type: 'food',
-            title: '市區人氣晚餐：Bếp Mẹ Ỉn（已訂 18:30）× Miu Miu Spa 按摩',
-            area: '第一郡',
-            desc: '16:30 準時離開美托、直達第一郡已訂位的米芝蓮必比登「Bếp Mẹ Ỉn」（18:30 五人枱，保留 15 分鐘），不經酒店；如回程延誤，立即致電餐廳熱線 028 2211 1119 通知。飯後直奔 Miu Miu Spa 徹底放鬆。',
-            transport: 'GrabCar 7 座 / 步行',
+            title: '晚餐：Bếp Mẹ Ỉn 米芝蓮必比登越菜（已訂 18:30）',
+            area: '第一郡・濱城市場旁巷弄',
+            desc: '已訂位：12/28（一）18:30 五人枱（DiningCity 確認，餐廳已電郵確認，保留 15 分鐘）。歎脆皮煎餅、椰青蟹肉炒飯與焦糖瓦煲豬肉；按摩後步行約 7 分鐘即到，飯後 Grab 返酒店休息，今晚唔再加夜遊。',
+            transport: '步行約 7 分鐘（飯後 Grab 回酒店約 25 分鐘）',
             mapQuery: 'Bep Me In 136/9 Le Thanh Ton Ho Chi Minh City',
             restaurantId: 'bep-me-in',
             coords: [10.7734, 106.6976],
             shortName: 'Bếp Mẹ Ỉn 晚餐',
-            legFromPrev: '回市區 90 分鐘'
+            legFromPrev: '步行 7 分鐘'
           }
         ]
       },
       {
         day: '4',
         date: '12/29（二）',
-        title: '10:00 輕鬆出發 × 粉紅教堂 × 草田區慢活 × Quince 木火晚餐',
-        subtitle: '10:00 悠閒出發拍夢幻粉紅教堂，3 分鐘車程即達米芝蓮老宅吃午餐，午後逛第二郡文青草田區，晚上赴第一郡歎已訂位的 Quince 木火法式晚餐！',
+        title: '10:00 輕鬆出發 × 草田區慢活 × 粉紅教堂夜燈 × Quince 木火晚餐',
+        subtitle: '上午第三郡雙河粉、午餐米芝蓮老宅，午後逛第二郡文青草田區；黃昏起順路睇粉紅教堂夜燈、Mạc Ty Nho 粉紅聖誕樹同 Saigon Centre 燈光騷，20:00 赴第一郡歎已訂位的 Quince 木火法式晚餐！',
         departBadge: '10:00 輕鬆出發 · 美食慢活',
         transitNote: '跨區行程（第三郡 → 草田區 → 回酒店小休 → 第一郡 Quince）',
         recommendedRests: ['pho-hoa-pasteur', 'pho-huong-binh', 'cuc-gach-quan', 'quan-bui', 'quince-saigon', 'le-corto'],
@@ -1168,14 +1221,14 @@
           },
           {
             time: '11:30–12:15',
-            type: 'sight',
-            title: '耶穌聖心堂（粉紅教堂）拍照與對面咖啡店打卡',
+            type: 'cafe',
+            title: '第三郡咖啡小休（粉紅教堂改到黃昏睇夜燈）',
             area: '第三郡',
-            desc: '由河粉店搭約 7 分鐘車抵人氣「粉紅教堂」（天主教耶穌聖心堂），可於教堂外庭拍照，再到對面二樓 Cộng Cà Phê 歎杯椰子冰沙咖啡俯拍教堂全景。',
-            transport: 'GrabCar 7 座（約 25–30 分鐘）',
-            mapQuery: 'Tan Dinh Church 289 Hai Ba Trung Ho Chi Minh City',
-            coords: [10.7890, 106.6906],
-            shortName: '粉紅教堂（耶穌聖心堂）',
+            desc: '河粉後唔趕，喺第三郡 Pasteur 一帶咖啡店小休吹冷氣，等 12:30 午餐；粉紅教堂改到黃昏先去睇夜燈，晏晝唔使重複去同曬住影相。',
+            transport: '步行／Grab 短程',
+            mapQuery: 'Cong Caphe Tan Dinh Ho Chi Minh City',
+            coords: [10.7885, 106.6900],
+            shortName: '第三郡咖啡小休',
             legFromPrev: '7 分鐘 · 1.2 km'
           },
           {
@@ -1205,16 +1258,51 @@
             legFromPrev: '18 分鐘 · 5.2 km'
           },
           {
-            time: '16:45–19:15',
-            type: 'hotel',
-            title: '回酒店梳洗小休 × 19:15 出發往 Quince',
-            area: '第八郡酒店',
-            desc: '草田區後回酒店沖涼小休、換件衫，19:15 準時出發往第一郡（晚市繁忙時間預留 35–45 分鐘車程），訂位只保留 15 分鐘，務必準時到 Quince。',
-            transport: 'GrabCar 7 座',
-            mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City',
-            coords: [10.7258, 106.6202],
-            shortName: '酒店小休',
-            legFromPrev: '約 30 分鐘'
+            time: '16:45–17:40',
+            type: 'cafe',
+            title: '粉紅教堂對面 Cộng Cà Phê 休息等天黑',
+            area: '第三郡・粉紅教堂對面',
+            desc: '16:30 離開草田區直去粉紅教堂一帶，喺對面二樓 Cộng Cà Phê 歎椰子冰沙咖啡、坐住等天黑，唔使返酒店來回奔波（今晚唔經酒店，直接去 Quince）。',
+            transport: 'GrabCar 7 座（約 20 分鐘）',
+            mapQuery: 'Cong Caphe Tan Dinh Ho Chi Minh City',
+            coords: [10.7890, 106.6906],
+            shortName: '教堂對面咖啡',
+            legFromPrev: '約 20 分鐘'
+          },
+          {
+            time: '17:45–18:15',
+            type: 'sight',
+            title: '粉紅教堂（耶穌聖心堂）夜燈拍照',
+            area: '第三郡',
+            desc: '天黑後喺教堂外庭影粉紅教堂夜燈全景，再由對面咖啡店角度補影，18:15 準時出發去 Mạc Ty Nho。',
+            transport: '步行',
+            mapQuery: 'Tan Dinh Church 289 Hai Ba Trung Ho Chi Minh City',
+            coords: [10.7890, 106.6906],
+            shortName: '粉紅教堂夜燈',
+            legFromPrev: '步行 2 分鐘'
+          },
+          {
+            time: '18:30–18:50',
+            type: 'sight',
+            title: 'Mạc Ty Nho 教堂粉紅聖誕樹',
+            area: '第一郡方向',
+            desc: 'Mạc Ty Nho 教堂每晚 18:30 開始亮燈，睇粉紅聖誕樹夜景，只停約 20 分鐘，18:50 準時搭 Grab 去 Saigon Centre 趕 19:00 燈光騷。',
+            transport: 'GrabCar 7 座（約 12 分鐘）',
+            mapQuery: 'Mac Ty Nho Church Ho Chi Minh City',
+            shortName: 'Mạc Ty Nho 教堂',
+            legFromPrev: '約 12 分鐘'
+          },
+          {
+            time: '19:00–19:30',
+            type: 'sight',
+            title: 'Saigon Centre 外牆燈光騷 × 中庭聖誕佈置',
+            area: '第一郡・Saigon Centre',
+            desc: '趕 19:00 外牆燈光騷（每小時頭 10 分鐘），之後入中庭睇聖誕佈置，19:30 搭 Grab 去 Quince（約 1.3 km、5 分鐘）。',
+            transport: 'GrabCar 7 座（約 9 分鐘 · 2.1 km）',
+            mapQuery: 'Saigon Centre 65 Le Loi Ho Chi Minh City',
+            coords: [10.7730, 106.7008],
+            shortName: 'Saigon Centre 燈光騷',
+            legFromPrev: '9 分鐘 · 2.1 km'
           },
           {
             time: '20:00–22:00',
@@ -1222,12 +1310,12 @@
             title: '晚餐：Quince Saigon 法式木火 Fusion（已訂位 20:00）',
             area: '第一郡',
             desc: '已訂位：12/29（二）20:00 五人枱！殖民老宅內的木火廚房，只做晚市（17:30–22:30，最後落單 21:45），必試 Hummus 配自家製辣肉腸、熟成 Barbary 鴨胸及 Iberico 豬肩。飯後約 25 分鐘返酒店。（原定的 La Brasserie 週二龍蝦自助餐因與 Quince 撞期，已按決定取消。）',
-            transport: 'GrabCar 7 座（約 35 分鐘）',
+            transport: 'GrabCar 7 座（約 5 分鐘）',
             mapQuery: 'Quince Saigon 37bis Ky Con Ho Chi Minh City',
             restaurantId: 'quince-saigon',
             coords: [10.7662, 106.6993],
             shortName: 'Quince Saigon',
-            legFromPrev: '35 分鐘 · 9.4 km'
+            legFromPrev: '5 分鐘 · 1.3 km'
           }
         ]
       },
@@ -1455,7 +1543,7 @@
         category: 'michelin',
         area: 'd1',
         areaLabel: '第一郡・大劇院旁',
-        bestDay: 'Day 2 晚餐（已申請訂位 12/27 19:00）',
+        bestDay: 'Day 2 晚餐（已訂位 12/27 19:00）',
         hours: '每日 11:00 – 22:00',
         priceVnd: '約 350,000–600,000 VND / 位',
         priceHkd: '約 HK$110–185 / 位',
@@ -1640,21 +1728,40 @@
       {
         id: 'au-parc',
         name: 'Au Parc Saigon（地中海菜）',
-        badge: '已申請訂位・紅教堂旁老牌小館',
+        badge: '已訂位確認・紅教堂旁老牌小館',
         badgeStyle: 'bg-indigo-50 text-indigo-800 border-indigo-200',
         category: 'western_cantonese',
         area: 'd1',
         areaLabel: '第一郡・紅教堂旁',
-        bestDay: 'Day 1 晚餐（已申請訂位 12/26 19:00）',
+        bestDay: 'Day 1 晚餐（已訂位 12/26 19:00）',
         hours: '每日約 07:30 – 22:30',
         priceVnd: '約 200,000–500,000 VND / 位',
         priceHkd: '約 HK$60–155 / 位',
         address: '23 Hàn Thuyên, Phường Bến Nghé, Quận 1',
         phone: '+84 28 3829 2772',
         dishes: ['Mezze 拼盤配自家製皮塔餅', '羊肉 Tagine 燉鍋', '烤魚與大份沙律'],
-        whyFive: '2003 年開業的殖民老樓小館，面向公園綠樹街，環境悠閒唔嘈，菜式溫和適合老人家。已於官網提交 12/26（六）19:00 五人訂位申請，待餐廳電郵確認。',
+        whyFive: '2003 年開業的殖民老樓小館，面向公園綠樹街，環境悠閒唔嘈，菜式溫和適合老人家。已訂位 12/26（六）19:00 五人枱，餐廳已電郵確認。',
         bookingUrl: 'https://auparcsaigon.com',
         bookingLabel: '官網訂位系統'
+      },
+      {
+        id: 'vua-cua',
+        name: 'Vua Cua（蟹王・武文傑大道店）',
+        badge: 'Day 3 海鮮午餐・官網故障需電話訂',
+        badgeStyle: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+        category: 'vietnamese',
+        area: 'd1',
+        areaLabel: '第一郡・武文傑大道',
+        bestDay: 'Day 3 午餐（目標 12/28 12:30 五人・待電話訂位）',
+        hours: '午市約 10:00–14:00 · 晚市 16:00–22:00',
+        priceVnd: '約 400,000–800,000 VND / 位',
+        priceHkd: '約 HK$125–250 / 位',
+        address: '376 Võ Văn Kiệt, Phường Cô Giang, Quận 1',
+        phone: '1900 633 387',
+        dishes: ['金邊蟹（鹹蛋黃／黑椒／羅望子醬）', '清蒸蟹（啱老人家）', '龍蝦・大蝦・生蠔'],
+        whyFive: '西貢人氣蟹專門店，沿武文傑大道由酒店東行約 20–25 分鐘就到，唔使出遠郊都有正海鮮午餐；有包房；官網 vuacua.vn 現時故障（憑證過期），訂位請打熱線或經 Facebook 專頁。',
+        bookingUrl: 'https://vuacua.vn/',
+        bookingLabel: '熱線 1900 633 387 訂位（官網故障）'
       },
       {
         id: 'dim-tu-tac',
@@ -1906,11 +2013,11 @@
 
     const DEFAULT_CHECKLIST = [
       { id: 'c1', group: '出發前 2–3 星期必訂', text: '為五人申請越南電子簽證（e-Visa）並檢查護照有效期逾 6 個月', deadline: '建議 12/15 前', done: false },
-      { id: 'c2', group: '出發前 2–3 星期必訂', text: 'Day 2 晚餐 Hoa Túc 已申請訂位（12/27 19:00，待餐廳聯絡確認）', deadline: '待確認', done: false },
-      { id: 'c13', group: '出發前 2–3 星期必訂', text: 'Day 1 晚餐 Au Parc 已申請訂位（12/26 19:00，待餐廳電郵確認）', deadline: '待確認', done: false },
+      { id: 'c2', group: '出發前 2–3 星期必訂', text: 'Day 2 晚餐 Hoa Túc 已訂位（12/27 19:00，餐廳已電郵確認）', deadline: '已訂位', done: true },
+      { id: 'c13', group: '出發前 2–3 星期必訂', text: 'Day 1 晚餐 Au Parc 已訂位（12/26 19:00，餐廳已電郵確認）', deadline: '已訂位', done: true },
       { id: 'c3', group: '出發前 2–3 星期必訂', text: '預訂 Day 4 午餐 Cục Gạch Quán', deadline: '提早 2 星期', done: false },
-      { id: 'c4', group: '出發前 2–3 星期必訂', text: '預訂 Day 3 近郊 7–9 人座私人包車（確認古芝＋湄公河或單遊湄公河）', deadline: '提早 2 星期', done: false },
-      { id: 'c5', group: '出發前 2–3 星期必訂', text: '人氣餐廳已訂：Bếp Mẹ Ỉn（12/28 18:30）／Pizza 4P’s Hai Ba Trung（12/30 12:30）；Miu Miu Spa 五人時段仍待訂', deadline: '提早 1–2 星期', done: false },
+      { id: 'c4', group: '出發前 2–3 星期必訂', text: 'Day 3 午餐 Vua Cua：致電熱線 1900 633 387 訂 12/28 12:30 五人（官網故障）；Miu Miu Spa 五人同時段預約', deadline: '出發前', done: false },
+      { id: 'c5', group: '出發前 2–3 星期必訂', text: '人氣餐廳已訂：Bếp Mẹ Ỉn（12/28 18:30）／Pizza 4P’s Hai Ba Trung（12/30 12:30）', deadline: '已訂位', done: true },
       { id: 'c12', group: '出發前 2–3 星期必訂', text: 'Quince Saigon 五人枱已訂：Day 4（12/29 二）20:00', deadline: '已訂位', done: true },
       { id: 'c6', group: '出發前 1 星期準備', text: '預訂新山一機場（SGN）VIP 快速通關＋來回 7–9 座專車接送', deadline: '出發前 1 星期', done: false },
       { id: 'c7', group: '出發前 1 星期準備', text: '下載 Grab App 並綁定信用卡（開通海外交易，當地一律叫 7-seater）', deadline: '出發前 1 星期', done: false },
@@ -2044,7 +2151,7 @@
       ];
       ITINERARY_DATA.forEach(d => {
         lines.push(`▸ Day ${d.day} ${d.date}｜${d.title}`);
-        const slots = d.day === '3' ? (state.day3Mode === 'classic' ? d.slotsClassic : d.slotsRelaxed) : d.slots;
+        const slots = d.slots || (state.day3Mode === 'classic' ? d.slotsClassic : d.slotsRelaxed);
         slots.forEach(s => lines.push(`  • ${s.time} ${s.title}`));
         const custom = state.customDayStops[d.day] || [];
         custom.forEach(cid => {
@@ -2119,7 +2226,8 @@
       'pho-hoa-pasteur': [10.7867, 106.6892],
       'pho-huong-binh': [10.7871, 106.6910],
       'banh-mi-huynh-hoa': [10.7715, 106.6924],
-      'five-boys': [10.7672, 106.6932]
+      'five-boys': [10.7672, 106.6932],
+      'vua-cua': [10.7545, 106.6875]
     };
 
     let tripMap = null;
@@ -2168,14 +2276,14 @@
       const restBtnLabel = document.getElementById('btn-toggle-map-rests-label');
 
       if (restBtnLabel) {
-        restBtnLabel.textContent = state.showMapRestaurants ? '隱藏推薦餐廳圖釘' : '顯示 19 間推薦餐廳';
+        restBtnLabel.textContent = state.showMapRestaurants ? '隱藏推薦餐廳圖釘' : '顯示 20 間推薦餐廳';
       }
 
       if (isAll) {
         dayTitleEl.textContent = '五日總覽全城路線圖（以 Lachateau Hotel 為基地放射串聯）';
         departBadgeEl.textContent = '每日預設 10:00 出發（遠郊除外）';
       } else if (activeDayObj) {
-        const badgeText = activeDayObj.day === '3'
+        const badgeText = (activeDayObj.day === '3' && !activeDayObj.slots)
           ? (state.day3Mode === 'classic' ? '遠郊雙點 · 08:00 提早出發' : '遠郊車程 · 09:00 專車出發')
           : (activeDayObj.departBadge || '10:00 輕鬆出發');
         departBadgeEl.textContent = badgeText;
@@ -2208,9 +2316,7 @@
       let gmapsWaypoints = [];
 
       daysToDraw.forEach(d => {
-        const slots = d.day === '3'
-          ? (state.day3Mode === 'classic' ? d.slotsClassic : d.slotsRelaxed)
-          : d.slots;
+        const slots = d.slots || (state.day3Mode === 'classic' ? d.slotsClassic : d.slotsRelaxed);
         const color = DAY_COLORS[d.day] || '#0d4e3e';
         const linePts = [];
 
@@ -2226,7 +2332,7 @@
                 <span class="w-6 h-6 rounded-full bg-gold-500 text-jade-950 text-xs font-black flex items-center justify-center">🏠</span>
                 <div>
                   <div class="text-xs font-bold text-jade-950">Lachateau 酒店</div>
-                  <div class="text-[10px] text-gold-700 font-medium">${d.day === '3' ? (state.day3Mode === 'classic' ? '08:00 出發' : '09:00 出發') : '10:00 出發'}</div>
+                  <div class="text-[10px] text-gold-700 font-medium">${(d.day === '3' && !d.slots) ? (state.day3Mode === 'classic' ? '08:00 出發' : '09:00 出發') : '10:00 出發'}</div>
                 </div>
               </button>
             `;
@@ -2413,11 +2519,9 @@
 
       const container = document.getElementById('itinerary-container');
       container.innerHTML = daysToShow.map(d => {
-        const slots = d.day === '3'
-          ? (state.day3Mode === 'classic' ? d.slotsClassic : d.slotsRelaxed)
-          : d.slots;
+        const slots = d.slots || (state.day3Mode === 'classic' ? d.slotsClassic : d.slotsRelaxed);
 
-        const day3Tag = d.day === '3'
+        const day3Tag = (d.day === '3' && !d.slots)
           ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isClassic ? 'bg-amber-100 text-amber-800' : 'bg-jade-100 text-jade-800'}">${isClassic ? '經典雙拼：古芝＋湄公河' : '輕鬆慢活：單遊湄公河＋酒店泳池'}</span>`
           : '';
 
@@ -2541,7 +2645,7 @@
     // ============== RENDER TAB 2: RESTAURANTS ==============
     function renderRestaurants() {
       const cats = [
-        { id: 'all', label: '全部 (20)' },
+        { id: 'all', label: '全部 (21)' },
         { id: 'michelin', label: '米芝蓮推介' },
         { id: 'vietnamese', label: '越式庭園／老宅' },
         { id: 'cruise_buffet', label: '遊船／龍蝦自助餐' },
@@ -2754,7 +2858,7 @@
 
       const cFastTrack = state.budgetOpts.fastTrack ? 260 * pax : 0;
       const cCruise = state.budgetOpts.cruise ? 190 * pax : 0;
-      const cDay3Car = state.budgetOpts.privateCarDay3 ? 420 * pax : 0;
+      const cDay3Car = state.budgetOpts.privateCarDay3 ? 190 * pax : 0;
       const cNikko = state.budgetOpts.nikkoBuffet ? 580 * pax : 0;
       const cSpa = state.budgetOpts.spa ? 240 * pax : 0;
       const cFood = state.dailyFoodHkd * 4 * pax;
@@ -2762,7 +2866,7 @@
 
       document.getElementById('cost-fastTrack').textContent = 'HK$' + (260 * pax).toLocaleString();
       document.getElementById('cost-cruise').textContent = 'HK$' + (190 * pax).toLocaleString();
-      document.getElementById('cost-privateCarDay3').textContent = 'HK$' + (420 * pax).toLocaleString();
+      document.getElementById('cost-privateCarDay3').textContent = 'HK$' + (190 * pax).toLocaleString();
       document.getElementById('cost-nikkoBuffet').textContent = 'HK$' + (580 * pax).toLocaleString();
       document.getElementById('cost-spa').textContent = 'HK$' + (240 * pax).toLocaleString();
       document.getElementById('lbl-daily-food').textContent = 'HK$' + state.dailyFoodHkd;
@@ -3159,7 +3263,7 @@
         toggleRestsBtn.addEventListener('click', () => {
           state.showMapRestaurants = !state.showMapRestaurants;
           renderRouteMap();
-          showToast(state.showMapRestaurants ? '已在地圖顯示 19 間推薦餐廳位置' : '已隱藏推薦餐廳圖釘');
+          showToast(state.showMapRestaurants ? '已在地圖顯示 20 間推薦餐廳位置' : '已隱藏推薦餐廳圖釘');
         });
       }
       document.getElementById('btn-day3-classic').addEventListener('click', () => {

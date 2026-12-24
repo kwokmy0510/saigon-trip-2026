@@ -873,6 +873,8 @@
       if (slot.title.includes('湄公河')) return 'mekong';
       if (slot.title.includes('獨立宮')) return 'independence';
       if (slot.title.includes('戰爭遺跡')) return 'warmuseum';
+      if (slot.title.includes('大劇院')) return 'ext_aoshow';
+      if (slot.title.includes('市政廳')) return 'cafeapt';
       if (slot.title.includes('咖啡公寓')) return 'cafeapt';
       if (slot.title.includes('平西市場')) return 'binhtay';
       if (slot.title.includes('粉紅教堂')) return 'pinkchurch';
@@ -973,7 +975,7 @@
         day: '2',
         date: '12/27（日）',
         title: '10:00 輕鬆出發 × 第一郡法式地標慢步 × Hoa Túc 庭園晚餐',
-        subtitle: '睡飽吃好早餐 10:00 才出發！第一郡景點全數集中在步行圈內，上午看獨立宮、下午歎咖啡逛書街，晚上到前鴉片工廠庭院歎 Hoa Túc 現代越菜。',
+        subtitle: '睡飽吃好早餐 10:00 才出發！第一郡景點全數集中在步行圈內，上午看獨立宮、下午歎咖啡逛書街，再睇大劇院同市政廳外觀，晚上到前鴉片工廠庭院歎 Hoa Túc 現代越菜。',
         departBadge: '10:00 輕鬆出發 · 步行慢遊',
         transitNote: '往返第一郡各約 25 分鐘，日間景點步行 5–10 分鐘即達',
         recommendedRests: ['nha-hang-ngon', 'runam-dor', 'secret-garden', 'hoa-tuc'],
@@ -1017,15 +1019,27 @@
             legFromPrev: '步行 6–10 分鐘'
           },
           {
+            time: '16:50–17:30',
+            type: 'sight',
+            title: '西貢大劇院（市立歌劇院）外觀拍照',
+            area: '第一郡・同起街',
+            desc: '由咖啡公寓步行約 5 分鐘，到 1900 年落成的法式殖民地標西貢大劇院，只作外觀拍照（內部只於演出時開放；A O Show 仍屬備選、未排入）。睇完沿黎利街方向慢行去阮惠步行街北端，接市政廳時段，唔使趕。',
+            transport: '步行約 5 分鐘',
+            mapQuery: 'Saigon Opera House Ho Chi Minh City',
+            coords: [10.7766, 106.7033],
+            shortName: '西貢大劇院',
+            legFromPrev: '步行 5 分鐘'
+          },
+          {
             time: '17:45–18:45',
             type: 'sight',
-            title: '阮惠步行街 × Bitexco 聖誕燈飾慢步',
+            title: '市政廳（人民委員會大廳）× 阮惠步行街 × Bitexco 聖誕燈飾慢步',
             area: '第一郡',
-            desc: '晚餐前在市中心慢步，欣賞阮惠步行街與 Bitexco 一帶的聖誕燈飾，再短程前往 Hai Bà Trưng 的 Hoa Túc。',
+            desc: '先到阮惠步行街北端欣賞市政廳（人民委員會大廳）的法式外觀同門前胡志明像（大廳不對外開放，只作外觀拍照），再沿阮惠步行街慢步，欣賞 Bitexco 一帶的聖誕燈飾，然後短程前往 Hai Bà Trưng 的 Hoa Túc。',
             transport: '步行／Grab 短程',
-            mapQuery: 'Nguyen Hue Walking Street Ho Chi Minh City',
-            coords: [10.7743, 106.7043],
-            shortName: '阮惠步行街',
+            mapQuery: 'Ho Chi Minh City Peoples Committee Hall',
+            coords: [10.7764, 106.7010],
+            shortName: '市政廳・阮惠步行街',
             legFromPrev: '步行約 10 分鐘'
           },
           {

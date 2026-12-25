@@ -362,10 +362,10 @@
         <button type="button" id="btn-toggle-booking-summary" class="w-full px-4 py-3 sm:px-5 bg-gradient-to-r from-jade-50/90 via-white to-gold-50/90 flex items-center justify-between gap-2 text-left">
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-jade-800 text-white">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 已訂 6 間
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 已訂 7 間
             </span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
-              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> 待處理 2 項
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> 待處理 1 項
             </span>
             <span class="hidden sm:inline text-slate-600 font-medium">點擊展開／收起訂位詳情</span>
           </div>
@@ -384,13 +384,13 @@
             <span class="text-slate-300">|</span>
             <span>D4 Quince (20:00)</span>
             <span class="text-slate-300">|</span>
+            <span>D4 Cục Gạch Quán (12:30)</span>
+            <span class="text-slate-300">|</span>
             <span>D5 Pizza 4P’s HBT (12:30)</span>
           </div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-700">
             <span class="font-bold text-amber-700">待處理：</span>
             <span>D3 Miu Miu Spa (16:45 五人・Walk-in)</span>
-            <span class="text-slate-300">|</span>
-            <span>D4 Cục Gạch Quán (12:30)</span>
           </div>
         </div>
       </div>
@@ -606,7 +606,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 class="font-editorial text-lg sm:text-xl font-bold text-jade-950">精選 21 間必吃名店・依每日行程推薦</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">涵蓋米芝蓮必比登、百年老宅、Au Parc、Quince、Vua Cua 蟹王與手工薄餅。已預設勾選確認訂好的 6 間餐廳。</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">涵蓋米芝蓮必比登、百年老宅、Au Parc、Quince、Vua Cua 蟹王與手工薄餅。已預設勾選確認訂好的 7 間餐廳。</p>
           </div>
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -1223,7 +1223,7 @@
         slots: [
           { time: '10:30–11:20', type: 'food', priority: 'must', mode: 'drive', title: '第三郡河粉：Phở Hòa Pasteur（或雞河二揀一）', area: '第三郡', desc: '米芝蓮必比登南越牛河（約 95k VND），或改去 7 分鐘車程外的 1975 雞河 Phở Hương Bình（walk-in）。', transport: 'GrabCar 7 座（約 28 分鐘）', mapQuery: 'Pho Hoa Pasteur 260C Pasteur Ho Chi Minh City', restaurantId: 'pho-hoa-pasteur', coords: [10.7867, 106.6892], shortName: 'Phở Hòa', legFromPrev: '28 分鐘 · 10.0 km', zoneHint: 'z4b', nearbyBadge: '可二選一雞河' },
           { time: '11:30–12:15', type: 'cafe', priority: 'optional', mode: 'walk', title: '第三郡咖啡小休（烏龜湖／Pasteur）', area: '第三郡', desc: '吹冷氣歇腳等 12:30 午餐；附近有法式甜品名店 Bakes Saigon 烏龜湖店。', transport: '步行約 5 分鐘', mapQuery: 'Pasteur Street District 3 Ho Chi Minh City', coords: [10.7880, 106.6882], shortName: '咖啡小休', legFromPrev: '步行 5 分鐘', zoneHint: 'z4b' },
-          { time: '12:30–14:00', type: 'food', priority: 'must', mode: 'walk', title: '午餐：Cục Gạch Quán 米芝蓮老宅（待訂位）', area: '新定區', desc: '無味精少油南越家庭料理，必點香茅脆豆腐與焦糖魚，建議預約 12:30。', transport: '步行 7 分鐘／Grab 3 分鐘', mapQuery: 'Cuc Gach Quan 10 Dang Tat Ho Chi Minh City', restaurantId: 'cuc-gach-quan', coords: [10.7916, 106.6903], shortName: 'Cục Gạch', legFromPrev: '步行 7 分鐘', zoneHint: 'z4b' },
+          { time: '12:30–14:00', type: 'food', priority: 'booked', mode: 'walk', title: '午餐：Cục Gạch Quán 米芝蓮老宅（已訂 12:30）', area: '新定區', desc: '已訂位：12/29（二）12:30 五人枱。無味精少油南越家庭料理，必點香茅脆豆腐與焦糖魚。', transport: '步行 7 分鐘／Grab 3 分鐘', mapQuery: 'Cuc Gach Quan 10 Dang Tat Ho Chi Minh City', restaurantId: 'cuc-gach-quan', coords: [10.7916, 106.6903], shortName: 'Cục Gạch', legFromPrev: '步行 7 分鐘', zoneHint: 'z4b' },
           { time: '14:20–16:30', type: 'cafe', priority: 'must', mode: 'drive', title: '第二郡草田區 Xuân Thủy 精品慢步街', area: '草田區', desc: '開啟「詳細街區步行圖 Zone 4A」：從 Maison Marou 旗艦店一路逛 amaï 手工陶瓷、Sadéc 工藝選物、Vesta 設計手信店到 Bakes 法式可頌，全段僅約 900m！', transport: 'GrabCar 7 座（約 18 分鐘）', mapQuery: 'Maison Marou 90 Xuan Thuy Thao Dien Ho Chi Minh City', restaurantId: 'quan-bui', coords: [10.8045, 106.7336], shortName: '草田區選物街', legFromPrev: '18 分鐘 · 5.2 km', zoneHint: 'z4a', nearbyBadge: '必看 4 間選物瓷器店！' },
           { time: '16:50–18:15', type: 'sight', priority: 'must', mode: 'drive', title: '粉紅教堂夜燈 × 對面 Cộng Cà Phê', area: '第三郡', desc: '二樓喝椰子冰沙咖啡等天黑亮燈。對面即百年傳統新定市場 Chợ Tân Định 可順逛。', transport: 'GrabCar 7 座（約 20 分鐘）', mapQuery: 'Tan Dinh Church 289 Hai Ba Trung Ho Chi Minh City', coords: [10.7890, 106.6906], shortName: '粉紅教堂夜燈', legFromPrev: '20 分鐘 · 5.8 km', zoneHint: 'z4c', nearbyBadge: '旁有新定市場' },
           { time: '18:25–18:48', type: 'sight', priority: 'must', mode: 'drive', title: 'Mạc Ty Nho 教堂粉紅聖誕樹', area: '第一郡 Đa Kao', desc: '18:30 準時亮燈，停 20 分鐘拍照後上車趕 19:00 Saigon Centre 燈光騷。', transport: 'GrabCar 7 座（約 8 分鐘）', mapQuery: 'Mac Ty Nho Church 16A Nguyen Thi Minh Khai Ho Chi Minh City', coords: [10.7862, 106.7010], shortName: 'Mạc Ty Nho', legFromPrev: '8 分鐘 · 1.5 km', zoneHint: 'z4c' },
@@ -1395,7 +1395,7 @@
         stops: [
           { num: '1', name: 'Phở Hòa Pasteur', time: '10:30', note: '米芝蓮必比登南越牛河', coords: [10.7867, 106.6892], query: 'Pho Hoa Pasteur 260C Pasteur Ho Chi Minh City', booked: false },
           { num: '2', name: 'Pasteur 咖啡小休', time: '11:30', note: '吹冷氣歇腳避開陽光', coords: [10.7880, 106.6882], query: 'Pasteur Street District 3 Ho Chi Minh City', booked: false },
-          { num: '3', name: 'Cục Gạch Quán 老宅', time: '12:30', note: '10 Đặng Tất（待預約）', coords: [10.7916, 106.6903], query: 'Cuc Gach Quan 10 Dang Tat Ho Chi Minh City', booked: false }
+          { num: '3', name: 'Cục Gạch Quán 老宅', time: '12:30', note: '10 Đặng Tất（已訂位）', coords: [10.7916, 106.6903], query: 'Cuc Gach Quan 10 Dang Tat Ho Chi Minh City', booked: true }
         ],
         streetPath: [
           [10.7867, 106.6892], [10.7875, 106.6886], [10.7880, 106.6882],
@@ -1555,7 +1555,7 @@
       { id: 'bep-me-in', name: 'Bếp Mẹ Ỉn（Lê Thánh Tôn 店）', badge: '已訂位確認・米芝蓮必比登', badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200', category: 'michelin', area: 'd1', areaLabel: '第一郡・濱城市場旁', bestDay: 'Day 3 晚餐（已訂 12/28 18:30）', hours: '每日 10:30 – 22:30', priceVnd: '約 200,000–350,000 VND / 位', priceHkd: '約 HK$65–110 / 位', address: '136/9 Lê Thánh Tôn, Quận 1', phone: '+84 28 2211 1119', dishes: ['脆皮煎餅 Bánh Xèo', '椰青蟹肉炒飯', '焦糖瓦煲豬肉'], whyFive: '已訂位 12/28（一）18:30 五人枱（DiningCity 確認，保留 15 分鐘）。', bookingUrl: 'https://guide.michelin.com/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/bep-me-in-le-thanh-ton', bookingLabel: '米芝蓮頁面' },
       { id: 'pizza-4ps', name: 'Pizza 4P’s（Hai Bà Trưng 店）', badge: '已訂位確認・手工 Burrata', badgeStyle: 'bg-amber-50 text-amber-800 border-amber-200', category: 'western_cantonese', area: 'd3', areaLabel: '第三郡・Hai Bà Trưng', bestDay: 'Day 5 午餐（已訂 12/30 12:30）', hours: '一至六 11:00–00:00 · 日 11:00–23:00', priceVnd: '約 350,000–550,000 VND / 位', priceHkd: '約 HK$110–170 / 位', address: '151B Hai Bà Trưng, Quận 3', phone: '1900 6043', dishes: ['Burrata 巴馬火腿薄餅', '蟹肉番茄忌廉意粉', '三文魚刺身薄餅'], whyFive: '濱城旗艦店全爆已改訂此店：12/30（三）12:30 五人枱（官網確認）。', bookingUrl: 'https://booking.pizza4ps.com/', bookingLabel: '官網訂位' },
       { id: 'vua-cua', name: 'Vua Cua（蟹王・武文傑大道店）', badge: 'Day 3 已訂位・海鮮', badgeStyle: 'bg-cyan-50 text-cyan-800 border-cyan-200', category: 'vietnamese', area: 'd1', areaLabel: '第一郡・武文傑大道', bestDay: 'Day 3 午餐（已訂 12/28 12:30 五人）', hours: '10:00–14:00 · 16:00–22:00', priceVnd: '約 400,000–800,000 VND / 位', priceHkd: '約 HK$125–250 / 位', address: '376 Võ Văn Kiệt, Quận 1', phone: '1900 633 387', dishes: ['金邊蟹多款醬汁', '清蒸蟹', '龍蝦大蝦生蠔'], whyFive: '已訂位：12/28（一）12:30 五人枱。沿武文傑大道由酒店東行約 22 分鐘。', bookingUrl: 'https://www.facebook.com/nhahangvuacua', bookingLabel: '熱線 1900 633 387' },
-      { id: 'cuc-gach-quan', name: 'Cục Gạch Quán（老宅越菜）', badge: '米芝蓮指南・待預訂', badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200', category: 'michelin', area: 'd3', areaLabel: '新定區・近粉紅教堂', bestDay: 'Day 4 午餐（建議 12:30）', hours: '每日 09:00 – 23:30', priceVnd: '約 350,000–550,000 VND / 位', priceHkd: '約 HK$110–170 / 位', address: '10 Đặng Tất, Quận 1', phone: '+84 28 3848 0144', dishes: ['香茅脆炸豆腐', '蟹肉酸湯', '古法瓦煲燜魚'], whyFive: '無味精少油家常菜，米芝蓮標註「Good for Groups」。', bookingUrl: 'https://guide.michelin.com/us/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/cuc-gach-quan', bookingLabel: '米芝蓮資訊' },
+      { id: 'cuc-gach-quan', name: 'Cục Gạch Quán（老宅越菜）', badge: '米芝蓮指南・已訂位', badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200', category: 'michelin', area: 'd3', areaLabel: '新定區・近粉紅教堂', bestDay: 'Day 4 午餐（已訂 12/29 12:30 五人）', hours: '每日 09:00 – 23:30', priceVnd: '約 350,000–550,000 VND / 位', priceHkd: '約 HK$110–170 / 位', address: '10 Đặng Tất, Quận 1', phone: '+84 28 3848 0144', dishes: ['香茅脆炸豆腐', '蟹肉酸湯', '古法瓦煲燜魚'], whyFive: '無味精少油家常菜，米芝蓮標註「Good for Groups」。', bookingUrl: 'https://guide.michelin.com/us/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/cuc-gach-quan', bookingLabel: '米芝蓮資訊' },
       { id: 'pho-le', name: 'Phở Lệ（錦麗牛肉粉總店）', badge: '米芝蓮必比登・70年老店', badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200', category: 'michelin', area: 'd5', areaLabel: '第五郡堤岸', bestDay: 'Day 1 抵埗午餐', hours: '每日 05:30 – 00:00（只收現金）', priceVnd: '約 90,000–110,000 VND / 碗', priceHkd: '約 HK$28–35 / 碗', address: '413–415 Nguyễn Trãi, Quận 5', phone: '+84 28 3923 4008', dishes: ['綜合全牛粉', '招牌手打牛丸', '半熟水波蛋'], whyFive: '距酒店 12 分鐘，二樓冷氣大桌，首餐必吃。', bookingUrl: 'https://phole.vn/contact', bookingLabel: '官網資訊' },
       { id: 'nha-hang-ngon', name: 'Nhà Hàng Ngon（160 Pasteur）', badge: '殖民大宅・全越名菜', badgeStyle: 'bg-teal-50 text-teal-800 border-teal-200', category: 'vietnamese', area: 'd1', areaLabel: '第一郡・近獨立宮', bestDay: 'Day 2 午餐', hours: '每日 07:30 – 22:30', priceVnd: '約 350,000–520,000 VND / 位', priceHkd: '約 HK$110–160 / 位', address: '160 Pasteur, Quận 1', phone: '+84 28 3827 7131', dishes: ['脆皮煎餅', '順化牛肉粉', '燒鴨小食'], whyFive: '圖文菜單易點菜，吹冷氣一次嚐遍乾淨版越式街頭名菜。', bookingUrl: 'https://nhahangngon.com.vn/', bookingLabel: '官網訂座' },
       { id: 'runam-dor', name: 'RuNam d’Or（紅教堂旁別墅）', badge: '蛋咖啡名店・零繞路', badgeStyle: 'bg-indigo-50 text-indigo-800 border-indigo-200', category: 'western_cantonese', area: 'd1', areaLabel: '第一郡・郵政局旁', bestDay: 'Day 2 下午茶', hours: '每日 07:00 – 23:00', priceVnd: '約 250,000–600,000 VND / 位', priceHkd: '約 HK$77–185 / 位', address: '3 Công xã Paris, Quận 1', phone: '+84 28 3829 3229', dishes: ['招牌蛋咖啡 150k', '蟹肉意粉', '和牛闊條麵'], whyFive: '就在紅教堂旁，140 座位舒適寬敞。', bookingUrl: 'https://caferunam.com/vi/menu/menu-runam-dor', bookingLabel: '官網餐牌' },
@@ -1622,7 +1622,7 @@
       { id: 'c12', group: '出發前 2–3 星期必訂', text: 'D4 Quince Saigon（12/29 20:00 已確認）', deadline: '已訂位', done: true },
       { id: 'c4', group: '出發前 2–3 星期必訂', text: 'D3 Vua Cua：12/28 12:30 五人枱（已訂）', deadline: '已訂位', done: true },
       { id: 'c14', group: '出發前 2–3 星期必訂', text: 'D3 Miu Miu Spa：12/28 16:45 五人 60m（Walk-in，不用預約）', deadline: 'Walk-in', done: false },
-      { id: 'c3', group: '出發前 2–3 星期必訂', text: 'D4 Cục Gạch Quán：預訂 12/29 12:30 五人', deadline: '待預約', done: false },
+      { id: 'c3', group: '出發前 2–3 星期必訂', text: 'D4 Cục Gạch Quán：12/29 12:30 五人枱（已訂）', deadline: '已訂位', done: true },
       { id: 'c6', group: '出發前 1 星期準備', text: '機場接送：到埗 call GrabCar 7（不預訂專車）', deadline: '已定案', done: true },
       { id: 'c7', group: '出發前 1 星期準備', text: '下載 Grab 綁信用卡（當地一律叫 7-seater）', deadline: '出發前 1 星期', done: false },
       { id: 'c8', group: '出發前 1 星期準備', text: '購買越南 eSIM / 數據卡', deadline: '出發前 1 星期', done: false },
@@ -1631,7 +1631,7 @@
       { id: 'c11', group: '五人行李與防坑必帶', text: '手機掛繩或斜揹防盜袋', deadline: '登機前', done: false }
     ];
 
-    const DEFAULT_BOOKED = { 'au-parc': true, 'hoa-tuc': true, 'bep-me-in': true, 'quince-saigon': true, 'pizza-4ps': true, 'vua-cua': true };
+    const DEFAULT_BOOKED = { 'au-parc': true, 'hoa-tuc': true, 'bep-me-in': true, 'quince-saigon': true, 'pizza-4ps': true, 'vua-cua': true, 'cuc-gach-quan': true };
 
     // ============== STATE ==============
     const STORAGE_KEY = 'hcmc_trip_2026_v5';

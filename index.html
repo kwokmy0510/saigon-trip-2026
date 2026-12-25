@@ -1165,7 +1165,7 @@
         recommendedRests: ['pho-le', 'au-parc'],
         defaultZone: 'z1a',
         slots: [
-          { time: '08:40–10:35', type: 'flight', priority: 'must', mode: 'flight', title: '國泰航空 CX767 香港飛胡志明市', area: '新山一機場 T2', desc: '香港 T1 起飛，當地 10:35 抵 T2（慢香港 1 小時）。建議五人預訂 VIP 快速通關與 7–9 座專車接機。', transport: '專車接機（約 45 分鐘）', mapQuery: 'Tan Son Nhat International Airport', coords: [10.8188, 106.6519], shortName: '新山一機場', legFromPrev: '起點' },
+          { time: '08:40–10:35', type: 'flight', priority: 'must', mode: 'flight', title: '國泰航空 CX767 香港飛胡志明市', area: '新山一機場 T2', desc: '香港 T1 起飛，當地 10:35 抵 T2（慢香港 1 小時）。落機後到 T2 指定上車區 call GrabCar 7 座去酒店。', transport: 'GrabCar 7 座（約 45 分鐘）', mapQuery: 'Tan Son Nhat International Airport', coords: [10.8188, 106.6519], shortName: '新山一機場', legFromPrev: '起點' },
           { time: '12:00–12:30', type: 'hotel', priority: 'must', mode: 'hotel', title: 'Lachateau Hotel 寄存行李', area: '第八郡酒店', desc: '先放低五件大行李與整理隨身袋，隨即搭車往第五郡午餐。', transport: '專車接機直達', mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City', coords: [10.7258, 106.6202], shortName: '酒店寄存', legFromPrev: '45 分鐘 · 11.9 km' },
           { time: '12:45–14:15', type: 'food', priority: 'must', mode: 'drive', title: '午餐：Phở Lệ 錦麗牛肉粉（第五郡總店）', area: '第五郡堤岸', desc: '70 年米芝蓮必比登老字號，二樓冷氣舒適，必試牛丸綜合牛河（只收現金）。', transport: 'GrabCar 7 座（約 12 分鐘）', mapQuery: 'Pho Le 415 Nguyen Trai Ho Chi Minh City', restaurantId: 'pho-le', coords: [10.7556, 106.6708], shortName: 'Phở Lệ', legFromPrev: '12 分鐘 · 3.6 km', zoneHint: 'z1a', nearbyBadge: '順遊天后宮・中藥街' },
           { time: '14:35–16:15', type: 'sight', priority: 'must', mode: 'drive', title: '堤岸百年商埠：平西市場 × 金舖換匯', area: '第五郡堤岸', desc: '欣賞 1928 年平西市場鐘樓中庭（或改逛有冷氣的安東市場），順路於信譽金舖兌換越南盾。', transport: 'GrabCar 7 座（約 8 分鐘）', mapQuery: 'Binh Tay Market Ho Chi Minh City', coords: [10.7495, 106.6510], shortName: '平西市場', legFromPrev: '8 分鐘 · 2.2 km', zoneHint: 'z1a', nearbyBadge: '附近有安東市場・L’angfarm' },
@@ -1615,7 +1615,7 @@
     ];
 
     const DEFAULT_CHECKLIST = [
-      { id: 'c1', group: '出發前 2–3 星期必訂', text: '五人申請越南 e-Visa 並檢查護照逾 6 個月', deadline: '建議 12/15 前', done: false },
+      { id: 'c1', group: '出發前 2–3 星期必訂', text: '五人越南 e-Visa 已辦妥、護照齊備', deadline: '已辦妥', done: true },
       { id: 'c13', group: '出發前 2–3 星期必訂', text: 'D1 Au Parc（12/26 19:00 已確認）', deadline: '已訂位', done: true },
       { id: 'c2', group: '出發前 2–3 星期必訂', text: 'D2 Hoa Túc（12/27 19:00 已確認）', deadline: '已訂位', done: true },
       { id: 'c5', group: '出發前 2–3 星期必訂', text: 'D3 Bếp Mẹ Ỉn（18:30）＋ D5 Pizza 4P’s HBT（12:30）', deadline: '已訂位', done: true },
@@ -1623,7 +1623,7 @@
       { id: 'c4', group: '出發前 2–3 星期必訂', text: 'D3 Vua Cua：12/28 12:30 五人枱（已訂）', deadline: '已訂位', done: true },
       { id: 'c14', group: '出發前 2–3 星期必訂', text: 'D3 Miu Miu Spa：12/28 16:45 五人 60m（Walk-in，不用預約）', deadline: 'Walk-in', done: false },
       { id: 'c3', group: '出發前 2–3 星期必訂', text: 'D4 Cục Gạch Quán：預訂 12/29 12:30 五人', deadline: '待預約', done: false },
-      { id: 'c6', group: '出發前 1 星期準備', text: '預訂機場 VIP 快速通關＋來回 7–9 座專車', deadline: '出發前 1 星期', done: false },
+      { id: 'c6', group: '出發前 1 星期準備', text: '機場接送：到埗 call GrabCar 7（不預訂專車）', deadline: '已定案', done: true },
       { id: 'c7', group: '出發前 1 星期準備', text: '下載 Grab 綁信用卡（當地一律叫 7-seater）', deadline: '出發前 1 星期', done: false },
       { id: 'c8', group: '出發前 1 星期準備', text: '購買越南 eSIM / 數據卡', deadline: '出發前 1 星期', done: false },
       { id: 'c9', group: '五人行李與防坑必帶', text: '列印五份 e-Visa、機票及酒店確認單', deadline: '登機前', done: false },

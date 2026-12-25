@@ -1674,7 +1674,15 @@
         if (!raw) return;
         const p = JSON.parse(raw);
         if (p.bookedRestaurants) state.bookedRestaurants = { ...DEFAULT_BOOKED, ...p.bookedRestaurants };
-        if (Array.isArray(p.checklist) && p.checklist.length) state.checklist = p.checklist;
+        if (Array.isArray(p.checklist) && p.checklist.length) {
+          if (p.checklistRev === 2) { state.checklist = p.checklist; }
+          else {
+            const storedById = {}; p.checklist.forEach(i => { storedById[i.id] = i; });
+            const mergedList = DEFAULT_CHECKLIST.map(d => { const s = storedById[d.id]; return s ? { ...d, done: (d.id === 'c1' || d.id === 'c3' || d.id === 'c6') ? true : !!s.done } : { ...d }; });
+            p.checklist.filter(i => String(i.id).indexOf('custom_') === 0).forEach(i => mergedList.push(i));
+            state.checklist = mergedList;
+          }
+        }
         if (p.customDayStops) state.customDayStops = p.customDayStops;
         if (Array.isArray(p.members) && p.members.length === 5) state.members = p.members;
         if (Array.isArray(p.expenses)) {
@@ -1685,6 +1693,7 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          checklistRev: 2,
           bookedRestaurants: state.bookedRestaurants,
           checklist: state.checklist,
           customDayStops: state.customDayStops,

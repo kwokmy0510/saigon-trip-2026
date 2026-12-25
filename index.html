@@ -362,10 +362,10 @@
         <button type="button" id="btn-toggle-booking-summary" class="w-full px-4 py-3 sm:px-5 bg-gradient-to-r from-jade-50/90 via-white to-gold-50/90 flex items-center justify-between gap-2 text-left">
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-jade-800 text-white">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 已訂 5 間
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 已訂 6 間
             </span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
-              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> 待預約 3 項
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> 待處理 2 項
             </span>
             <span class="hidden sm:inline text-slate-600 font-medium">點擊展開／收起訂位詳情</span>
           </div>
@@ -378,6 +378,8 @@
             <span class="text-slate-300">|</span>
             <span>D2 Hoa Túc (19:00)</span>
             <span class="text-slate-300">|</span>
+            <span>D3 Vua Cua (12:30)</span>
+            <span class="text-slate-300">|</span>
             <span>D3 Bếp Mẹ Ỉn (18:30)</span>
             <span class="text-slate-300">|</span>
             <span>D4 Quince (20:00)</span>
@@ -385,10 +387,8 @@
             <span>D5 Pizza 4P’s HBT (12:30)</span>
           </div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-700">
-            <span class="font-bold text-amber-700">待預約：</span>
-            <span>D3 Vua Cua（熱線 1900 633 387）</span>
-            <span class="text-slate-300">|</span>
-            <span>D3 Miu Miu Spa (16:45 五人)</span>
+            <span class="font-bold text-amber-700">待處理：</span>
+            <span>D3 Miu Miu Spa (16:45 五人・Walk-in)</span>
             <span class="text-slate-300">|</span>
             <span>D4 Cục Gạch Quán (12:30)</span>
           </div>
@@ -1620,8 +1620,8 @@
       { id: 'c2', group: '出發前 2–3 星期必訂', text: 'D2 Hoa Túc（12/27 19:00 已確認）', deadline: '已訂位', done: true },
       { id: 'c5', group: '出發前 2–3 星期必訂', text: 'D3 Bếp Mẹ Ỉn（18:30）＋ D5 Pizza 4P’s HBT（12:30）', deadline: '已訂位', done: true },
       { id: 'c12', group: '出發前 2–3 星期必訂', text: 'D4 Quince Saigon（12/29 20:00 已確認）', deadline: '已訂位', done: true },
-      { id: 'c4', group: '出發前 2–3 星期必訂', text: 'D3 Vua Cua：熱線 1900 633 387 訂 12/28 12:30', deadline: '待預約', done: false },
-      { id: 'c14', group: '出發前 2–3 星期必訂', text: 'D3 Miu Miu Spa：預約 12/28 16:45 五人 60m', deadline: '待預約', done: false },
+      { id: 'c4', group: '出發前 2–3 星期必訂', text: 'D3 Vua Cua：12/28 12:30 五人枱（已訂）', deadline: '已訂位', done: true },
+      { id: 'c14', group: '出發前 2–3 星期必訂', text: 'D3 Miu Miu Spa：12/28 16:45 五人 60m（Walk-in，不用預約）', deadline: 'Walk-in', done: false },
       { id: 'c3', group: '出發前 2–3 星期必訂', text: 'D4 Cục Gạch Quán：預訂 12/29 12:30 五人', deadline: '待預約', done: false },
       { id: 'c6', group: '出發前 1 星期準備', text: '預訂機場 VIP 快速通關＋來回 7–9 座專車', deadline: '出發前 1 星期', done: false },
       { id: 'c7', group: '出發前 1 星期準備', text: '下載 Grab 綁信用卡（當地一律叫 7-seater）', deadline: '出發前 1 星期', done: false },
@@ -1631,7 +1631,7 @@
       { id: 'c11', group: '五人行李與防坑必帶', text: '手機掛繩或斜揹防盜袋', deadline: '登機前', done: false }
     ];
 
-    const DEFAULT_BOOKED = { 'au-parc': true, 'hoa-tuc': true, 'bep-me-in': true, 'quince-saigon': true, 'pizza-4ps': true };
+    const DEFAULT_BOOKED = { 'au-parc': true, 'hoa-tuc': true, 'bep-me-in': true, 'quince-saigon': true, 'pizza-4ps': true, 'vua-cua': true };
 
     // ============== STATE ==============
     const STORAGE_KEY = 'hcmc_trip_2026_v5';

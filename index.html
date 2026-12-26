@@ -1158,22 +1158,23 @@
     const ITINERARY_DATA = [
       {
         day: '1', date: '12/26（六）',
-        title: '早機抵埗 × 堤岸慢遊 × PARC MALL 人工雪 × Au Parc',
-        subtitle: '善用酒店距堤岸僅 3.6 km 優勢，吃米芝蓮牛河、逛百年市場換匯後返酒店 Check-in，黃昏去 PARC MALL 睇人工雪，晚上紅教堂旁歎 Au Parc 並賞聖誕燈飾。',
-        departBadge: '抵埗 10:35 · 午後慢遊',
-        transitNote: '機場往酒店約 45 分鐘；堤岸區短途 8–12 分鐘',
-        recommendedRests: ['pho-le', 'au-parc'],
+        title: '早機抵埗 × 濱城先行 × 三大市場連逛 × PARC MALL 人工雪 × Au Parc',
+        subtitle: '寄存行李後先去濱城一帶換匯食午餐，再 Grab 連逛濱城、平西、安東三大市場同 Saigon Square，黃昏去 PARC MALL 睇人工雪，晚上紅教堂旁歎 Au Parc 並賞聖誕燈飾。今日唔返酒店小休，夜晚返酒店先辦理 Check-in（行李中午已寄存）。Phở Lệ 錦麗改到 Day 2 午餐。',
+        departBadge: '抵埗 10:35 · 午後連逛市場',
+        transitNote: '機場往酒店約 45 分鐘；酒店往濱城約 30 分鐘；安東往 PARC MALL 約 30 分鐘，17:10 準時出發',
+        recommendedRests: ['au-parc'],
         defaultZone: 'z1a',
         slots: [
           { time: '08:40–10:35', type: 'flight', priority: 'must', mode: 'flight', title: '國泰航空 CX767 香港飛胡志明市', area: '新山一機場 T2', desc: '香港 T1 起飛，當地 10:35 抵 T2（慢香港 1 小時）。落機後到 T2 指定上車區 call GrabCar 7 座去酒店。', transport: 'GrabCar 7 座（約 45 分鐘）', mapQuery: 'Tan Son Nhat International Airport', coords: [10.8188, 106.6519], shortName: '新山一機場', legFromPrev: '起點' },
-          { time: '12:00–12:30', type: 'hotel', priority: 'must', mode: 'hotel', title: 'Lachateau Hotel 寄存行李', area: '第八郡酒店', desc: '先放低五件大行李與整理隨身袋，隨即搭車往第五郡午餐。', transport: '專車接機直達', mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City', coords: [10.7258, 106.6202], shortName: '酒店寄存', legFromPrev: '45 分鐘 · 11.9 km' },
-          { time: '12:45–14:15', type: 'food', priority: 'must', mode: 'drive', title: '午餐：Phở Lệ 錦麗牛肉粉（第五郡總店）', area: '第五郡堤岸', desc: '70 年米芝蓮必比登老字號，二樓冷氣舒適，必試牛丸綜合牛河（只收現金）。', transport: 'GrabCar 7 座（約 12 分鐘）', mapQuery: 'Pho Le 415 Nguyen Trai Ho Chi Minh City', restaurantId: 'pho-le', coords: [10.7556, 106.6708], shortName: 'Phở Lệ', legFromPrev: '12 分鐘 · 3.6 km', zoneHint: 'z1a', nearbyBadge: '順遊天后宮・中藥街' },
-          { time: '14:35–16:15', type: 'sight', priority: 'must', mode: 'drive', title: '堤岸百年商埠：平西市場 × 金舖換匯', area: '第五郡堤岸', desc: '欣賞 1928 年平西市場鐘樓中庭（或改逛有冷氣的安東市場），順路於信譽金舖兌換越南盾。', transport: 'GrabCar 7 座（約 8 分鐘）', mapQuery: 'Binh Tay Market Ho Chi Minh City', coords: [10.7495, 106.6510], shortName: '平西市場', legFromPrev: '8 分鐘 · 2.2 km', zoneHint: 'z1a', nearbyBadge: '附近有安東市場・L’angfarm' },
-          { time: '16:30–17:10', type: 'hotel', priority: 'must', mode: 'hotel', title: '返 Lachateau Hotel Check-in 沖涼小休', area: '第八郡酒店', desc: '辦理入住與稍作回氣，17:10 準時出發前往 PARC MALL。', transport: 'GrabCar 7 座（約 12 分鐘）', mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City', coords: [10.7258, 106.6202], shortName: 'Check-in', legFromPrev: '12 分鐘 · 4.2 km' },
-          { time: '17:25–18:15', type: 'sight', priority: 'must', mode: 'drive', title: 'PARC MALL 聖誕佈置 × 18:00 人工雪', area: '第八郡', desc: '趕 18:00 Grand Hall 人工雪場次（只做到 12/27），18:15 上車往第一郡。', transport: 'GrabCar 7 座（約 16 分鐘）', mapQuery: 'PARC MALL 547 Ta Quang Buu District 8 Ho Chi Minh City', coords: [10.7407, 106.6788], shortName: 'PARC MALL', legFromPrev: '16 分鐘 · 6.6 km' },
+          { time: '12:00–12:30', type: 'hotel', priority: 'must', mode: 'hotel', title: 'Lachateau Hotel 寄存行李', area: '第八郡酒店', desc: '先放低五件大行李與整理隨身袋，隨即搭車往濱城一帶午餐。', transport: '專車接機直達', mapQuery: 'Lachateau Hotel 05 Vo Van Kiet Ho Chi Minh City', coords: [10.7258, 106.6202], shortName: '酒店寄存', legFromPrev: '45 分鐘 · 11.9 km' },
+          { time: '13:20–14:20', type: 'food', priority: 'must', mode: 'drive', title: '午餐：濱城一帶（Secret Garden 天台越菜／市場熟食區）', area: '第一郡・濱城', desc: '先到濱城市場西門旁 Hà Tâm 金舖換匯再午餐：Secret Garden 於 158 Pasteur 頂樓（要行樓梯），或直接食市場熟食區。', transport: 'GrabCar 7 座（約 30 分鐘）', mapQuery: 'Ben Thanh Market Ho Chi Minh City', coords: [10.7725, 106.6980], shortName: '濱城午餐', legFromPrev: '約 30 分鐘 · 9.2 km', nearbyBadge: '西門旁 Hà Tâm 金舖換匯' },
+          { time: '14:20–15:05', type: 'sight', priority: 'must', mode: 'walk', title: '濱城市場大堂 × Saigon Square', area: '第一郡濱城', desc: '市場大堂約 18:00 閂門，下晝早段入場慢慢逛；Saigon Square 就喺隔籬街，步行 2 分鐘，有冷氣買服飾、運動袋與旅行箱。15:05 上車去平西市場。', transport: '濱城一帶步行', mapQuery: 'Ben Thanh Market Ho Chi Minh City', coords: [10.7725, 106.6980], shortName: '濱城市場', legFromPrev: '步行約 5 分鐘', nearbyBadge: 'Saigon Square 就喺隔籬' },
+          { time: '15:30–16:05', type: 'sight', priority: 'must', mode: 'drive', title: '平西市場（快閃）：鐘樓中庭', area: '第五郡堤岸', desc: '快閃 1928 年平西市場鐘樓中庭影相打卡，16:05 上車去安東市場。', transport: 'GrabCar 7 座（約 25 分鐘）', mapQuery: 'Binh Tay Market Ho Chi Minh City', coords: [10.7495, 106.6510], shortName: '平西市場', legFromPrev: '約 25 分鐘 · 5.5 km', zoneHint: 'z1a', nearbyBadge: '快閃影鐘樓' },
+          { time: '16:20–17:05', type: 'sight', priority: 'must', mode: 'drive', title: '安東市場 An Dong（冷氣市場）', area: '第五郡安東廣場', desc: '有冷氣室內市場，買腰果乾貨、咖啡豆與手信，較平西舒適。17:10 準時上車去 PARC MALL。', transport: 'GrabCar 7 座（約 15 分鐘）', mapQuery: 'An Dong Market Ho Chi Minh City', coords: [10.7575, 106.6725], shortName: '安東市場', legFromPrev: '約 15 分鐘 · 3 km', zoneHint: 'z1a', nearbyBadge: '有冷氣・乾貨咖啡豆' },
+          { time: '17:25–18:15', type: 'sight', priority: 'must', mode: 'drive', title: 'PARC MALL 聖誕佈置 × 18:00 人工雪', area: '第八郡', desc: '趕 18:00 Grand Hall 人工雪場次（只做到 12/27），18:15 上車往第一郡。留意：17:10 由安東市場出發，約 17:40 抵達。', transport: 'GrabCar 7 座（約 30 分鐘）', mapQuery: 'PARC MALL 547 Ta Quang Buu District 8 Ho Chi Minh City', coords: [10.7407, 106.6788], shortName: 'PARC MALL', legFromPrev: '約 30 分鐘 · 約 6 km' },
           { time: '19:00–21:00', type: 'food', priority: 'booked', mode: 'drive', title: '晚餐：Au Parc 地中海菜（已訂 19:00）', area: '第一郡・紅教堂旁', desc: '已訂位：12/26（六）19:00 五人枱（電郵確認）。殖民老樓配 Mezze 拼盤與羊肉 Tagine，氛圍悠閒。', transport: 'GrabCar 7 座（約 20 分鐘）', mapQuery: 'Au Parc Saigon 23 Han Thuyen Ho Chi Minh City', restaurantId: 'au-parc', coords: [10.7789, 106.6982], shortName: 'Au Parc', legFromPrev: '20 分鐘 · 5.8 km', zoneHint: 'z1b', nearbyBadge: '旁邊即紅教堂燈飾' },
           { time: '21:05–21:30', type: 'sight', priority: 'must', mode: 'walk', title: '聖母大教堂（紅教堂）聖誕燈飾', area: '第一郡', desc: '晚餐後步行 3 分鐘即達紅教堂，夜晚欣賞聖誕燈飾夜景。', transport: '步行約 3 分鐘', mapQuery: 'Notre Dame Cathedral of Saigon', coords: [10.7797, 106.6990], shortName: '紅教堂燈飾', legFromPrev: '步行 3 分鐘', zoneHint: 'z1b' },
-          { time: '21:35–21:55', type: 'sight', priority: 'optional', mode: 'walk', title: 'Diamond Plaza 雪景聖誕佈置', area: '第一郡', desc: '視體力步行 4 分鐘影雪景聖誕佈置，結束後搭 Grab 回酒店（約 30 分鐘）。', transport: '步行 4 分鐘；後 Grab 回酒店', mapQuery: 'Diamond Plaza Le Duan Ho Chi Minh City', coords: [10.7807, 106.6986], shortName: 'Diamond Plaza', legFromPrev: '步行 4 分鐘', zoneHint: 'z1b', nearbyBadge: '旁邊有 mPlaza 聖誕中庭' }
+          { time: '21:35–21:55', type: 'sight', priority: 'optional', mode: 'walk', title: 'Diamond Plaza 雪景聖誕佈置', area: '第一郡', desc: '視體力步行 4 分鐘影雪景聖誕佈置，結束後搭 Grab 回酒店（約 30 分鐘），返到酒店先辦理 Check-in（行李已於中午寄存）。', transport: '步行 4 分鐘；後 Grab 回酒店', mapQuery: 'Diamond Plaza Le Duan Ho Chi Minh City', coords: [10.7807, 106.6986], shortName: 'Diamond Plaza', legFromPrev: '步行 4 分鐘', zoneHint: 'z1b', nearbyBadge: '旁邊有 mPlaza 聖誕中庭' }
         ]
       },
       {
@@ -1182,12 +1183,12 @@
         subtitle: '第一郡 8 個站點全數在 1.5 km 步行圈內，用「詳細街區步行圖」即可沿真實街道一路逛完地標、隱藏選物店與精品咖啡，晚上赴 Hoa Túc 庭園晚餐！',
         departBadge: '10:00 出發 · 精華步行圈',
         transitNote: '往返第一郡各 25 分鐘；日間沿街步行 3–10 分鐘串聯全部站點',
-        recommendedRests: ['nha-hang-ngon', 'runam-dor', 'secret-garden', 'hoa-tuc'],
+        recommendedRests: ['pho-le', 'runam-dor', 'secret-garden', 'hoa-tuc'],
         defaultZone: 'z2a',
         slots: [
           { time: '10:00–11:55', type: 'sight', priority: 'must', mode: 'drive', title: '獨立宮（統一宮）', area: '第一郡', desc: '10:00 由酒店出發順暢無塞車，參觀總統府與地下指揮室（可二選一改逛戰爭遺跡博物館）。', transport: 'GrabCar 7 座（約 25 分鐘）', mapQuery: 'Independence Palace Ho Chi Minh City', coords: [10.7770, 106.6953], shortName: '獨立宮', legFromPrev: '25 分鐘 · 9.3 km', zoneHint: 'z2a', nearbyBadge: '附近有戰爭博物館' },
-          { time: '12:15–13:45', type: 'food', priority: 'must', mode: 'walk', title: '午餐：Nhà Hàng Ngon（法式老宅越菜）', area: '第一郡・Pasteur', desc: '冷氣充足、圖文菜單易點菜，一次嚐遍全越名菜（可改選 1 分鐘步程的 Secret Garden 天台越菜）。', transport: '沿街步行約 6 分鐘', mapQuery: 'Nha Hang Ngon 160 Pasteur Ho Chi Minh City', restaurantId: 'nha-hang-ngon', coords: [10.7782, 106.6997], shortName: 'Nhà Hàng Ngon', legFromPrev: '步行 6 分鐘', zoneHint: 'z2a', nearbyBadge: '旁有 Secret Garden' },
-          { time: '14:00–15:20', type: 'cafe', priority: 'must', mode: 'walk', title: '中央郵政局 × 紅教堂 × RuNam d’Or 蛋咖啡', area: '巴黎公社廣場', desc: '參觀百年法式中央郵政局後，於教堂旁 RuNam d’Or 歎蛋咖啡吹冷氣歇腳。', transport: '步行約 3 分鐘', mapQuery: 'Central Post Office Ho Chi Minh City', restaurantId: 'runam-dor', coords: [10.7798, 106.6999], shortName: '郵政局・RuNam', legFromPrev: '步行 3 分鐘', zoneHint: 'z2a', nearbyBadge: '順逛書街・Vincom' },
+          { time: '12:05–13:15', type: 'food', priority: 'must', mode: 'drive', title: '午餐：Phở Lệ 錦麗（第三郡分店）', area: '第三郡・Võ Văn Tần', desc: '總店以外唯一分店，同樣係米芝蓮必比登老字號；食完返第一郡郵政局約 8 分鐘。', transport: 'GrabCar 7 座（約 5 分鐘）', mapQuery: 'Pho Le 303 Vo Van Tan District 3 Ho Chi Minh City', restaurantId: 'pho-le', coords: [10.7800, 106.6858], shortName: 'Phở Lệ', legFromPrev: '5 分鐘 · 約 1.5 km', zoneHint: 'z2a', nearbyBadge: '必比登牛河' },
+          { time: '14:00–15:20', type: 'cafe', priority: 'must', mode: 'walk', title: '中央郵政局 × 紅教堂 × RuNam d’Or 蛋咖啡', area: '巴黎公社廣場', desc: '參觀百年法式中央郵政局後，於教堂旁 RuNam d’Or 歎蛋咖啡吹冷氣歇腳。', transport: 'GrabCar 7 座（約 8 分鐘）', mapQuery: 'Central Post Office Ho Chi Minh City', restaurantId: 'runam-dor', coords: [10.7798, 106.6999], shortName: '郵政局・RuNam', legFromPrev: '約 8 分鐘 · 約 2 km', zoneHint: 'z2a', nearbyBadge: '順逛書街・Vincom' },
           { time: '15:25–16:40', type: 'cafe', priority: 'must', mode: 'walk', title: '阮文平書街 × 42 號咖啡公寓', area: '阮惠步行街', desc: '逛綠蔭書街後南行至 42 號咖啡公寓。沿途極近 42 Tôn Thất Thiệp 潮牌舊公寓與 The Workshop 精品咖啡！', transport: '沿同起街步行約 8 分鐘', mapQuery: 'The Cafe Apartments 42 Nguyen Hue Ho Chi Minh City', coords: [10.7745, 106.7037], shortName: '書街・咖啡公寓', legFromPrev: '步行 8 分鐘', zoneHint: 'z2a', nearbyBadge: '附近有 5 間寶藏小店！' },
           { time: '16:50–17:05', type: 'sight', priority: 'must', mode: 'walk', title: '西貢大劇院外觀拍照', area: '同起街', desc: '1900 年法式歌劇院外觀（A O Show 列為可選演出）。', transport: '步行約 5 分鐘', mapQuery: 'Saigon Opera House Ho Chi Minh City', coords: [10.7766, 106.7033], shortName: '西貢大劇院', legFromPrev: '步行 5 分鐘', zoneHint: 'z2a', nearbyBadge: '旁有 L’Usine 選物店' },
           { time: '17:10–17:45', type: 'sight', priority: 'must', mode: 'walk', title: '市政廳 × 阮惠步行街聖誕燈飾', area: '第一郡', desc: '黃昏欣賞人民委員會大廳外觀與節慶燈飾（大廳不對外開放）。', transport: '步行約 5 分鐘', mapQuery: 'Ho Chi Minh City Peoples Committee Hall', coords: [10.7764, 106.7010], shortName: '市政廳燈飾', legFromPrev: '步行 5 分鐘', zoneHint: 'z2a' },
@@ -1255,25 +1256,22 @@
     // Each zone has real street-aligned waypoints (streetPath) + turn-by-turn walkSteps + numbered zoneStops
     const WALKING_ZONES = [
       {
-        id: 'z1a', day: '1', label: '堤岸商埠圈',
-        title: 'Day 1A · 第五郡堤岸百年老城與中藥街',
-        summary: 'Phở Lệ 飯後往西探索天后宮、海上懶翁中藥街與平西市場，順便找金舖換匯與買乾貨。',
-        distanceLabel: '約 2.4 km（可搭配短程 Grab）',
+        id: 'z1a', day: '1', label: '堤岸市場圈',
+        title: 'Day 1A · 第五郡堤岸雙市場（平西 × 安東）',
+        summary: '濱城午餐後 Grab 連逛兩個第五郡市場：平西市場快閃鐘樓中庭，安東市場有冷氣買腰果乾貨與咖啡豆，最後 17:10 上車去 PARC MALL。',
+        distanceLabel: '約 3 km（Grab 短途接駁）',
         defaultZoom: 15,
         stops: [
-          { num: '1', name: 'Phở Lệ 錦麗牛河', time: '12:45', note: '70 年老字號牛河（只收現金）', coords: [10.7556, 106.6708], query: 'Pho Le 415 Nguyen Trai Ho Chi Minh City', booked: false },
-          { num: '2', name: '穗城會館天后宮', time: '14:15', note: '順路必看！1760 年百年盤香古廟', coords: [10.7529, 106.6612], query: 'Thien Hau Temple 710 Nguyen Trai Ho Chi Minh City', booked: false },
-          { num: '3', name: '海上懶翁中藥街', time: '14:40', note: '華人百年藥材香燭老街散步', coords: [10.7510, 106.6562], query: 'Hai Thuong Lan Ong Street District 5 Ho Chi Minh City', booked: false },
-          { num: '4', name: '平西市場 Binh Tay', time: '15:05', note: '1928 年鐘樓中庭與批發乾貨', coords: [10.7495, 106.6510], query: 'Binh Tay Market Ho Chi Minh City', booked: false }
+          { num: '1', name: '平西市場 Binh Tay', time: '15:30', note: '1928 年鐘樓中庭快閃', coords: [10.7495, 106.6510], query: 'Binh Tay Market Ho Chi Minh City', booked: false },
+          { num: '2', name: '安東市場 An Dong', time: '16:20', note: '有冷氣市場，買腰果乾貨、咖啡豆', coords: [10.7575, 106.6725], query: 'An Dong Market Ho Chi Minh City', booked: false }
         ],
         streetPath: [
-          [10.7556, 106.6708], [10.7549, 106.6675], [10.7538, 106.6638], [10.7529, 106.6612],
-          [10.7520, 106.6584], [10.7510, 106.6562], [10.7503, 106.6534], [10.7495, 106.6510]
+          [10.7495, 106.6510],
+          [10.7510, 106.6562], [10.7529, 106.6612], [10.7549, 106.6675], [10.7556, 106.6708],
+          [10.7575, 106.6725]
         ],
         walkSteps: [
-          { from: '1', to: '2', street: '沿 Nguyễn Trãi 街西行', dist: '1.1 km · 步 14 分鐘 / Grab 4 分鐘' },
-          { from: '2', to: '3', street: '穿 Lương Nhữ Học 轉 Hải Thượng Lãn Ông 藥材街', dist: '600 m · 步行約 8 分鐘' },
-          { from: '3', to: '4', street: '直行至 Tháp Mười 街平西市場正門', dist: '620 m · 步行約 8 分鐘' }
+          { from: '1', to: '2', street: '經 Châu Văn Liêm 東返安東廣場（Grab 接駁）', dist: '約 3 km · Grab 約 15 分鐘' }
         ]
       },
       {
@@ -1304,7 +1302,7 @@
         defaultZoom: 16,
         stops: [
           { num: '1', name: '獨立宮（統一宮）', time: '10:00', note: '正門購票入場參觀', coords: [10.7770, 106.6953], query: 'Independence Palace Ho Chi Minh City', booked: false },
-          { num: '2', name: 'Nhà Hàng Ngon 午餐', time: '12:15', note: '百年黃色殖民別墅越菜', coords: [10.7782, 106.6997], query: 'Nha Hang Ngon 160 Pasteur Ho Chi Minh City', booked: false },
+          { num: '2', name: 'Phở Lệ（第三郡分店）', time: '12:05', note: '必比登牛河', coords: [10.7800, 106.6858], query: 'Pho Le 303 Vo Van Tan District 3 Ho Chi Minh City', booked: false },
           { num: '3', name: '中央郵政局＆RuNam', time: '14:00', note: '郵政局＋紅教堂旁歎蛋咖啡', coords: [10.7798, 106.6999], query: 'Central Post Office Ho Chi Minh City', booked: false },
           { num: '4', name: '阮文平書街', time: '15:00', note: '郵政局側綠蔭書店步行街', coords: [10.7802, 106.7005], query: 'Ho Chi Minh City Book Street', booked: false },
           { num: '5', name: '42 號咖啡公寓', time: '15:40', note: '阮惠步行街必影地標', coords: [10.7745, 106.7037], query: 'The Cafe Apartments 42 Nguyen Hue Ho Chi Minh City', booked: false },
@@ -1348,12 +1346,12 @@
       {
         id: 'z3b', day: '3', label: '濱城換匯晚餐圈',
         title: 'Day 3B · Bếp Mẹ Ỉn 晚餐 × 匯率最強金舖微步圈',
-        summary: '早 15 分鐘到達即可順路去全西貢最出名的 Hà Tâm 金舖補換越南盾與拍濱城市場。',
+        summary: '早 15 分鐘到達可順路去全西貢最出名的 Hà Tâm 金舖補換越南盾；濱城夜市只作飯後散步可選。',
         distanceLabel: '全區約 320 m · 步 4 分鐘',
         defaultZoom: 17,
         stops: [
           { num: '1', name: 'Bếp Mẹ Ỉn（已訂）', time: '18:30', note: '已訂位 18:30 五人枱（136/9 巷內）', coords: [10.7734, 106.6976], query: 'Bep Me In 136/9 Le Thanh Ton Ho Chi Minh City', booked: true },
-          { num: '2', name: '濱城市場（外觀夜市）', time: '20:15', note: '飯後逛正門鐘樓與周邊夜市攤', coords: [10.7725, 106.6980], query: 'Ben Thanh Market Ho Chi Minh City', booked: false }
+          { num: '2', name: '濱城夜市（可選）', time: '20:15', note: 'Day 1 已逛市場大堂，今晚只作飯後散步可選，唔去可直接返酒店', coords: [10.7725, 106.6980], query: 'Ben Thanh Market Ho Chi Minh City', booked: false }
         ],
         streetPath: [
           [10.7734, 106.6976], [10.7731, 106.6978], [10.7725, 106.6980]
@@ -1556,8 +1554,8 @@
       { id: 'pizza-4ps', name: 'Pizza 4P’s（Hai Bà Trưng 店）', badge: '已訂位確認・手工 Burrata', badgeStyle: 'bg-amber-50 text-amber-800 border-amber-200', category: 'western_cantonese', area: 'd3', areaLabel: '第三郡・Hai Bà Trưng', bestDay: 'Day 5 午餐（已訂 12/30 12:30）', hours: '一至六 11:00–00:00 · 日 11:00–23:00', priceVnd: '約 350,000–550,000 VND / 位', priceHkd: '約 HK$110–170 / 位', address: '151B Hai Bà Trưng, Quận 3', phone: '1900 6043', dishes: ['Burrata 巴馬火腿薄餅', '蟹肉番茄忌廉意粉', '三文魚刺身薄餅'], whyFive: '濱城旗艦店全爆已改訂此店：12/30（三）12:30 五人枱（官網確認）。', bookingUrl: 'https://booking.pizza4ps.com/', bookingLabel: '官網訂位' },
       { id: 'vua-cua', name: 'Vua Cua（蟹王・武文傑大道店）', badge: 'Day 3 已訂位・海鮮', badgeStyle: 'bg-cyan-50 text-cyan-800 border-cyan-200', category: 'vietnamese', area: 'd1', areaLabel: '第一郡・武文傑大道', bestDay: 'Day 3 午餐（已訂 12/28 12:30 五人）', hours: '10:00–14:00 · 16:00–22:00', priceVnd: '約 400,000–800,000 VND / 位', priceHkd: '約 HK$125–250 / 位', address: '376 Võ Văn Kiệt, Quận 1', phone: '1900 633 387', dishes: ['金邊蟹多款醬汁', '清蒸蟹', '龍蝦大蝦生蠔'], whyFive: '已訂位：12/28（一）12:30 五人枱。沿武文傑大道由酒店東行約 22 分鐘。', bookingUrl: 'https://www.facebook.com/nhahangvuacua', bookingLabel: '熱線 1900 633 387' },
       { id: 'cuc-gach-quan', name: 'Cục Gạch Quán（老宅越菜）', badge: '米芝蓮指南・已訂位', badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200', category: 'michelin', area: 'd3', areaLabel: '新定區・近粉紅教堂', bestDay: 'Day 4 午餐（已訂 12/29 12:30 五人）', hours: '每日 09:00 – 23:30', priceVnd: '約 350,000–550,000 VND / 位', priceHkd: '約 HK$110–170 / 位', address: '10 Đặng Tất, Quận 1', phone: '+84 28 3848 0144', dishes: ['香茅脆炸豆腐', '蟹肉酸湯', '古法瓦煲燜魚'], whyFive: '無味精少油家常菜，米芝蓮標註「Good for Groups」。', bookingUrl: 'https://guide.michelin.com/us/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/cuc-gach-quan', bookingLabel: '米芝蓮資訊' },
-      { id: 'pho-le', name: 'Phở Lệ（錦麗牛肉粉總店）', badge: '米芝蓮必比登・70年老店', badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200', category: 'michelin', area: 'd5', areaLabel: '第五郡堤岸', bestDay: 'Day 1 抵埗午餐', hours: '每日 05:30 – 00:00（只收現金）', priceVnd: '約 90,000–110,000 VND / 碗', priceHkd: '約 HK$28–35 / 碗', address: '413–415 Nguyễn Trãi, Quận 5', phone: '+84 28 3923 4008', dishes: ['綜合全牛粉', '招牌手打牛丸', '半熟水波蛋'], whyFive: '距酒店 12 分鐘，二樓冷氣大桌，首餐必吃。', bookingUrl: 'https://phole.vn/contact', bookingLabel: '官網資訊' },
-      { id: 'nha-hang-ngon', name: 'Nhà Hàng Ngon（160 Pasteur）', badge: '殖民大宅・全越名菜', badgeStyle: 'bg-teal-50 text-teal-800 border-teal-200', category: 'vietnamese', area: 'd1', areaLabel: '第一郡・近獨立宮', bestDay: 'Day 2 午餐', hours: '每日 07:30 – 22:30', priceVnd: '約 350,000–520,000 VND / 位', priceHkd: '約 HK$110–160 / 位', address: '160 Pasteur, Quận 1', phone: '+84 28 3827 7131', dishes: ['脆皮煎餅', '順化牛肉粉', '燒鴨小食'], whyFive: '圖文菜單易點菜，吹冷氣一次嚐遍乾淨版越式街頭名菜。', bookingUrl: 'https://nhahangngon.com.vn/', bookingLabel: '官網訂座' },
+      { id: 'pho-le', name: 'Phở Lệ（錦麗牛肉粉總店）', badge: '米芝蓮必比登・70年老店', badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200', category: 'michelin', area: 'd5', areaLabel: '第五郡堤岸', bestDay: 'Day 2 午餐（第三郡分店）', hours: '每日 05:30 – 00:00（只收現金）', priceVnd: '約 90,000–110,000 VND / 碗', priceHkd: '約 HK$28–35 / 碗', address: '總店 413–415 Nguyễn Trãi, Quận 5／分店 303-305 Võ Văn Tần, Quận 3', phone: '+84 28 3923 4008', dishes: ['綜合全牛粉', '招牌手打牛丸', '半熟水波蛋'], whyFive: 'Day 2 午餐食第三郡 Võ Văn Tần 分店，近獨立宮；總店在第五郡堤岸，二樓冷氣大桌。', bookingUrl: 'https://phole.vn/contact', bookingLabel: '官網資訊' },
+      { id: 'nha-hang-ngon', name: 'Nhà Hàng Ngon（160 Pasteur）', badge: '殖民大宅・全越名菜', badgeStyle: 'bg-teal-50 text-teal-800 border-teal-200', category: 'vietnamese', area: 'd1', areaLabel: '第一郡・近獨立宮', bestDay: '備選（未安排）', hours: '每日 07:30 – 22:30', priceVnd: '約 350,000–520,000 VND / 位', priceHkd: '約 HK$110–160 / 位', address: '160 Pasteur, Quận 1', phone: '+84 28 3827 7131', dishes: ['脆皮煎餅', '順化牛肉粉', '燒鴨小食'], whyFive: '圖文菜單易點菜，吹冷氣一次嚐遍乾淨版越式街頭名菜。', bookingUrl: 'https://nhahangngon.com.vn/', bookingLabel: '官網訂座' },
       { id: 'runam-dor', name: 'RuNam d’Or（紅教堂旁別墅）', badge: '蛋咖啡名店・零繞路', badgeStyle: 'bg-indigo-50 text-indigo-800 border-indigo-200', category: 'western_cantonese', area: 'd1', areaLabel: '第一郡・郵政局旁', bestDay: 'Day 2 下午茶', hours: '每日 07:00 – 23:00', priceVnd: '約 250,000–600,000 VND / 位', priceHkd: '約 HK$77–185 / 位', address: '3 Công xã Paris, Quận 1', phone: '+84 28 3829 3229', dishes: ['招牌蛋咖啡 150k', '蟹肉意粉', '和牛闊條麵'], whyFive: '就在紅教堂旁，140 座位舒適寬敞。', bookingUrl: 'https://caferunam.com/vi/menu/menu-runam-dor', bookingLabel: '官網餐牌' },
       { id: 'pho-hoa-pasteur', name: 'Phở Hòa Pasteur（必比登牛河）', badge: '米芝蓮必比登', badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200', category: 'michelin', area: 'd3', areaLabel: '第三郡・Pasteur', bestDay: 'Day 4 早午餐', hours: '每日 05:30 – 22:30', priceVnd: '約 95,000–110,000 VND', priceHkd: '約 HK$29–34', address: '260C Pasteur, Quận 3', phone: '+84 28 3829 7943', dishes: ['綜合牛河', '油炸鬼', '春卷'], whyFive: '1968 年起南越代表，walk-in 免訂。', bookingUrl: 'http://www.facebook.com/PhoHoaRestaurant/', bookingLabel: '專頁資訊' },
       { id: 'pho-huong-binh', name: 'Phở Hương Bình（老字號雞河）', badge: '1975 雞河始祖', badgeStyle: 'bg-rose-50 text-rose-800 border-rose-200', category: 'michelin', area: 'd3', areaLabel: '第三郡・Võ Thị Sáu', bestDay: 'Day 4 二選一', hours: '每日 06:30 – 21:00', priceVnd: '約 50,000–95,000 VND', priceHkd: '約 HK$15–29', address: '148 Võ Thị Sáu, Quận 3', phone: '+84 788 897 777', dishes: ['招牌手撕雞河', '薑汁雞肉'], whyFive: '湯底清香不膩，可與 Phở Hòa 二揀一。', bookingUrl: 'https://www.facebook.com/PhoHuongBinh?mibextid=LQQJ4d', bookingLabel: '專頁資訊' },
